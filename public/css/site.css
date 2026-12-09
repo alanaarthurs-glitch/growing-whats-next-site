@@ -269,3 +269,9 @@ a:hover { text-decoration-thickness: 2px; }
    wrap, so nothing pushes the page sideways at 200% text or 320px wide. */
 .feature > *, .grid > *, .split > *, .about-grid > *, .hero-grid > *, .footer-grid > * { min-width: 0; }
 p, li, a, h1, h2, h3 { overflow-wrap: break-word; }
+
+/* Our websites: keep each card's button at the bottom */
+.sites-list .buttons { margin-top: auto; padding-top: 0.5rem; margin-bottom: 0; }
+.sites-list .btn { width: 100%; }
+.sites-list .domain { font-weight: 700; color: var(--ink-soft); margin: auto 0 0; padding-top: 0.75rem; overflow-wrap: anywhere; }
+.sites-list .domain + .buttons { margin-top: 0.5rem; }

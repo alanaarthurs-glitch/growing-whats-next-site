@@ -13,7 +13,7 @@ const path = require("path");
 const http = require("http");
 const { server } = require("../index.js");
 
-const PAGES = ["/", "/business-in-a-box", "/our-businesses", "/foundation", "/about", "/contact", "/privacy", "/accessibility"];
+const PAGES = ["/", "/business-in-a-box", "/our-businesses", "/our-websites", "/foundation", "/about", "/contact", "/privacy", "/accessibility"];
 const BANNED = ["amplify", "beacon", "bolster", "catalyst", "comprehensive", "crucial", "cutting-edge", "delve", "dive into", "dynamic", "ecosystem", "elevate", "embark", "empower", "enhance", "explore", "facilitate", "furthermore", "game-changer", "groundbreaking", "harness", "hence", "holistic", "illuminate", "indeed", "intricate", "landscape", "leverage", "meticulous", "moreover", "notably", "nuanced", "optimize", "optimise", "paradigm", "paramount", "pivotal", "realm", "revolutionary", "robust", "seamless", "streamline", "synergy", "tapestry", "testament", "thereby", " thus", "transformative", "underscore", "unlock", "unpack", "utilize", "utilise", "vibrant", "vital"];
 
 // Text colour on background colour, as used in site.css.
