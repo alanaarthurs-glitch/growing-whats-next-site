@@ -1,0 +1,12 @@
+{
+  "name": "growing-whats-next-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Growing What's Next website: the company behind Growing Women in Business, Growing Trades AI and the Growing What's Next Foundation. A small Node server with no dependencies, deployed to Railway.",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

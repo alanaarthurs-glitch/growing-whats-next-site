@@ -1,0 +1,166 @@
+// Checks the Growing What's Next site before every push.
+// Run:  node tools/check.js            (checks only)
+//       node tools/check.js <folder>   (also saves each rendered page there,
+//                                       to look at in a browser)
+//
+// It starts the site on a spare port, asks for every page, and checks:
+// status codes, redirects, that every {{TOKEN}} was filled in, the security
+// header, one h1 per page, alt text on every image, no banned words or
+// em dashes in the page text, and WCAG AA contrast for the colour pairs used.
+
+const fs = require("fs");
+const path = require("path");
+const http = require("http");
+const { server } = require("../index.js");
+
+const PAGES = ["/", "/business-in-a-box", "/our-businesses", "/foundation", "/about", "/contact", "/privacy", "/accessibility"];
+const BANNED = ["amplify", "beacon", "bolster", "catalyst", "comprehensive", "crucial", "cutting-edge", "delve", "dive into", "dynamic", "ecosystem", "elevate", "embark", "empower", "enhance", "explore", "facilitate", "furthermore", "game-changer", "groundbreaking", "harness", "hence", "holistic", "illuminate", "indeed", "intricate", "landscape", "leverage", "meticulous", "moreover", "notably", "nuanced", "optimize", "optimise", "paradigm", "paramount", "pivotal", "realm", "revolutionary", "robust", "seamless", "streamline", "synergy", "tapestry", "testament", "thereby", " thus", "transformative", "underscore", "unlock", "unpack", "utilize", "utilise", "vibrant", "vital"];
+
+// Text colour on background colour, as used in site.css.
+const PAIRS = [
+  ["navy on cream", "#0A1F3D", "#FDF9F1"],
+  ["navy on white", "#0A1F3D", "#FFFFFF"],
+  ["ink-soft on cream", "#3D4B63", "#FDF9F1"],
+  ["ink-soft on white", "#3D4B63", "#FFFFFF"],
+  ["gold-ink on cream", "#7A5E26", "#FDF9F1"],
+  ["gold-ink on white", "#7A5E26", "#FFFFFF"],
+  ["gold-ink on gold-soft", "#7A5E26", "#F6EBD3"],
+  ["navy on gold-soft", "#0A1F3D", "#F6EBD3"],
+  ["navy on sage-soft", "#0A1F3D", "#E6EFEC"],
+  ["ink-soft on gold-soft", "#3D4B63", "#F6EBD3"],
+  ["ink-soft on sage-soft", "#3D4B63", "#E6EFEC"],
+  ["sage on white", "#3F6E64", "#FFFFFF"],
+  ["berry on white", "#9E3346", "#FFFFFF"],
+  ["trades on white", "#1F3A5F", "#FFFFFF"],
+  ["white on navy", "#FFFFFF", "#0A1F3D"],
+  ["light text on navy", "#E9EDF4", "#0A1F3D"],
+  ["small text on navy", "#D5DCE7", "#0A1F3D"],
+  ["gold on navy", "#E2C27D", "#0A1F3D"],
+  ["navy on gold button", "#0A1F3D", "#E2C27D"],
+  ["navy on gold hover", "#0A1F3D", "#EDD39B"],
+  ["white on navy hover", "#FFFFFF", "#142F57"],
+  ["focus ring on cream (3:1 needed)", "#0B5FFF", "#FDF9F1"],
+];
+
+function lum(hex) {
+  const c = hex.replace("#", "").match(/../g).map(function (h) {
+    const v = parseInt(h, 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function ratio(a, b) {
+  const x = lum(a), y = lum(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+
+function get(port, p) {
+  return new Promise(function (resolve, reject) {
+    http.get({ host: "127.0.0.1", port: port, path: p }, function (res) {
+      let body = "";
+      res.setEncoding("utf8");
+      res.on("data", function (d) { body += d; });
+      res.on("end", function () { resolve({ status: res.statusCode, headers: res.headers, body: body }); });
+    }).on("error", reject);
+  });
+}
+
+function textOf(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/g, " ")
+    .replace(/<style[\s\S]*?<\/style>/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"')
+    .replace(/\s+/g, " ");
+}
+
+async function main() {
+  const out = process.argv[2];
+  const fails = [];
+  const ok = [];
+  await new Promise(function (r) { server.listen(0, "127.0.0.1", r); });
+  const port = server.address().port;
+
+  for (const p of PAGES) {
+    const r = await get(port, p);
+    if (r.status !== 200) { fails.push(p + ": status " + r.status); continue; }
+    const where = p + ": ";
+    if (/\{\{[A-Z_]+\}\}/.test(r.body)) fails.push(where + "a {{TOKEN}} was not filled in");
+    if (r.body.includes("<!--#")) fails.push(where + "header or footer missing");
+    if (!r.headers["content-security-policy"]) fails.push(where + "no security policy header");
+    const h1 = (r.body.match(/<h1[\s>]/g) || []).length;
+    if (h1 !== 1) fails.push(where + h1 + " h1 headings (want 1)");
+    if (!/<html lang="en-GB">/.test(r.body)) fails.push(where + "no lang");
+    if (!/<title>[^<]+<\/title>/.test(r.body)) fails.push(where + "no title");
+    const imgs = r.body.match(/<img [^>]*>/g) || [];
+    imgs.forEach(function (i) { if (!/alt="[^"]+"/.test(i)) fails.push(where + "image without alt text: " + i); });
+    const inMenu = ["/privacy", "/accessibility"].indexOf(p) === -1;
+    if ((r.body.match(/aria-current="page"/g) || []).length !== (inMenu ? 1 : 0)) fails.push(where + "menu marks the current page wrongly");
+    if (/style="/.test(r.body)) fails.push(where + "inline style (blocked by the security policy)");
+    const text = textOf(r.body);
+    if (/[—]/.test(text)) fails.push(where + "em dash in the text");
+    const lower = " " + text.toLowerCase() + " ";
+    BANNED.forEach(function (w) { if (lower.includes(w)) fails.push(where + "banned word: " + w.trim()); });
+    // "foster" is banned only as a verb; "foster family" and "foster care" are fine.
+    if (/foster(s|ed|ing)?(?! (family|families|care|parents?|mum|dad|home))/.test(lower)) fails.push(where + "banned word: foster (as a verb)");
+    ["click here", "read more", "learn more"].forEach(function (w) { if (lower.includes(w)) fails.push(where + "vague link words: " + w); });
+    ok.push(p + " 200");
+    if (out) {
+      const name = p === "/" ? "index.html" : p.slice(1) + ".html";
+      fs.mkdirSync(out, { recursive: true });
+      // Make links work when opened from a folder: /about -> about.html, /css -> css.
+      const local = r.body
+        .replace(/href="\/"/g, 'href="index.html"')
+        .replace(/(href|src)="\/(css|images|favicon)/g, '$1="$2')
+        .replace(/href="\/([a-z-]+)"/g, 'href="$1.html"');
+      fs.writeFileSync(path.join(out, name), local);
+    }
+  }
+
+  const checks = [
+    ["/nothing-here", 404],
+    ["/404", 404],
+    ["/about.html", 301],
+    ["/about/", 301],
+    ["/css/site.css", 200],
+    ["/images/alana-face.jpg", 200],
+    ["/robots.txt", 200],
+    ["/../site.json", 404],
+    ["/site.json", 404],
+    ["/index.js", 404],
+  ];
+  for (const c of checks) {
+    const r = await get(port, c[0]);
+    if (r.status !== c[1]) fails.push(c[0] + ": status " + r.status + ", wanted " + c[1]);
+    else ok.push(c[0] + " " + r.status);
+  }
+
+  PAIRS.forEach(function (p) {
+    const need = /3:1/.test(p[0]) ? 3 : 4.5;
+    const r = ratio(p[1], p[2]);
+    const line = p[0] + " " + r.toFixed(2) + ":1";
+    if (r < need) fails.push("contrast too low: " + line + " (need " + need + ":1)");
+    else ok.push("contrast " + line);
+  });
+
+  if (out) {
+    fs.mkdirSync(path.join(out, "css"), { recursive: true });
+    fs.mkdirSync(path.join(out, "images"), { recursive: true });
+    fs.copyFileSync(path.join(__dirname, "..", "public", "css", "site.css"), path.join(out, "css", "site.css"));
+    fs.copyFileSync(path.join(__dirname, "..", "public", "favicon.svg"), path.join(out, "favicon.svg"));
+    fs.readdirSync(path.join(__dirname, "..", "public", "images")).forEach(function (f) {
+      fs.copyFileSync(path.join(__dirname, "..", "public", "images", f), path.join(out, "images", f));
+    });
+  }
+
+  server.close();
+  console.log(ok.map(function (l) { return "PASS " + l; }).join("\n"));
+  if (fails.length) {
+    console.log("\n" + fails.map(function (l) { return "FAIL " + l; }).join("\n"));
+    process.exitCode = 1;
+  } else {
+    console.log("\nAll checks passed.");
+  }
+}
+
+main().catch(function (e) { console.error(e); process.exitCode = 1; server.close(); });

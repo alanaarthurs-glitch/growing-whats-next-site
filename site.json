@@ -1,0 +1,11 @@
+{
+  "_read_me": "The one place in this site for the contact email and the Business in a Box price. The price is a copy of Offer Check (https://claude.ai/artifact/NeSCfEDVF8D7ZX2FpeFUGR, database document offers/box), copied 9 Dec 2026. Change Offer Check first, then this file, then commit and push. Leave payOnceLink and payThreeLink empty until Alana has made the NEW Stripe links at these prices (the 2 Dec links still charge the old price). While they are empty, the site shows an 'Email to reserve a founding place' button instead.",
+  "email": "hi@growingwomeninbusiness.co.uk",
+  "box": {
+    "priceOnce": "£497",
+    "payments": "3 payments of £179",
+    "foundingWho": "first 10 buyers, who each agree to give a testimonial",
+    "payOnceLink": "",
+    "payThreeLink": ""
+  }
+}
