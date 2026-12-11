@@ -85,6 +85,12 @@ function termsHtml() {
   return '<p class="small terms-line"><a href="/terms">Read the starter terms</a> first: what you get, how paying works and your right to change your mind.</p>';
 }
 
+// "Rather talk first?" link to Alana's free Calendly call (site.json box.callLink).
+function callHtml(site) {
+  if (!site.box.callLink) return "";
+  return '<p class="call-link">Rather talk first? <a href="' + escapeHtml(site.box.callLink) + '">Book a free 30-minute call with Alana on Calendly</a>.</p>';
+}
+
 function buyHtml(site, label, reassure) {
   const re = reassure ? '<p class="reassure">' + reassure + "</p>" : "";
   const box = site.box;
@@ -92,14 +98,14 @@ function buyHtml(site, label, reassure) {
     return (
       '<div class="buy"><div class="buttons">' +
       '<a class="btn btn-primary" data-main-cta data-cursor href="' + escapeHtml(box.payOnceLink) + '">Pay ' + escapeHtml(box.priceOnce) + " and reserve my place</a>" +
-      "</div>" + re +
+      "</div>" + re + callHtml(site) +
       '<p class="small">Opens Stripe, our payment provider, in this tab.</p>' + copyHtml(site) + termsHtml() + "</div>"
     );
   }
   return (
     '<div class="buy"><div class="buttons">' +
     '<a class="btn btn-primary" data-main-cta data-cursor href="' + escapeHtml(mailtoHref(site)) + '">' + escapeHtml(label || "Reserve my founding place") + "</a>" +
-    "</div>" + re +
+    "</div>" + re + callHtml(site) +
     '<p class="small">Opens your email app, addressed to ' + escapeHtml(site.email) +
     ". We'll reply within one working day with the full terms and a secure payment link. You pay nothing until you've read them.</p>" + copyHtml(site) + termsHtml() + "</div>"
   );

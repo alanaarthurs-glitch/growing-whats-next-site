@@ -814,3 +814,6 @@ html { scroll-padding-top: 1rem; }
 /* ---------- Fix round 3 (11 Dec) ---------- */
 .reassure { margin: 0 0 0.5rem; font-weight: 600; max-width: 34em; }
 .buybar-plus { display: block; font: 600 0.75rem/1.2 var(--f-sans); letter-spacing: 0; color: var(--soft); }
+
+.call-link { margin: 0 0 0.5rem; }
+.call-link a { font-weight: 600; }
