@@ -790,7 +790,7 @@ html { scroll-padding-top: 1rem; }
 /* Hero: one worked example on the front card */
 .draft-ex { --i: 1.5; --z: 9; --lift: 10; padding-bottom: 62px; gap: 8px; }
 .d2 { --i: -0.2; } .d3 { --i: 3.2; } .d4 { --i: 1.5; --z: 1; }
-.draft-ex .ex-tag { align-self: flex-start; padding: 0.15rem 0.5rem; border: 1.5px solid #0A1F3D; border-radius: 999px; font: 700 0.6875rem/1.2 var(--f-sans); letter-spacing: 0.06em; text-transform: uppercase; color: #0A1F3D; }
+.draft-ex .ex-tag { align-self: flex-start; padding: 0.15rem 0.5rem; border: 1.5px solid #0A1F3D; border-radius: 999px; font: 700 0.8125rem/1.2 var(--f-sans); letter-spacing: 0.06em; text-transform: uppercase; color: #0A1F3D; }
 .draft-ex .draft-title { font-size: 1.0625rem; }
 .draft-ex .ex-text { display: block; font: 400 0.8125rem/1.35 var(--f-sans); color: #1B2B45; }
 .draft:not(.draft-ex) .draft-title { color: #5a5a50; }

@@ -71,7 +71,7 @@ function navHtml(current) {
 // site.json (one price, one payment); until then, an email to reserve a
 // founding place. The button carries data-main-cta, which the page script uses
 // (magnetic pull, hiding the phone bar while a main button is on screen).
-const MAIL_BODY = ["Hi Alana,", "", "I'd like to reserve a founding place in Business in a Box.", "", "My name:", "My business:", "Best number to reach me (optional):", "", "Thanks"].join(String.fromCharCode(10));
+const MAIL_BODY = ["Hi Alana,", "", "I'd like to reserve a founding place in Business in a Box.", "", "My name:", "My business:", "Best number to reach me (optional):", "How did you hear about us? (optional):", "Anything that would help you take part in the call? (optional):", "", "Thanks"].join(String.fromCharCode(10));
 
 function mailtoHref(site) {
   return "mailto:" + site.email + "?subject=" + encodeURIComponent("Business in a Box founding place") + "&body=" + encodeURIComponent(MAIL_BODY);
@@ -82,7 +82,7 @@ function copyHtml(site) {
 }
 
 function termsHtml() {
-  return '<p class="small terms-line"><a href="/terms">Read the starter terms</a> first: what you get, how paying works and your right to change your mind.</p>';
+  return '<p class="small terms-line"><a href="/terms">Read the terms</a> first: what you get, how paying works and your right to change your mind. <a href="/privacy">How we use your details</a>.</p>';
 }
 
 // "Rather talk first?" link to Alana's free Calendly call (site.json box.callLink).
@@ -99,7 +99,7 @@ function buyHtml(site, label, reassure) {
       '<div class="buy"><div class="buttons">' +
       '<a class="btn btn-primary" data-main-cta data-cursor href="' + escapeHtml(box.payOnceLink) + '">Pay ' + escapeHtml(box.priceOnce) + " and reserve my place</a>" +
       "</div>" + re + callHtml(site) +
-      '<p class="small">Opens Stripe, our payment provider, in this tab.</p>' + copyHtml(site) + termsHtml() + "</div>"
+      '<p class="small">Opens Stripe, our payment provider, in this tab. Our payment page always starts with buy.stripe.com. We never ask for card details by email. Not sure? <a href="' + escapeHtml("mailto:" + site.email) + '">Email us</a> before you pay.</p>' + copyHtml(site) + termsHtml() + "</div>"
     );
   }
   return (
@@ -120,6 +120,22 @@ function buyBarHtml(site) {
   return '<a class="btn btn-primary buybar-btn" data-bar-cta href="' + escapeHtml(mailtoHref(site)) + '">Reserve my place</a>';
 }
 
+// Canonical link and share tags on every page, from site.json siteUrl.
+function shareTags(html, site, current) {
+  if (!site.siteUrl) return "";
+  const url = site.siteUrl + (current === "/" ? "/" : current);
+  let tags = "";
+  if (html.indexOf('rel="canonical"') === -1) tags += '<link rel="canonical" href="' + escapeHtml(url) + '">\n';
+  if (html.indexOf('property="og:title"') === -1) {
+    const t = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "Growing What's Next";
+    const d = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
+    tags += '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Growing What&#39;s Next">\n<meta property="og:title" content="' + t + '">\n';
+    if (d) tags += '<meta property="og:description" content="' + d + '">\n';
+    tags += '<meta property="og:url" content="' + escapeHtml(url) + '">\n<meta property="og:image" content="' + escapeHtml(site.siteUrl) + '/images/alana-on-cream.jpg">\n<meta name="twitter:card" content="summary_large_image">\n';
+  }
+  return tags;
+}
+
 function renderPage(html, current) {
   const site = loadSite();
   const header = fs.readFileSync(path.join(partialsDir, "header.html"), "utf8");
@@ -132,11 +148,13 @@ function renderPage(html, current) {
     CLAUDE_PRICE: escapeHtml(site.claudePrice),
     BOX_PRICE_NUMBER: escapeHtml(String(site.box.priceOnce).replace(/[^0-9.]/g, "")),
     BOX_BUY: buyHtml(site),
-    BOX_BUY_HERO: buyHtml(site, null, "If the box isn't right for you, I'll tell you so before you pay."),
+    BOX_BUY_HERO: buyHtml(site, null, site.box.payButtonsOn && site.box.payOnceLink ? null : "If the box isn't right for you, I'll tell you so before you pay."),
+    CALL_LINK: callHtml(site),
     BOX_BUY_BAR: buyBarHtml(site),
     YEAR: String(new Date().getFullYear()),
   };
   let out = html.replace("<!--#header-->", header).replace("<!--#footer-->", footer);
+  out = out.replace("</head>", shareTags(out, site, current) + "</head>");
   out = out.replace(/\{\{([A-Z_]+)\}\}/g, function (m, key) {
     return Object.prototype.hasOwnProperty.call(tokens, key) ? tokens[key] : m;
   });
