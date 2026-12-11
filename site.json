@@ -1,11 +1,13 @@
 {
-  "_read_me": "The one place in this site for the contact email and the Business in a Box price. The price is a copy of Offer Check (https://claude.ai/artifact/NeSCfEDVF8D7ZX2FpeFUGR, database document offers/box), copied 9 Dec 2026. There is one price, one payment of 497 pounds, no instalments (Alana, 11 Dec 2026). Change Offer Check first, then this file, then commit and push. Leave payOnceLink empty until Alana has made the NEW Stripe link at this price (the 2 Dec links still charge the old price). While it is empty, the site shows a 'Reserve my founding place' email button instead.",
+  "_read_me": "The one place in this site for the contact email and the Business in a Box price. The price is a copy of Offer Check (https://claude.ai/artifact/NeSCfEDVF8D7ZX2FpeFUGR, database document offers/box), copied 9 Dec 2026. Two ways to pay (Alana, 11 Dec 2026): £497 in one payment, or 3 monthly payments of £179. No limit on founding places. Leave payOnceLink and payThreeLink empty until Alana has made the NEW Stripe links (the 2 Dec links still charge the old price). While payOnceLink is empty the site shows an email button to reserve a place; the 3-payment button appears once payThreeLink is set too.",
   "claudePrice": "Claude Pro is listed at $20 a month, plus tax, on claude.com/pricing (checked 11 December 2026). See the price in pounds there before you buy.",
   "email": "hi@growingwomeninbusiness.co.uk",
   "box": {
     "priceOnce": "£497",
-    "foundingWho": "first 10 buyers, who each agree to give honest feedback",
+    "payments": "3 monthly payments of £179 (£537 in all)",
+    "paymentsShort": "3 monthly payments of £179",
     "payOnceLink": "",
+    "payThreeLink": "",
     "callLink": "https://calendly.com/alana-arthurs/book-a-call"
   }
 }
