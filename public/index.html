@@ -3,25 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Growing What's Next | Tiny steps to your greatness</title>
-<meta name="description" content="Growing What's Next is Alana Arthurs' company in Cornwall. It runs Growing Women in Business and Growing Trades AI, sells Business in a Box, and is setting up the Growing What's Next Foundation.">
-<link rel="icon" href="/favicon.svg?v=20261211j" type="image/svg+xml">
-<link rel="stylesheet" href="/css/site.css?v=20261211j">
+<title>AI implementation for small businesses | Growing What's Next</title>
+<meta name="description" content="Alana Arthurs builds small businesses their own AI team: helpers, apps and websites set up around how you already work, with you in charge of every send. Book a free 30-minute call.">
+<link rel="icon" href="/favicon.svg?v=20261211k" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css?v=20261211k">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "ProfessionalService",
   "name": "Growing What's Next",
   "legalName": "Growing Whats Next LTD",
   "url": "https://growing-whats-next-site-production.up.railway.app/",
-  "description": "The company behind Growing Women in Business, Growing Trades AI and Business in a Box, setting up the Growing What's Next Foundation.",
+  "description": "AI implementation for small businesses: AI helpers, apps and websites built with the owner, around how they already work.",
   "email": "hi@growingwomeninbusiness.co.uk",
   "areaServed": "United Kingdom",
   "founder": { "@type": "Person", "name": "Alana Arthurs", "jobTitle": "Founder and CEO", "url": "https://www.alanaarthurs.com" },
-  "brand": [
-    { "@type": "Brand", "name": "Growing Women in Business", "url": "https://www.growingwomeninbusiness.com" },
-    { "@type": "Brand", "name": "Growing Trades AI", "url": "https://www.growingtradesai.com" },
-    { "@type": "Brand", "name": "Business in a Box" }
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Personalised AI implementation" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business in a Box" }, "price": "{{BOX_PRICE_NUMBER}}", "priceCurrency": "GBP" }
   ]
 }
 </script>
@@ -33,13 +32,18 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Growing What's Next</p>
-        <h1>Tiny steps to your greatness.</h1>
-        <p class="lead">We help small businesses get hours of their week back with AI, set up with you and built around how you already work. Money first, so we can help others grow their greatness too.</p>
+        <p class="eyebrow">AI implementation for small businesses</p>
+        <h1>Your own AI team, built with you, the way I built mine.</h1>
+        <p class="lead">I set up AI helpers, apps and websites around how your business already works, so the repeat jobs get done without you. They draft. You check, and you press send.</p>
         <div class="buttons">
-          <a class="btn btn-primary" href="/business-in-a-box">See Business in a Box</a>
-          <a class="btn btn-secondary" href="/our-websites">Visit our other websites</a>
+          <a class="btn btn-primary" href="{{CALL_URL}}">Book a free 30-minute call</a>
+          <a class="btn btn-secondary" href="#work">See what I've built</a>
         </div>
+        <ul class="facts" aria-label="At a glance">
+          <li>Building with Claude since July 2026</li>
+          <li>No coding background</li>
+          <li>Everything shown below is real and working</li>
+        </ul>
       </div>
       <div class="hero-photo">
         <img src="/images/alana-on-cream.jpg" width="1000" height="1325" alt="Alana Arthurs, founder of Growing What's Next, laughing, in a black top and turquoise beaded necklace on a cream background.">
@@ -47,35 +51,142 @@
     </div>
   </section>
 
-  <section class="section-tight" aria-labelledby="box-h">
+  <section class="section-tight" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="feature">
-        <div>
-          <p class="eyebrow">Our one offer right now</p>
-          <h2 id="box-h">Business in a Box</h2>
-          <p class="lead">Your own AI assistant, set up to know your business, your prices and the way you talk. It drafts your quotes, replies, posts and follow-ups. You check them and press send.</p>
-          <ul class="ticks">
-            <li>Your business folder with ready-made assistants, a progress page and a Notion template</li>
-            <li>A 90-minute set-up call with Alana, on your own computer</li>
-            <li>30 days of email questions, answered within one working day</li>
-          </ul>
-          <p><a href="/business-in-a-box">Everything in the box, who it's for and how it works</a></p>
-        </div>
-        <div class="price-box">
-          <p class="small">Founding price</p>
-          <p class="price">{{BOX_PRICE_ONCE}}</p>
-          <p>One payment.</p>
-          {{BOX_BUY}}
-        </div>
+      <p class="eyebrow">Proof, not promises</p>
+      <h2 id="work-h">What I've built</h2>
+      <p class="lead measure">I built my own business an AI team first, then started building them for clients. These are real screens. Where a client or their customers appear, names are changed and projects are made up.</p>
+      <div class="work-grid mt-2">
+        <figure class="work">
+          <div class="work-img"><img src="/images/work/hq-studio.jpg" width="1280" height="800" loading="lazy" alt="My HQ: a painted open-plan studio where each AI helper has a desk, with counts of helpers doing well, waiting for me and needing a check-up, and a front desk where I brief the team in plain English."></div>
+          <figcaption>
+            <h3>HQ, my office for AI helpers</h3>
+            <p>Every helper, what it did today and what it needs from me, on one screen. I brief the team in plain English, and nothing goes out without my yes.</p>
+            <p class="work-tag">My own business, shown with a made-up team</p>
+          </figcaption>
+        </figure>
+        <figure class="work">
+          <div class="work-img"><img src="/images/work/sop-start.jpg" width="1280" height="800" loading="lazy" alt="The SOP Library start page: a standard that every guide is written to, a finder for the right guide, and a register of points to confirm with a qualified person."></div>
+          <figcaption>
+            <h3>The SOP Library behind every build</h3>
+            <p>60 role guides, from website designer to data protection, each with a ready prompt. Every helper I build works to one of them, and anything legal, tax, money or safety is marked for a qualified person to confirm.</p>
+            <p class="work-tag">My own business</p>
+          </figcaption>
+        </figure>
+        <figure class="work">
+          <div class="work-img"><img src="/images/work/app-dashboard.jpg" width="1600" height="900" loading="lazy" alt="An interior design studio's app: a morning brief, decisions waiting with one-tap buttons such as Accept, Ask for a sample and Add to quote, and a drafted client email to check."></div>
+          <figcaption>
+            <h3>A custom app for an interior design studio</h3>
+            <p>Client sign-off, presentations, orders, quotes and a month of social posts from project photos, on one screen. Built after one discovery call.</p>
+            <p class="work-tag">Client work, name changed, made-up projects</p>
+          </figcaption>
+        </figure>
+        <figure class="work">
+          <div class="work-img"><img src="/images/work/app-portal.jpg" width="1600" height="900" loading="lazy" alt="The studio client portal: a blurred project photo, a kitchen layout drawing to sign off, and a Book a meeting panel showing only the designer&#39;s free times."></div>
+          <figcaption>
+            <h3>Its client portal</h3>
+            <p>The studio&#39;s clients sign off drawings and book a meeting from their own phone, without a chain of emails. Only the designer&#39;s free times show.</p>
+            <p class="work-tag">Client work, name changed, made-up projects</p>
+          </figcaption>
+        </figure>
+        <figure class="work">
+          <div class="work-img"><img src="/images/work/web-home.jpg" width="1600" height="900" loading="lazy" alt="The same studio's new website home page, with a large heading about whole-home interior design and a Begin a conversation button. Photos are blurred."></div>
+          <figcaption>
+            <h3>And a new website to match</h3>
+            <p>Written for the buyer, built to be found by search and AI tools, made accessible, and tested with ten made-up buyers before the client saw it.</p>
+            <p class="work-tag">Client work, name changed, photos blurred</p>
+          </figcaption>
+        </figure>
+        <figure class="work">
+          <div class="work-img work-img-phone"><img src="/images/work/vector-phone.png" width="470" height="900" loading="lazy" alt="Vector Site Hub on a phone: today's jobs listed with job numbers, site leads, start times and a wind check, plus tabs for Jobs, Report, Kit and Safety."></div>
+          <figcaption>
+            <h3>A site app for a rope access firm</h3>
+            <p>A technician halfway down a wall spots a cracked joint: two taps for photo, tag, done. Jobs, site reports, kit checks and safety paperwork in one place.</p>
+            <p class="work-tag">In build, made-up jobs shown</p>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="family-h">
+  <section class="section section-paper" aria-labelledby="how-h">
     <div class="wrap">
-      <p class="eyebrow">One company, four ways in</p>
-      <h2 id="family-h">Find the part that's right for you</h2>
-      <p class="lead">Growing What's Next is the company. Each of these does one job well, and Business in a Box is the same on every one of our sites, so wherever you find us, you end up in the right place.</p>
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-h">Four steps, one at a time</h2>
+      <ol class="steps mt-15">
+        <li><strong>A free 30-minute call</strong>You tell me where your week goes. I tell you honestly whether AI can help, and if it can't, I'll say so.</li>
+        <li><strong>Map your week</strong>We list the jobs you do. Most "only me" jobs turn out to be habit or missing instructions, so a helper can take them.</li>
+        <li><strong>Build together</strong>Your helpers, app or website, built around how you already work, one piece at a time, tested before you use it.</li>
+        <li><strong>You stay in charge</strong>Helpers draft and you decide. Nothing is sent, paid or deleted without your click.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ways-h">
+    <div class="wrap">
+      <p class="eyebrow">Two ways to work with me</p>
+      <h2 id="ways-h">Start small, or have it built for you</h2>
+      <div class="grid grid-2 mt-2">
+        <article class="card card-top way">
+          <p class="label">Built for your business</p>
+          <h3>Personalised AI implementation</h3>
+          <p>For businesses that want more than a starter kit: a team of helpers, a client portal, a site app or a website, built around your work and your words.</p>
+          <ul class="ticks">
+            <li>Starts with a free 30-minute call</li>
+            <li>Priced to your business after the call, so you only pay for what you need</li>
+            <li>Every build tested before you use it</li>
+          </ul>
+          <div class="buttons"><a class="btn btn-primary" href="{{CALL_URL}}">Book a free 30-minute call</a></div>
+        </article>
+        <article class="card card-top way">
+          <p class="label">The starter step</p>
+          <h3>Business in a Box</h3>
+          <p>Your own AI assistant, set up to know your business, your prices and the way you talk. It drafts your quotes, replies, posts and follow-ups.</p>
+          <ul class="ticks">
+            <li>{{BOX_PRICE_ONCE}} founding price, one payment</li>
+            <li>Set up with me on your own computer</li>
+            <li>Plus your own Claude plan, paid monthly to Anthropic</li>
+          </ul>
+          <div class="buttons"><a class="btn btn-secondary" href="/business-in-a-box">See what's in the box</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper" aria-labelledby="alana-h">
+    <div class="wrap about-grid">
+      <div class="photo-round">
+        <img src="/images/alana-face.jpg" width="400" height="400" alt="Alana Arthurs smiling, head and shoulders, on a plain white background.">
+      </div>
+      <div class="measure">
+        <p class="eyebrow">Founder and CEO</p>
+        <h2 id="alana-h">Hello, I'm Alana</h2>
+        <p>Since 2019 I've helped grow a Cornish rope access company tenfold, into a multi-million pound business. In July 2026 I started building with AI, with no coding background, and I haven't stopped.</p>
+        <p>Everything on this page started as one line on a list of jobs I wanted off my plate. I build for you the way I built for myself: tiny steps, tested, and you in charge.</p>
+        <p><a href="/about">More about Alana and the company</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-h">
+    <div class="wrap measure-wide">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-h">What people ask before the call</h2>
+      <div class="faq mt-15">
+        <details><summary>Do I need to be technical?</summary><div><p>No. I wasn't. You tell me how your business works in your own words, and I do the building. You'll learn just enough to use it with confidence.</p></div></details>
+        <details><summary>What does it cost?</summary><div><p>Business in a Box is {{BOX_PRICE_ONCE}}, one payment, plus your own Claude plan paid monthly to Anthropic. Personalised implementation is priced to your business after the free call, once we both know what's worth building. There's no charge for the call.</p></div></details>
+        <details><summary>Which AI do you use?</summary><div><p>Claude, made by a company called Anthropic. You have your own account, so your business and your files stay in your hands.</p></div></details>
+        <details><summary>Can the AI get things wrong?</summary><div><p>Yes. AI drafts can be wrong, so you check every figure and every word before anything goes out. That's why the helpers draft and you decide.</p></div></details>
+        <details><summary>What about my clients' details?</summary><div><p>Your files sit on your own computer and in your own Claude account. We don't keep copies. Client health details, card numbers and other private records stay out of it.</p></div></details>
+        <details><summary>Where are you based?</summary><div><p>Cornwall. I work with businesses across the UK over video calls.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="family-h">
+    <div class="wrap">
+      <p class="eyebrow">Part of Growing What's Next</p>
+      <h2 id="family-h">The rest of the family</h2>
       <div class="grid grid-2 mt-2">
         <article class="card card-top card-gwib">
           <p class="label">For women in business</p>
@@ -105,43 +216,15 @@
     </div>
   </section>
 
-  <section class="section section-navy" aria-labelledby="values-h">
-    <div class="wrap">
-      <p class="eyebrow">What we stand for</p>
-      <h2 id="values-h">Our five values</h2>
-      <ul class="values mt-15">
-        <li><strong>Tiny steps to your greatness</strong><span>Small, steady moves you can make this week.</span></li>
-        <li><strong>You're worth more</strong><span>Your time and your skills deserve a fair price.</span></li>
-        <li><strong>Build what's yours</strong><span>You own your files, your words and your business.</span></li>
-        <li><strong>Honest, always</strong><span>If something isn't right for you, we'll say so.</span></li>
-        <li><strong>Wealth that lifts everyone</strong><span>Never at anyone's expense.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="alana-h">
-    <div class="wrap about-grid">
-      <div class="photo-round">
-        <img src="/images/alana-face.jpg" width="400" height="400" alt="Alana Arthurs smiling, head and shoulders, on a plain white background.">
-      </div>
-      <div class="measure">
-        <p class="eyebrow">Founder and CEO</p>
-        <h2 id="alana-h">Hello, I'm Alana</h2>
-        <p>I had a rough start, then eight years with a kind foster family in Cornwall. I had to learn the basics, like asking for help, by doing.</p>
-        <p>Since then I've helped grow a Cornish rope access company tenfold over seven years, into a multi-million pound business, and I've built my own businesses with AI. Growing What's Next is where all of that comes together: practical help that pays its way, and a Foundation that passes it on.</p>
-        <p><a href="/about">More about Alana and the company</a></p>
-      </div>
-    </div>
-  </section>
-
   <section class="section section-navy center" aria-labelledby="next-h">
     <div class="wrap">
       <h2 id="next-h">Start with one tiny step</h2>
-      <p class="lead">Have a look at Business in a Box, or email us a question. A real person reads every email.</p>
+      <p class="lead">A free 30-minute call. You'll leave with an honest view of what AI could take off your plate, whether or not we work together.</p>
       <div class="buttons center-buttons">
-        <a class="btn btn-primary" href="/business-in-a-box">See Business in a Box</a>
-        <a class="btn btn-secondary" href="/contact">Contact us</a>
+        <a class="btn btn-primary" href="{{CALL_URL}}">Book a free 30-minute call</a>
+        <a class="btn btn-secondary" href="/contact">Email a question instead</a>
       </div>
+      <p class="small mt-15">Not ready to talk? <a href="/free-gift">Get the free Evenings Back checklist</a>.</p>
     </div>
   </section>
 

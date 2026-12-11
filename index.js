@@ -150,6 +150,7 @@ function renderPage(html, current) {
     BOX_BUY: buyHtml(site),
     BOX_BUY_HERO: buyHtml(site, null, site.box.payButtonsOn && site.box.payOnceLink ? null : "If the box isn't right for you, I'll tell you so before you pay."),
     CALL_LINK: callHtml(site),
+    CALL_URL: escapeHtml(site.box.callLink || "/contact"),
     BOX_BUY_BAR: buyBarHtml(site),
     YEAR: String(new Date().getFullYear()),
   };
