@@ -3,123 +3,430 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Business in a Box | Growing What's Next</title>
-<meta name="description" content="Business in a Box: your own AI assistant, set up with you on a 90-minute call, that knows your business, your prices and the way you talk. For any small business.">
+<title>Business in a Box: get your evenings back | Growing What's Next</title>
+<meta name="description" content="Business in a Box is your own AI assistant, set up with you on a 90-minute call. It knows your business, your prices and the way you talk, and drafts your quotes, replies, posts and follow-ups. You check them and press send.">
+<meta name="theme-color" content="#FDF9F1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Business in a Box: get your evenings back">
+<meta property="og:description" content="Your own AI assistant, set up with you on a 90-minute call. It drafts your quotes, replies, posts and follow-ups. You check them and press send.">
+<meta property="og:image" content="https://growing-whats-next-site-production.up.railway.app/images/alana-on-cream.jpg">
+<meta property="og:url" content="https://growing-whats-next-site-production.up.railway.app/business-in-a-box">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"Growing What's Next","url":"https://growing-whats-next-site-production.up.railway.app","email":"{{EMAIL}}","areaServed":"GB","founder":{"@type":"Person","name":"Alana Arthurs"}},
+{"@type":"Product","name":"Business in a Box","description":"Business in a Box is your own AI assistant, set up with you on a 90-minute call. It knows your business, your prices and the way you talk. It drafts your quotes, replies, posts and follow-ups. You check them and press send.","brand":{"@type":"Organization","name":"Growing What's Next"},"offers":{"@type":"Offer","price":"{{BOX_PRICE_NUMBER}}","priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://growing-whats-next-site-production.up.railway.app/business-in-a-box"}}
+]}
+</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/box.css?v=20261211e">
+<script src="/js/box.js?v=20261211c" defer></script>
 </head>
-<body>
+<body class="funnel" data-page="box">
+<div class="progress" aria-hidden="true"><span></span></div>
 <!--#header-->
 <main id="main">
 
-  <section class="hero">
-    <div class="wrap feature">
-      <div>
-        <p class="eyebrow">For any small business</p>
-        <h1>Business in a Box</h1>
-        <p class="lead">Your own AI assistant, set up to know your business, your prices and the way you talk. It drafts your quotes, replies, posts and follow-ups. You check them and press send.</p>
-        <p>It's the same box on every one of our sites: Growing Women in Business, Growing Trades AI and here. However you found us, this is the place to get it.</p>
+  <div class="wrap tool-row">
+    <button type="button" class="theme-btn js-only" data-theme-toggle aria-pressed="false"><span class="theme-ico" aria-hidden="true"></span>Dark mode</button>
+  </div>
+
+  <!-- 1. HERO -->
+  <section class="hero2" id="start" data-chapter="Start" data-mood="cream" aria-labelledby="h1">
+    <div class="hero-grain" aria-hidden="true"></div>
+    <div class="wrap hero2-grid">
+      <div class="hero2-copy">
+        <p class="kicker">Business in a Box · for small businesses</p>
+        <h1 id="h1" class="display">Get your evenings back from the quotes and the paperwork.</h1>
+        <p class="sub">Business in a Box is your own AI assistant, set up with you on a 90-minute call. It knows your business, your prices and the way you talk. It drafts your quotes, replies, posts and follow-ups. You check them and press send.</p>
+        <p class="personal" data-personal hidden>You said <strong data-personal-answer></strong> eats your evenings most. That's where your set-up call starts.</p>
+        <p class="price-line"><strong class="price-big">{{BOX_PRICE_ONCE}}</strong> founding price, one payment. Plus your own Claude plan, paid monthly to Anthropic. For the {{BOX_FOUNDING_WHO}}.</p>
+        {{BOX_BUY_HERO}}
+        <p class="quiet"><a href="/free-gift">Not sure yet? Get the free Evenings Back checklist</a></p>
+        <ul class="trust" data-reveal>
+          <li><span class="ico-slot" data-icon="clock"></span>90-minute set-up call with Alana</li>
+          <li><span class="ico-slot" data-icon="mail"></span>30 days of email questions</li>
+          <li><span class="ico-slot" data-icon="tick"></span>You always press send</li>
+        </ul>
       </div>
-      <div class="price-box" aria-labelledby="price-h">
-        <h2 id="price-h" class="small">Founding price</h2>
-        <p class="price">{{BOX_PRICE_ONCE}}</p>
-        <p>or {{BOX_PAYMENTS}}. For the {{BOX_FOUNDING_WHO}}.</p>
+      <div class="drafts-wrap">
+        <div class="drafts" data-drafts>
+          <div class="draft d1 draft-ex">
+            <span class="ex-tag">Example draft</span>
+            <span class="draft-title">Quote: kitchen wall tiling</span>
+            <span class="ex-text">Hi Jo, thanks for having me round on Tuesday.</span>
+            <span class="ex-text">Supply and fit wall tiles, kitchen splashback: £[your price]</span>
+            <span class="ex-text">I can start the week of [date].</span>
+            <span class="ex-text">Any questions, just reply to this message.</span>
+            <span class="stamp">Drafted for you to check</span>
+          </div>
+          <div class="draft d2" aria-hidden="true"><span class="draft-title">Reply</span><span class="bars"><span class="b b3"></span><span class="b b1"></span><span class="b b4"></span><span class="b b2"></span><span class="b b5"></span></span></div>
+          <div class="draft d3" aria-hidden="true"><span class="draft-title">Invoice reminder</span><span class="bars"><span class="b b2"></span><span class="b b4"></span><span class="b b1"></span><span class="b b5"></span><span class="b b3"></span></span></div>
+          <div class="draft d4" aria-hidden="true"><span class="draft-title">Post</span><span class="bars"><span class="b b4"></span><span class="b b2"></span><span class="b b5"></span><span class="b b1"></span><span class="b b3"></span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who's helping, up top -->
+  <section class="alana-strip" aria-label="Who is helping">
+    <div class="wrap strip">
+      <img class="strip-img" src="/images/alana-face.jpg" width="72" height="72" alt="Alana Arthurs">
+      <div>
+        <p class="strip-1">You'll set it up with Alana Arthurs, founder of Growing What's Next, based in Cornwall.</p>
+        <p class="strip-2">Since 2019 she's helped grow a Cornish rope access company tenfold, into a multi-million pound business. <a href="#alana">More about Alana</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROBLEM, with the day slider -->
+  <section class="section story" id="familiar" data-chapter="Sound familiar?" data-mood="warm" aria-labelledby="familiar-h">
+    <div class="wrap">
+      <p class="kicker">01 · Sound familiar?</p>
+      <h2 id="familiar-h" class="h2">Brilliant at the work. Buried in everything around it.</h2>
+      <div class="story-grid">
+        <ul class="pull-lines plain-lines" data-lines>
+          <li>You're good at what you do. It's everything around it that's wearing you down.</li>
+          <li>You're writing quotes at ten at night, and half the time the job's already gone to someone else.</li>
+          <li>Everything's in your head. If you're off for a week, the whole place stops.</li>
+          <li>You know you should be posting and asking for reviews. When?</li>
+          <li>Everyone keeps saying use AI, and you don't know where to start.</li>
+        </ul>
+        <div class="story-visual" aria-hidden="true">
+          <div class="story-stage">
+            <figure class="papers" data-pile>
+              <span class="paper p1"><span class="pb pb1"></span><span class="pb pb2"></span><span class="pb pb3"></span></span>
+              <span class="paper p2 x"><span class="pb pb2"></span><span class="pb pb1"></span><span class="pb pb3"></span></span>
+              <span class="paper p3"><span class="pb pb3"></span><span class="pb pb2"></span><span class="pb pb1"></span></span>
+              <span class="paper p4 x"><span class="pb pb1"></span><span class="pb pb3"></span><span class="pb pb2"></span></span>
+              <span class="paper p5"><span class="pb pb2"></span><span class="pb pb3"></span><span class="pb pb1"></span></span>
+              <span class="paper p6"><span class="pb pb1"></span><span class="pb pb2"></span><span class="pb pb3"></span></span>
+              <figcaption class="cap">Before</figcaption>
+            </figure>
+            <figure class="papers is-tidy tidy-static">
+              <span class="paper p1"><span class="pb pb1"></span><span class="pb pb2"></span><span class="pb pb3"></span></span>
+              <span class="paper p2"><span class="pb pb2"></span><span class="pb pb1"></span><span class="pb pb3"></span></span>
+              <span class="paper p3"><span class="pb pb3"></span><span class="pb pb2"></span><span class="pb pb1"></span></span>
+              <span class="paper p4"><span class="pb pb1"></span><span class="pb pb3"></span><span class="pb pb2"></span></span>
+              <span class="paper p5"><span class="pb pb2"></span><span class="pb pb3"></span><span class="pb pb1"></span></span>
+              <span class="paper p6"><span class="pb pb1"></span><span class="pb pb2"></span><span class="pb pb3"></span></span>
+              <figcaption class="cap">After</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <p class="story-close">None of that is because you're doing it wrong. A blank AI chat knows nothing about your business, so it gives you blank answers. The box starts with your business.</p>
+
+      <div class="day" id="day">
+        <p class="kicker">Your day</p>
+        <h3 class="h2 h2-s">What the box is set up to change.</h3>
+        <div class="ba" data-ba>
+          <div class="ba-stage">
+            <div class="ba-side ba-now"><h4>Now</h4><p>Up early, work all day, then the inbox and the quotes at night. Into bed thinking about what's been forgotten.</p></div>
+            <div class="ba-side ba-after"><h4>With the box</h4><p>The day starts with a clear list. Your assistant has drafted the admin. A quick check, it goes out, and the evening is yours.</p></div>
+            <div class="ba-line js-only" aria-hidden="true"><span class="ba-knob"></span></div>
+          </div>
+          <div class="ba-control js-only">
+            <label for="ba-range">Slide between now and with the box</label>
+            <input type="range" id="ba-range" min="0" max="100" value="50">
+          </div>
+        </div>
+        <p class="small ba-small">This is what the box sets out to do. It isn't a promise of hours saved.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. THE LOOP -->
+  <section class="section loop" id="loop" data-chapter="How it works" data-mood="warm" aria-labelledby="loop-h">
+    <div class="wrap">
+      <p class="kicker">02 · How it works</p>
+      <h2 id="loop-h" class="h2">Four steps, every day. You stay in charge of the last one.</h2>
+      <div class="loop-grid">
+        <div class="ring-wrap js-only" data-ring="Drag">
+          <svg class="ring" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+            <circle class="ring-track" cx="200" cy="200" r="140" fill="none" stroke-width="1"/>
+            <circle class="ring-draw" cx="200" cy="200" r="140" fill="none" stroke-width="2" pathLength="1" transform="rotate(-90 200 200)"/>
+            <g class="ring-points" data-points>
+              <g class="pt" data-i="0" transform="translate(200 60)"><g class="pt-in"><circle r="34"/><g class="pt-icon" data-icon-svg="ask"></g></g></g>
+              <g class="pt" data-i="1" transform="translate(340 200)"><g class="pt-in"><circle r="34"/><g class="pt-icon" data-icon-svg="draft"></g></g></g>
+              <g class="pt" data-i="2" transform="translate(200 340)"><g class="pt-in"><circle r="34"/><g class="pt-icon" data-icon-svg="check"></g></g></g>
+              <g class="pt" data-i="3" transform="translate(60 200)"><g class="pt-in"><circle r="34"/><g class="pt-icon" data-icon-svg="send"></g></g></g>
+            </g>
+          </svg>
+          <div class="ring-centre" aria-hidden="true"><span class="ring-count" data-ring-count>Step 1 of 4</span><span class="ring-word" data-ring-word>Ask</span></div>
+        </div>
+        <div class="loop-side">
+          <div class="loop-tabs js-only" role="group" aria-label="The four steps">
+            <button type="button" class="loop-tab" data-tab="0" aria-pressed="true">Ask</button>
+            <button type="button" class="loop-tab" data-tab="1" aria-pressed="false">Draft</button>
+            <button type="button" class="loop-tab" data-tab="2" aria-pressed="false">Check</button>
+            <button type="button" class="loop-tab" data-tab="3" aria-pressed="false">Send</button>
+          </div>
+          <ol class="loop-panels" data-panels>
+            <li class="loop-panel" data-panel="0"><span class="panel-ico" data-icon="ask"></span><h3>Ask</h3><p>You ask, in plain English. "Draft a quote for the Hendersons' kitchen." No special words needed.</p></li>
+            <li class="loop-panel" data-panel="1"><span class="panel-ico" data-icon="draft"></span><h3>Draft</h3><p>It drafts in your voice, with your prices and your way of doing things, because the box is set up with your business first.</p></li>
+            <li class="loop-panel" data-panel="2"><span class="panel-ico" data-icon="check"></span><h3>Check</h3><p>You read it, change anything you like, and decide.</p></li>
+            <li class="loop-panel" data-panel="3"><span class="panel-ico" data-icon="send"></span><h3>Send</h3><p>You press send. Nothing goes out without you.</p></li>
+          </ol>
+          <p class="deck-count js-only" data-panel-count aria-hidden="true">1 of 4</p>
+        </div>
+      </div>
+      <div class="loop-cta">
+        <p class="loop-ready">Ready when you are.</p>
         {{BOX_BUY}}
       </div>
     </div>
   </section>
 
-  <section class="section section-paper" aria-labelledby="get-h">
-    <div class="wrap split">
-      <div>
-        <h2 id="get-h">What you get</h2>
-        <ul class="ticks">
-          <li><strong>The full Business in a Box.</strong> Your progress page, your business folder with its ready-made assistants, and a Notion template.</li>
-          <li><strong>A 90-minute set-up call with Alana.</strong> We get it working on your computer together, so you're not left to work it out alone.</li>
-          <li><strong>30 days of email questions,</strong> answered within one working day.</li>
-        </ul>
-      </div>
-      <div class="panel panel-gold">
-        <h2 class="h3-size">What you'll need</h2>
-        <ul class="ticks">
-          <li>A computer, Windows or Mac.</li>
-          <li>Your own paid Claude plan. Claude is the AI the box runs on, made by a company called Anthropic, and you pay them for it separately each month. <a href="https://claude.com/pricing">See Claude's plans and prices on claude.com</a>.</li>
-          <li>About two hours over your first fortnight.</li>
-        </ul>
+  <!-- 7. OFFER STACK -->
+  <section class="section offer-sec" id="offer" data-chapter="What you get" data-mood="cream" aria-labelledby="offer-h">
+    <div class="wrap">
+      <p class="kicker">03 · What you get</p>
+      <h2 id="offer-h" class="h2">Everything in the box.</h2>
+      <div class="offer-layout">
+        <div class="offer-main">
+          <ul class="offers" data-offers>
+            <li class="offer" data-offer="a" data-hairline><h3 class="offer-h">Your business folder and its ready-made assistants</h3><p class="offer-desc">Your prices, your services and the way you talk, written down once, so every draft starts from your business instead of a blank page.</p></li>
+            <li class="offer" data-offer="b" data-hairline><h3 class="offer-h">Your progress page</h3><p class="offer-desc">One page that shows what's set up and what's next, so you always know where you are.</p></li>
+            <li class="offer" data-offer="c" data-hairline><h3 class="offer-h">A Notion template</h3><p class="offer-desc">A tidy place for your notes and plans. Notion is a note-taking app, and it has a free plan.</p></li>
+            <li class="offer" data-offer="d" data-hairline><h3 class="offer-h">A 90-minute set-up call with Alana</h3><p class="offer-desc">We set it up together on your computer. You're not left to work it out alone.</p></li>
+            <li class="offer" data-offer="e" data-hairline><h3 class="offer-h">30 days of email questions</h3><p class="offer-desc">Stuck on something? Email it. You'll get an answer within one working day.</p></li>
+          </ul>
+          <div class="need" data-hairline>
+            <h3>You'll need</h3>
+            <p>A computer, Windows or Mac. Your own paid Claude plan, the AI the box runs on, paid monthly to Anthropic: {{CLAUDE_PRICE}} About two hours over your first fortnight.</p>
+            <p><a href="https://claude.com/pricing">See Claude's plans and prices on claude.com</a></p>
+          </div>
+        </div>
+        <div class="price-block" data-hairline>
+          <p class="price-huge">{{BOX_PRICE_ONCE}}</p>
+          <p class="price-sub">Founding price, one payment.</p>
+          <p>For the {{BOX_FOUNDING_WHO}} after their set-up call. When we have five named results to show you, the price goes up to £697.</p>
+          <p class="claude-line">Plus your own Claude plan, paid monthly to Anthropic: {{CLAUDE_PRICE}}</p>
+          {{BOX_BUY}}
+          <p class="small ask-line">Questions first? Email <a href="{{MAILTO}}">{{EMAIL}}</a> and we'll answer within one working day.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="how-h">
-    <div class="wrap">
-      <h2 id="how-h">How it works</h2>
-      <ol class="steps">
-        <li><strong>Get in touch</strong>Email to reserve a founding place. We'll send the full terms and a secure payment link.</li>
-        <li><strong>Book your call</strong>Once you've paid, we pick a time for your 90-minute set-up call.</li>
-        <li><strong>Set up together</strong>On the call we set the box up on your computer, with your prices, your words and your jobs.</li>
-        <li><strong>Use it, ask anything</strong>For 30 days, email any question and get an answer within one working day.</li>
+  <!-- 8. TIMELINE -->
+  <section class="section" id="next" data-chapter="What happens next" data-mood="warm" aria-labelledby="next-h">
+    <div class="wrap next-wrap">
+      <div>
+        <p class="kicker">04 · What happens next</p>
+        <h2 id="next-h" class="h2">What happens after you say yes.</h2>
+      </div>
+      <ol class="timeline" data-timeline>
+        <li class="tl-step"><h3 class="tl-h">You email to reserve</h3><div class="tl-body"><p>Press the button, add your name and business, and send.</p></div></li>
+        <li class="tl-step"><h3 class="tl-h">We send the terms and a payment link</h3><div class="tl-body"><p>Within one working day. Read them first. You pay nothing until you're happy.</p></div></li>
+        <li class="tl-step"><h3 class="tl-h">You book your set-up call</h3><div class="tl-body"><p>Once you've paid, we pick a 90-minute slot that suits you.</p></div></li>
+        <li class="tl-step"><h3 class="tl-h">We set it up together</h3><div class="tl-body"><p>On your computer, with your prices, your words and your jobs.</p></div></li>
+        <li class="tl-step"><h3 class="tl-h">30 days of questions</h3><div class="tl-body"><p>Email anything. Answers within one working day.</p></div></li>
       </ol>
     </div>
   </section>
 
-  <section class="section section-paper" aria-labelledby="fit-h">
+  <!-- 3. SELF-CHECK -->
+  <section class="section" id="check" data-chapter="Where are you now?" data-mood="cream" aria-labelledby="check-h">
+    <div class="wrap check-wrap">
+      <div class="check-intro">
+        <p class="kicker">05 · Where are you now?</p>
+        <h2 id="check-h" class="h2">Where are you now?</h2>
+        <p class="lead">Answer three questions and this page shapes itself around you. Your answers stay in this tab and are sent nowhere.</p>
+        <p class="small no-js-only">This short check needs JavaScript. Everything else on the page, and the free checklist, works without it.</p>
+      </div>
+      <div class="check-body js-only">
+        <form class="selfcheck" id="selfcheck" novalidate>
+          <fieldset class="q">
+            <legend>What eats your evenings most?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="q1" value="quotes"><span class="choice-box"><span class="choice-tick" aria-hidden="true"></span><span class="choice-text">Quotes and proposals</span></span></label>
+              <label class="choice"><input type="radio" name="q1" value="invoices"><span class="choice-box"><span class="choice-tick" aria-hidden="true"></span><span class="choice-text">Chasing invoices</span></span></label>
+              <label class="choice"><input type="radio" name="q1" value="emails"><span class="choice-box"><span class="choice-tick" aria-hidden="true"></span><span class="choice-text">Emails and replies</span></span></label>
+              <label class="choice"><input type="radio" name="q1" value="posts"><span class="choice-box"><span class="choice-tick" aria-hidden="true"></span><span class="choice-text">Posts and reviews</span></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q">
+            <legend>How have you got on with AI so far?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="q2" value="new"><span class="choice-box"><span class="choice-tick" aria-hidden="true"></span><span class="choice-text">Haven't really tried it</span></span></label>
+              <label class="choice"><input type="radio" name="q2" value="bland"><span class="choice-box"><span class="choice-tick" aria-hidden="true"></span><span class="choice-text">Tried it, got bland answers</span></span></label>
+              <label class="choice"><input type="radio" name="q2" value="some"><span class="choice-box"><span class="choice-tick" aria-hidden="true"></span><span class="choice-text">I use it a bit already</span></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q">
+            <legend>Who would use it?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="q3" value="solo"><span class="choice-box"><span class="choice-tick" aria-hidden="true"></span><span class="choice-text">Just me</span></span></label>
+              <label class="choice"><input type="radio" name="q3" value="few"><span class="choice-box"><span class="choice-tick" aria-hidden="true"></span><span class="choice-text">Me and one or two others</span></span></label>
+              <label class="choice"><input type="radio" name="q3" value="team"><span class="choice-box"><span class="choice-tick" aria-hidden="true"></span><span class="choice-text">A team of ten or more</span></span></label>
+            </div>
+          </fieldset>
+        </form>
+        <div class="check-result" id="check-result" aria-live="polite"></div>
+        <div class="plan js-plan" id="plan" hidden>
+          <div class="plan-card" data-hairline>
+            <p class="kicker">Your plan</p>
+            <h3 class="plan-title">My Business in a Box plan</h3>
+            <ol class="plan-steps">
+              <li><strong>Reserve</strong><span>Email to reserve your founding place.</span></li>
+              <li><strong>Set up together</strong><span>A 90-minute call, on your computer.</span></li>
+              <li><strong>First drafts: <span data-plan-first>quotes</span></strong><span>We get your first one drafted together.</span></li>
+              <li><strong>30 days of questions</strong><span>Email anything. Answers within one working day.</span></li>
+            </ol>
+            <p class="small">Your plan describes the steps. It isn't a promise of results.</p>
+          </div>
+          <button type="button" class="btn btn-quiet" data-save-plan>Save my plan as a picture</button>
+          <p class="small plan-note" data-plan-note aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CALCULATOR -->
+  <section class="section calc-sec" id="numbers" data-chapter="Your numbers" data-mood="warm" aria-labelledby="numbers-h">
     <div class="wrap">
-      <h2 id="fit-h">Is it right for you?</h2>
-      <div class="split">
-        <div class="panel">
+      <p class="kicker">06 · Your numbers</p>
+      <h2 id="numbers-h" class="h2">What the back office costs you now.</h2>
+      <p class="lead">Three quick guesses. Nothing is saved or sent.</p>
+      <p class="small no-js-only">The sliders for this need JavaScript. The sum is simple: evenings a week, times hours each evening, times 46 working weeks, times what an hour of your time is worth.</p>
+      <div class="calc js-only" data-calc data-price="{{BOX_PRICE_ONCE}}">
+        <div class="calc-controls">
+          <div class="slider">
+            <div class="slider-top"><label for="c-eve">Evenings a week you spend on admin</label><output for="c-eve" class="slider-val" data-out="eve">–</output></div>
+            <input type="range" id="c-eve" min="0" max="7" step="1" value="0">
+          </div>
+          <div class="slider">
+            <div class="slider-top"><label for="c-hrs">Hours each of those evenings</label><output for="c-hrs" class="slider-val" data-out="hrs">–</output></div>
+            <input type="range" id="c-hrs" min="0" max="4" step="0.5" value="0">
+          </div>
+          <div class="slider">
+            <div class="slider-top"><label for="c-rate">What an hour of your time is worth, £</label><output for="c-rate" class="slider-val" data-out="rate">–</output></div>
+            <input type="range" id="c-rate" min="15" max="150" step="5" value="15">
+          </div>
+        </div>
+        <div class="calc-results">
+          <div class="res res-big"><p class="res-label">Hours a week</p><p class="res-num" data-res="week">–</p></div>
+          <div class="res res-dial">
+            <svg class="dial" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="dial-track" cx="60" cy="60" r="50" fill="none" stroke-width="8"/><circle class="dial-arc" data-dial cx="60" cy="60" r="50" fill="none" stroke-width="8" stroke-linecap="round" pathLength="1" transform="rotate(-90 60 60)"/></svg>
+            <div class="dial-text"><p class="res-num res-num-s" data-res="year">–</p><p class="res-label">Hours a year</p></div>
+          </div>
+          <div class="res res-val"><p class="res-label">Worth a year</p><p class="res-num res-num-s" data-res="value">–</p></div>
+        </div>
+        <p class="calc-sentence" id="calc-sentence" aria-live="polite">Move the sliders to see your own numbers.</p>
+        <p class="small">These are estimates from your own guesses, not figures from us, and not a promise of time saved. Hours a year are your weekly hours times 46 working weeks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. ALANA -->
+  <section class="section alana" id="alana" data-chapter="Who's helping" data-mood="cream" aria-labelledby="alana-h">
+    <div class="wrap alana-grid">
+      <figure class="alana-photo" data-photo>
+        <div class="alana-frame"><img src="/images/alana-face.jpg" width="400" height="400" loading="lazy" alt="Alana Arthurs, founder of Growing What's Next"></div>
+      </figure>
+      <div class="alana-copy">
+        <p class="kicker">07 · Who's helping</p>
+        <h2 id="alana-h" class="h2">You'll be setting it up with Alana.</h2>
+        <p class="alana-text">I set small businesses up with their own AI assistant, one call at a time. If the box isn't right for you, I'll tell you so before you pay.</p>
+        <p><a href="/about">More about Alana and Growing What's Next</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FEEDBACK -->
+  <section class="section" id="feedback" data-chapter="Feedback" data-mood="warm" aria-labelledby="feedback-h">
+    <div class="wrap">
+      <p class="kicker">08 · Feedback</p>
+      <h2 id="feedback-h" class="h2">Our first buyers' words will go here.</h2>
+      <p class="lead">Business in a Box is new, so there are no reviews yet, and we won't make any up. The first 10 buyers get the founding price and agree to share honest feedback after their set-up call. Their words, good or bad, will go on this page.</p>
+      <div class="slots" aria-hidden="true">
+        <div class="slot"><span class="slot-line sl1"></span><span class="slot-line sl2"></span><span class="slot-line sl3"></span></div>
+        <div class="slot"><span class="slot-line sl2"></span><span class="slot-line sl1"></span><span class="slot-line sl3"></span></div>
+        <div class="slot"><span class="slot-line sl3"></span><span class="slot-line sl2"></span><span class="slot-line sl1"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. FIT -->
+  <section class="section" id="fit" data-chapter="Is it for you?" data-mood="cream" aria-labelledby="fit-h">
+    <div class="wrap">
+      <p class="kicker">Before you decide</p>
+      <h2 id="fit-h" class="h2">Is it right for you?</h2>
+      <div class="fit-grid">
+        <div class="fit-col fit-yes" data-hairline>
           <h3>It's a good fit if</h3>
-          <ul class="ticks">
+          <ul class="fit-list">
             <li>You run a small business and the same messages, quotes and posts eat your evenings.</li>
             <li>You're happy to pay for your own Claude plan.</li>
             <li>You'd like help setting it up, not another course to watch.</li>
           </ul>
         </div>
-        <div class="panel panel-gold">
+        <div class="fit-col fit-no">
           <h3>It isn't right yet if</h3>
-          <ul class="ticks">
+          <ul class="fit-list fit-list-no">
             <li>You don't have a computer you can use for it.</li>
             <li>You need it to hold client health records or card numbers. It's for your business words, not anyone's private records.</li>
             <li>You want it to send things without you checking first. You always press send yourself.</li>
+            <li>You want it to run the business on its own. It drafts; you check and send.</li>
+            <li>You'd only use it on a phone.</li>
+            <li>You'd rather have it all done for you.</li>
           </ul>
         </div>
       </div>
-      <p class="measure center-text">Not sure? <a href="/contact">Email us a question</a> and we'll tell you honestly whether it suits your business.</p>
+      <p class="fit-note">Not sure? <a href="/contact">Email us a question</a> and we'll tell you honestly whether it suits your business.</p>
     </div>
   </section>
 
-  <section class="section faq" aria-labelledby="faq-h">
-    <div class="wrap measure">
-      <h2 id="faq-h">Questions people ask</h2>
-      <details>
-        <summary>I'm not techy. Will I manage?</summary>
-        <div><p>You don't set it up alone. We do it together on the 90-minute call, on your computer. After that it's mostly typing what you want in plain English.</p></div>
-      </details>
-      <details>
-        <summary>What's Claude, and why do I pay for it separately?</summary>
-        <div><p>Claude is the AI the box runs on, made by a company called Anthropic. You have your own account, so your business stays in your hands and nobody else sees it. You pay Anthropic for the plan each month. Their current prices are on <a href="https://claude.com/pricing">claude.com's pricing page</a>.</p></div>
-      </details>
-      <details>
-        <summary>Is my data safe?</summary>
-        <div><p>Your files sit on your own computer and in your own Claude account. We don't keep copies. Please don't put client health details or card numbers into it.</p></div>
-      </details>
-      <details>
-        <summary>Why the founding price?</summary>
-        <div><p>The founding price is for the {{BOX_FOUNDING_WHO}}. Your honest feedback helps the next person decide.</p></div>
-      </details>
-      <details>
-        <summary>Can I pay in instalments?</summary>
-        <div><p>Yes: {{BOX_PRICE_ONCE}} in one go, or {{BOX_PAYMENTS}}.</p></div>
-      </details>
+  <!-- 12. FAQ -->
+  <section class="section faq2" id="faq" data-chapter="Questions" data-mood="warm" aria-labelledby="faq-h">
+    <div class="wrap faq-wrap">
+      <p class="kicker">Questions</p>
+      <h2 id="faq-h" class="h2">Questions people ask</h2>
+      <div class="faq-filters js-only" role="group" aria-label="Filter the questions" data-filters>
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="price" aria-pressed="false">Price</button>
+        <button type="button" class="chip" data-filter="time" aria-pressed="false">Time</button>
+        <button type="button" class="chip" data-filter="tech" aria-pressed="false">Tech</button>
+        <button type="button" class="chip" data-filter="fit" aria-pressed="false">Is it for me?</button>
+        <button type="button" class="chip" data-filter="data" aria-pressed="false">Data</button>
+      </div>
+      <div class="faq-list" data-faq>
+        <details class="qa" data-cat="tech"><summary>I'm not techy. Will I manage?</summary><div><p>You don't set it up alone. We do it together on the 90-minute call, on your computer. After that it's mostly typing what you want in plain English.</p></div></details>
+        <details class="qa" data-cat="time"><summary>I haven't got time to learn something new.</summary><div><p>Most of the work happens on the 90-minute call. After that, plan on about two hours over your first fortnight, while you get used to it.</p></div></details>
+        <details class="qa" data-cat="price"><summary>What does it cost, all in?</summary><div><p>{{BOX_PRICE_ONCE}} for the box, the set-up call and 30 days of questions, in one payment. Plus your own Claude plan, paid monthly to Anthropic: {{CLAUDE_PRICE}}</p></div></details>
+        <details class="qa" data-cat="price"><summary>Can I pay in instalments?</summary><div><p>No. To keep it simple, the founding price is one payment of {{BOX_PRICE_ONCE}}.</p></div></details>
+        <details class="qa" data-cat="price"><summary>Why the founding price?</summary><div><p>It's for the {{BOX_FOUNDING_WHO}} after their set-up call. When we have five named results to show, the price goes up to £697.</p></div></details>
+        <details class="qa" data-cat="fit"><summary>Will it understand my business and sound like me?</summary><div><p>That's the point of the set-up. On the call we give it your prices, your services and examples of how you write, so its drafts start from your business, not from a blank page. You still check every one.</p></div></details>
+        <details class="qa" data-cat="fit"><summary>Why not just use ChatGPT?</summary><div><p>You could. The difference is the box: it's already set up with your prices, your voice and ready-made assistants, so you're not starting from scratch every time.</p></div></details>
+        <details class="qa" data-cat="fit"><summary>Can my staff use it?</summary><div><p>Yes, on their own Claude accounts with your business folder shared. For a team of ten or more, email us first and we'll tell you honestly what would suit you.</p></div></details>
+        <details class="qa" data-cat="data"><summary>What about my clients' details?</summary><div><p>Your files sit on your own computer and in your own Claude account. We don't keep copies. Please don't put client health details, card numbers or other private records into it. It's for your business words.</p></div></details>
+        <details class="qa" data-cat="data"><summary>What's Claude, and why do I pay for it separately?</summary><div><p>Claude is the AI the box runs on, made by a company called Anthropic. You have your own account, so your business stays in your hands. You pay Anthropic for the plan each month.</p></div></details>
+        <details class="qa" data-cat="fit"><summary>What if I get stuck?</summary><div><p>Email us. For 30 days you'll get an answer to any question within one working day. And if you're not sure the box suits you, ask before you pay: we'll tell you honestly.</p></div></details>
+      </div>
+      <p class="faq-empty small" data-faq-empty hidden>No questions in that group.</p>
     </div>
   </section>
 
-  <section class="section section-navy center" aria-labelledby="ready-h">
-    <div class="wrap">
-      <h2 id="ready-h">Ready for your box?</h2>
-      <p class="lead">{{BOX_PRICE_ONCE}}, or {{BOX_PAYMENTS}}. For the {{BOX_FOUNDING_WHO}}.</p>
-      <div class="center-buttons">{{BOX_BUY}}</div>
+  <!-- 13. FINAL CTA -->
+  <section class="section band final" id="ready" data-chapter="Ready" data-mood="navy" aria-labelledby="ready-h">
+    <div class="wrap final-wrap">
+      <h2 id="ready-h" class="h2">Ready to get your evenings back?</h2>
+      <p class="lead">{{BOX_PRICE_ONCE}}, one payment, for the first 10 buyers. Plus your own Claude plan, paid monthly to Anthropic.</p>
+      {{BOX_BUY}}
+      <p class="quiet"><a href="/free-gift">Or start with the free Evenings Back checklist</a></p>
     </div>
   </section>
+
+  <div class="wrap theme-foot">
+    <button type="button" class="theme-btn js-only" data-theme-toggle aria-pressed="false">Dark mode</button>
+  </div>
+
+  <div class="buybar" data-buybar><span class="buybar-price">{{BOX_PRICE_ONCE}} <span class="buybar-plus">+ your Claude plan</span></span>{{BOX_BUY_BAR}}</div>
 
 </main>
 <!--#footer-->

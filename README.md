@@ -11,7 +11,7 @@ Changes go through the My Websites dashboard first (site value `gwn`), one at a 
 | `public/*.html` | The pages: home, business-in-a-box, our-businesses, foundation, about, contact, privacy, accessibility, 404 |
 | `partials/header.html`, `partials/footer.html` | The menu and footer, added to every page by the server |
 | `site.json` | The one place for the contact email and the Business in a Box price and payment links |
-| `public/css/site.css` | All the styling (navy, cream and gold; each trading name keeps its own colour) |
+| `public/css/site.css`, `public/css/box.css`, `public/js/box.js` | The styling for every page, and the extra styling and small script used only on the four Business in a Box pages (box, free-gift, thank-you, terms) |
 | `index.js` | A small Node server with no add-ons to install: clean addresses, the header and footer, the price, security headers, the 404 page |
 | `tools/check.js` | The checks to run before every push |
 | `railway.json`, `package.json` | What Railway needs to run it |
@@ -24,7 +24,7 @@ Run `node tools/check.js`. It must end with "All checks passed". It tests every 
 
 The Business in a Box price lives on Offer Check (https://claude.ai/artifact/NeSCfEDVF8D7ZX2FpeFUGR, `offers/box`). `site.json` is this site's copy, taken on 9 Dec 2026. Change Offer Check first, then `site.json`, then check and push.
 
-While `payOnceLink` and `payThreeLink` are empty, every buy button says "Email to reserve a founding place". When Alana has made the new Stripe links at the Offer Check price (her click; the 2 Dec links still charge the old price), paste them into `site.json` and change step 1 of "How it works" on `business-in-a-box.html` to match.
+There is one price and one payment (no instalments, Alana 11 Dec 2026). While `payOnceLink` is empty, every buy button says "Reserve my founding place" and opens an email. When Alana has made the new Stripe link at the Offer Check price (her click; the 2 Dec links still charge the old price), paste it into `site.json` and change step 1 of "What happens after you say yes" on `business-in-a-box.html` to match.
 
 ## Putting it live on Railway (each step explained)
 

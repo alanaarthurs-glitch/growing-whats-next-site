@@ -27,6 +27,8 @@ const mimeTypes = {
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
   ".ico": "image/x-icon",
+  ".js": "text/javascript; charset=utf-8",
+  ".woff2": "font/woff2",
   ".txt": "text/plain; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
 };
@@ -65,27 +67,51 @@ function navHtml(current) {
   }).join("");
 }
 
-// Buy buttons: real payment links once Alana has made them in Stripe and put
-// them in site.json; until then, an email to reserve a founding place.
-function buyHtml(site) {
+// Buy buttons: a real Stripe payment link once Alana has made it and put it in
+// site.json (one price, one payment); until then, an email to reserve a
+// founding place. The button carries data-main-cta, which the page script uses
+// (magnetic pull, hiding the phone bar while a main button is on screen).
+const MAIL_BODY = ["Hi Alana,", "", "I'd like to reserve a founding place in Business in a Box.", "", "My name:", "My business:", "Best number to reach me (optional):", "", "Thanks"].join(String.fromCharCode(10));
+
+function mailtoHref(site) {
+  return "mailto:" + site.email + "?subject=" + encodeURIComponent("Business in a Box founding place") + "&body=" + encodeURIComponent(MAIL_BODY);
+}
+
+function copyHtml(site) {
+  return '<p class="copy-row" hidden><button type="button" class="copy-btn" data-copy="' + escapeHtml(site.email) + '">No email app? Copy our address</button> <span class="copy-msg" aria-live="polite"></span></p>';
+}
+
+function termsHtml() {
+  return '<p class="small terms-line"><a href="/terms">Read the starter terms</a> first: what you get, how paying works and your right to change your mind.</p>';
+}
+
+function buyHtml(site, label, reassure) {
+  const re = reassure ? '<p class="reassure">' + reassure + "</p>" : "";
   const box = site.box;
-  const mail = "mailto:" + site.email + "?subject=" + encodeURIComponent("Business in a Box founding place");
-  if (box.payOnceLink && box.payThreeLink) {
+  if (box.payOnceLink) {
     return (
-      '<div class="buttons">' +
-      '<a class="btn btn-primary" href="' + escapeHtml(box.payOnceLink) + '">Pay ' + escapeHtml(box.priceOnce) + " in one go</a>" +
-      '<a class="btn btn-secondary" href="' + escapeHtml(box.payThreeLink) + '">Pay in ' + escapeHtml(box.payments) + "</a>" +
-      "</div>" +
-      '<p class="small">Both buttons open Stripe, our payment provider, in this tab.</p>'
+      '<div class="buy"><div class="buttons">' +
+      '<a class="btn btn-primary" data-main-cta data-cursor href="' + escapeHtml(box.payOnceLink) + '">Pay ' + escapeHtml(box.priceOnce) + " and reserve my place</a>" +
+      "</div>" + re +
+      '<p class="small">Opens Stripe, our payment provider, in this tab.</p>' + copyHtml(site) + termsHtml() + "</div>"
     );
   }
   return (
-    '<div class="buttons">' +
-    '<a class="btn btn-primary" href="' + mail + '">Email to reserve a founding place</a>' +
-    "</div>" +
-    '<p class="small">Online payment is being set up. Email us and we\'ll send you the full terms and a secure payment link before you pay anything. The button opens your email app, addressed to ' +
-    escapeHtml(site.email) + ".</p>"
+    '<div class="buy"><div class="buttons">' +
+    '<a class="btn btn-primary" data-main-cta data-cursor href="' + escapeHtml(mailtoHref(site)) + '">' + escapeHtml(label || "Reserve my founding place") + "</a>" +
+    "</div>" + re +
+    '<p class="small">Opens your email app, addressed to ' + escapeHtml(site.email) +
+    ". We'll reply within one working day with the full terms and a secure payment link. You pay nothing until you've read them.</p>" + copyHtml(site) + termsHtml() + "</div>"
   );
+}
+
+// The compact button for the phone bar at the bottom of the box page.
+function buyBarHtml(site) {
+  const box = site.box;
+  if (box.payOnceLink) {
+    return '<a class="btn btn-primary buybar-btn" data-bar-cta href="' + escapeHtml(box.payOnceLink) + '">Pay ' + escapeHtml(box.priceOnce) + "</a>";
+  }
+  return '<a class="btn btn-primary buybar-btn" data-bar-cta href="' + escapeHtml(mailtoHref(site)) + '">Reserve my place</a>';
 }
 
 function renderPage(html, current) {
@@ -97,9 +123,12 @@ function renderPage(html, current) {
     EMAIL: escapeHtml(site.email),
     MAILTO: "mailto:" + escapeHtml(site.email),
     BOX_PRICE_ONCE: escapeHtml(site.box.priceOnce),
-    BOX_PAYMENTS: escapeHtml(site.box.payments),
     BOX_FOUNDING_WHO: escapeHtml(site.box.foundingWho),
+    CLAUDE_PRICE: escapeHtml(site.claudePrice),
+    BOX_PRICE_NUMBER: escapeHtml(String(site.box.priceOnce).replace(/[^0-9.]/g, "")),
     BOX_BUY: buyHtml(site),
+    BOX_BUY_HERO: buyHtml(site, null, "If the box isn't right for you, I'll tell you so before you pay."),
+    BOX_BUY_BAR: buyBarHtml(site),
     YEAR: String(new Date().getFullYear()),
   };
   let out = html.replace("<!--#header-->", header).replace("<!--#footer-->", footer);
@@ -114,8 +143,9 @@ const securityHeaders = {
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "X-Frame-Options": "DENY",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-  // No scripts on this site, and nothing loads from anywhere else.
-  "Content-Security-Policy": "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
+  // Small scripts from this site only; fonts from Google Fonts. No inline code,
+  // nothing sent anywhere (connect-src none), no forms posted.
+  "Content-Security-Policy": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
 };
 
 function send(res, status, type, body, extra) {

@@ -13,8 +13,8 @@ const path = require("path");
 const http = require("http");
 const { server } = require("../index.js");
 
-const PAGES = ["/", "/business-in-a-box", "/our-businesses", "/our-websites", "/foundation", "/about", "/contact", "/privacy", "/accessibility"];
-const BANNED = ["amplify", "beacon", "bolster", "catalyst", "comprehensive", "crucial", "cutting-edge", "delve", "dive into", "dynamic", "ecosystem", "elevate", "embark", "empower", "enhance", "explore", "facilitate", "furthermore", "game-changer", "groundbreaking", "harness", "hence", "holistic", "illuminate", "indeed", "intricate", "landscape", "leverage", "meticulous", "moreover", "notably", "nuanced", "optimize", "optimise", "paradigm", "paramount", "pivotal", "realm", "revolutionary", "robust", "seamless", "streamline", "synergy", "tapestry", "testament", "thereby", " thus", "transformative", "underscore", "unlock", "unpack", "utilize", "utilise", "vibrant", "vital"];
+const PAGES = ["/", "/business-in-a-box", "/our-businesses", "/our-websites", "/foundation", "/about", "/contact", "/privacy", "/accessibility", "/free-gift", "/thank-you", "/terms"];
+const BANNED = ["amplify", "beacon", "bolster", "catalyst", "comprehensive", "crucial", "cutting-edge", "delve", "dive into", "dynamic", "ecosystem", "elevate", "embark", "empower", "enhance", "explore", "facilitate", "furthermore", "game-changer", "groundbreaking", "harness", "hence", "holistic", "illuminate", "indeed", "intricate", "landscape", "leverage", "meticulous", "moreover", "notably", "nuanced", "optimize", "optimise", "paradigm", "paramount", "pivotal", "realm", "revolutionary", "robust", "seamless", "streamline", "synergy", "tapestry", "testament", "thereby", " thus", "transformative", "underscore", "unlock", "unpack", "utilize", "utilise", "vibrant", "vital", "unleash", "transform your", "journey", "supercharge", "revolutionise", "revolutionize", "funnel"];
 
 // Text colour on background colour, as used in site.css.
 const PAIRS = [
@@ -40,7 +40,35 @@ const PAIRS = [
   ["navy on gold hover", "#0A1F3D", "#EDD39B"],
   ["white on navy hover", "#FFFFFF", "#142F57"],
   ["focus ring on cream (3:1 needed)", "#0B5FFF", "#FDF9F1"],
+
+  // Business in a Box pages (box.css), light theme
+  ["cream on navy (pressed buttons)", "#FDF9F1", "#0A1F3D"],
+  ["band text on navy", "#F3EEE3", "#0A1F3D"],
+  ["error on cream", "#9E3346", "#FDF9F1"],
+  ["error on gold-soft", "#9E3346", "#F6EBD3"],
+  ["navy on warm paper", "#0A1F3D", "#F3EEE3"],
+  ["gold-ink on warm paper", "#7A5E26", "#F3EEE3"],
+  ["ink-soft on warm paper", "#3D4B63", "#F3EEE3"],
+  ["focus ring on gold-soft (3:1 needed)", "#0B5FFF", "#F6EBD3"],
+  ["focus ring on white (3:1 needed)", "#0B5FFF", "#FFFFFF"],
+  ["focus ring on navy band (3:1 needed)", "#8FB8FF", "#0A1F3D"],
+  ["slider track on cream (3:1 needed)", "#7C879B", "#FDF9F1"],
+  ["slider track on gold-soft (3:1 needed)", "#7C879B", "#F6EBD3"],
+  ["slider track on white (3:1 needed)", "#7C879B", "#FFFFFF"],
 ];
+
+// Business in a Box pages, dark theme: text, soft text and gold on each dark surface.
+[["page", "#0A1F3D"], ["warm page", "#0D2343"], ["raised card", "#10284B"], ["band", "#061427"]].forEach(function (bg) {
+  [["text", "#F3EEE3"], ["soft text", "#C9D2E0"], ["gold", "#E2C27D"]].forEach(function (fg) {
+    PAIRS.push(["dark: " + fg[0] + " on " + bg[0], fg[1], bg[1]]);
+  });
+  PAIRS.push(["dark: focus ring on " + bg[0] + " (3:1 needed)", "#8FB8FF", bg[1]]);
+  PAIRS.push(["dark: slider track on " + bg[0] + " (3:1 needed)", "#6A82AA", bg[1]]);
+});
+PAIRS.push(["dark: error on page", "#F4A3B0", "#0A1F3D"]);
+PAIRS.push(["dark: error on raised card", "#F4A3B0", "#10284B"]);
+PAIRS.push(["dark: pressed buttons (page colour on text colour)", "#0A1F3D", "#F3EEE3"]);
+PAIRS.push(["dark: navy on gold (ticks, active points)", "#0A1F3D", "#E2C27D"]);
 
 function lum(hex) {
   const c = hex.replace("#", "").match(/../g).map(function (h) {
@@ -94,7 +122,7 @@ async function main() {
     if (!/<title>[^<]+<\/title>/.test(r.body)) fails.push(where + "no title");
     const imgs = r.body.match(/<img [^>]*>/g) || [];
     imgs.forEach(function (i) { if (!/alt="[^"]+"/.test(i)) fails.push(where + "image without alt text: " + i); });
-    const inMenu = ["/privacy", "/accessibility"].indexOf(p) === -1;
+    const inMenu = ["/privacy", "/accessibility", "/terms", "/free-gift", "/thank-you"].indexOf(p) === -1;
     if ((r.body.match(/aria-current="page"/g) || []).length !== (inMenu ? 1 : 0)) fails.push(where + "menu marks the current page wrongly");
     if (/style="/.test(r.body)) fails.push(where + "inline style (blocked by the security policy)");
     const text = textOf(r.body);
@@ -111,7 +139,7 @@ async function main() {
       // Make links work when opened from a folder: /about -> about.html, /css -> css.
       const local = r.body
         .replace(/href="\/"/g, 'href="index.html"')
-        .replace(/(href|src)="\/(css|images|favicon)/g, '$1="$2')
+        .replace(/(href|src)="\/(css|js|images|favicon)/g, '$1="$2')
         .replace(/href="\/([a-z-]+)"/g, 'href="$1.html"');
       fs.writeFileSync(path.join(out, name), local);
     }
@@ -123,6 +151,8 @@ async function main() {
     ["/about.html", 301],
     ["/about/", 301],
     ["/css/site.css", 200],
+    ["/css/box.css", 200],
+    ["/js/box.js", 200],
     ["/images/alana-face.jpg", 200],
     ["/robots.txt", 200],
     ["/../site.json", 404],
@@ -146,7 +176,10 @@ async function main() {
   if (out) {
     fs.mkdirSync(path.join(out, "css"), { recursive: true });
     fs.mkdirSync(path.join(out, "images"), { recursive: true });
+    fs.mkdirSync(path.join(out, "js"), { recursive: true });
     fs.copyFileSync(path.join(__dirname, "..", "public", "css", "site.css"), path.join(out, "css", "site.css"));
+    fs.copyFileSync(path.join(__dirname, "..", "public", "css", "box.css"), path.join(out, "css", "box.css"));
+    fs.copyFileSync(path.join(__dirname, "..", "public", "js", "box.js"), path.join(out, "js", "box.js"));
     fs.copyFileSync(path.join(__dirname, "..", "public", "favicon.svg"), path.join(out, "favicon.svg"));
     fs.readdirSync(path.join(__dirname, "..", "public", "images")).forEach(function (f) {
       fs.copyFileSync(path.join(__dirname, "..", "public", "images", f), path.join(out, "images", f));
