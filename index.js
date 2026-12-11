@@ -68,10 +68,10 @@ function navHtml(current) {
 }
 
 // Buy buttons: a real Stripe payment link once Alana has made it and put it in
-// site.json (one payment, plus a 3-payment button once payThreeLink is set); until then, an email to reserve a
+// site.json (one price, one payment); until then, an email to reserve a
 // founding place. The button carries data-main-cta, which the page script uses
 // (magnetic pull, hiding the phone bar while a main button is on screen).
-const MAIL_BODY = ["Hi Alana,", "", "I'd like to reserve a founding place in Business in a Box.", "", "My name:", "My business:", "Best number to reach me (optional):", "I would like to pay: in one payment / in 3 monthly payments (delete one)", "", "Thanks"].join(String.fromCharCode(10));
+const MAIL_BODY = ["Hi Alana,", "", "I'd like to reserve a founding place in Business in a Box.", "", "My name:", "My business:", "Best number to reach me (optional):", "", "Thanks"].join(String.fromCharCode(10));
 
 function mailtoHref(site) {
   return "mailto:" + site.email + "?subject=" + encodeURIComponent("Business in a Box founding place") + "&body=" + encodeURIComponent(MAIL_BODY);
@@ -98,8 +98,6 @@ function buyHtml(site, label, reassure) {
     return (
       '<div class="buy"><div class="buttons">' +
       '<a class="btn btn-primary" data-main-cta data-cursor href="' + escapeHtml(box.payOnceLink) + '">Pay ' + escapeHtml(box.priceOnce) + " and reserve my place</a>" +
-      (box.payThreeLink ? '<a class="btn btn-secondary" href="' + escapeHtml(box.payThreeLink) + '">Or pay in ' + escapeHtml(box.paymentsShort) + "</a>" : "") +
-      (box.payThreeLink ? "" : '</div><p class="small">Prefer ' + escapeHtml(box.paymentsShort) + '? <a href="' + escapeHtml(mailtoHref(site)) + '">Email us and we\x27ll send that link</a>.</p><div class="buttons">') +
       "</div>" + re + callHtml(site) +
       '<p class="small">Opens Stripe, our payment provider, in this tab.</p>' + copyHtml(site) + termsHtml() + "</div>"
     );
@@ -131,7 +129,6 @@ function renderPage(html, current) {
     EMAIL: escapeHtml(site.email),
     MAILTO: "mailto:" + escapeHtml(site.email),
     BOX_PRICE_ONCE: escapeHtml(site.box.priceOnce),
-    BOX_PAYMENTS: escapeHtml(site.box.payments),
     CLAUDE_PRICE: escapeHtml(site.claudePrice),
     BOX_PRICE_NUMBER: escapeHtml(String(site.box.priceOnce).replace(/[^0-9.]/g, "")),
     BOX_BUY: buyHtml(site),
