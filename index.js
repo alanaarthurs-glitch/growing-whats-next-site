@@ -94,11 +94,12 @@ function callHtml(site) {
 function buyHtml(site, label, reassure) {
   const re = reassure ? '<p class="reassure">' + reassure + "</p>" : "";
   const box = site.box;
-  if (box.payOnceLink) {
+  if (box.payButtonsOn && box.payOnceLink) {
     return (
       '<div class="buy"><div class="buttons">' +
       '<a class="btn btn-primary" data-main-cta data-cursor href="' + escapeHtml(box.payOnceLink) + '">Pay ' + escapeHtml(box.priceOnce) + " and reserve my place</a>" +
       (box.payThreeLink ? '<a class="btn btn-secondary" href="' + escapeHtml(box.payThreeLink) + '">Or pay in ' + escapeHtml(box.paymentsShort) + "</a>" : "") +
+      (box.payThreeLink ? "" : '</div><p class="small">Prefer ' + escapeHtml(box.paymentsShort) + '? <a href="' + escapeHtml(mailtoHref(site)) + '">Email us and we\x27ll send that link</a>.</p><div class="buttons">') +
       "</div>" + re + callHtml(site) +
       '<p class="small">Opens Stripe, our payment provider, in this tab.</p>' + copyHtml(site) + termsHtml() + "</div>"
     );
@@ -115,7 +116,7 @@ function buyHtml(site, label, reassure) {
 // The compact button for the phone bar at the bottom of the box page.
 function buyBarHtml(site) {
   const box = site.box;
-  if (box.payOnceLink) {
+  if (box.payButtonsOn && box.payOnceLink) {
     return '<a class="btn btn-primary buybar-btn" data-bar-cta href="' + escapeHtml(box.payOnceLink) + '">Pay ' + escapeHtml(box.priceOnce) + "</a>";
   }
   return '<a class="btn btn-primary buybar-btn" data-bar-cta href="' + escapeHtml(mailtoHref(site)) + '">Reserve my place</a>';
