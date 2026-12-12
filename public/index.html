@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI implementation for small businesses | Growing What's Next</title>
 <meta name="description" content="Alana Arthurs builds small businesses their own AI team: helpers, apps and websites set up around how you already work, with you in charge of every send. Book a free 30-minute call.">
-<link rel="icon" href="/favicon.svg?v=20261212a" type="image/svg+xml">
-<link rel="stylesheet" href="/css/site.css?v=20261212a">
+<link rel="icon" href="/favicon.svg?v=20261212b" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css?v=20261212b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -24,6 +24,7 @@
   ]
 }
 </script>
+<script src="/js/hero.js?v=20261212b" defer></script>
 </head>
 <body>
 <!--#header-->
@@ -45,11 +46,41 @@
           <li>Everything shown below is real and working</li>
         </ul>
       </div>
-      <a class="hero-show" href="#work" aria-label="See what I&#39;ve built">
-        <img class="hero-show-main" src="/images/work/hq-studio.jpg" width="1280" height="800" alt="My HQ: a painted open-plan studio where each AI helper has a desk, with a front desk where I brief the team in plain English.">
-        <img class="hero-show-phone" src="/images/work/vector-phone.png" width="470" height="900" alt="A site app on a phone listing today&#39;s jobs for a rope access firm.">
-        <span class="hero-show-cap">Built with Claude: my HQ, and a site app in build</span>
-      </a>
+      <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="What I&#39;ve built">
+        <div class="car-frame">
+          <figure class="slide is-on" role="group" aria-roledescription="slide" aria-label="1 of 6">
+            <img src="/images/work/hq-studio.jpg" width="1280" height="800" alt="My HQ: a painted open-plan studio where each AI helper has a desk, with a front desk where I brief the team in plain English.">
+            <figcaption>HQ, my office for AI helpers</figcaption>
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 6" hidden>
+            <img src="/images/work/app-dashboard.jpg" width="1600" height="900" loading="lazy" alt="An interior design studio app: a morning brief, decisions waiting with one-tap buttons, and a drafted client email to check.">
+            <figcaption>An app for an interior design studio</figcaption>
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 6" hidden>
+            <img src="/images/work/app-portal.jpg" width="1600" height="900" loading="lazy" alt="The studio client portal: a kitchen layout drawing to sign off and a panel for booking a meeting.">
+            <figcaption>Its client portal: sign off and book from a phone</figcaption>
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 of 6" hidden>
+            <img src="/images/work/web-home.jpg" width="1600" height="900" loading="lazy" alt="The studio&#39;s new website home page with a Begin a conversation button. Photos are blurred.">
+            <figcaption>And a new website to match</figcaption>
+          </figure>
+          <figure class="slide slide-phone" role="group" aria-roledescription="slide" aria-label="5 of 6" hidden>
+            <img src="/images/work/vector-phone.png" width="470" height="900" loading="lazy" alt="A site app on a phone listing today&#39;s jobs for a rope access firm, with tabs for Jobs, Report, Kit and Safety.">
+            <figcaption>A site app for a rope access firm, in build</figcaption>
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="6 of 6" hidden>
+            <img src="/images/work/sop-start.jpg" width="1280" height="800" loading="lazy" alt="The SOP Library start page: the standard every guide is written to and a finder for the right guide.">
+            <figcaption>The SOP Library behind every build</figcaption>
+          </figure>
+        </div>
+        <div class="car-controls js-only">
+          <button type="button" class="car-btn" data-car-prev aria-label="Previous screen"><span aria-hidden="true">&#8249;</span></button>
+          <button type="button" class="car-btn car-pause" data-car-pause aria-pressed="false">Pause</button>
+          <button type="button" class="car-btn" data-car-next aria-label="Next screen"><span aria-hidden="true">&#8250;</span></button>
+          <span class="car-count" data-car-count aria-live="off">1 of 6</span>
+          <a class="car-all" href="#work">See them all</a>
+        </div>
+      </div>
     </div>
   </section>
 
