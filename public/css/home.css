@@ -693,3 +693,6 @@ html:not(.js) .roots-grid { display: none; }
   [data-reveal-img] { clip-path: none !important; }
   .bar, .chapters, .cursor, .progress, .theme-btn { display: none !important; }
 }
+
+/* each "I run..." answer opens with the buyer's own hope, in their words (12 Dec 2026) */
+.home .answer .hook { font-family: var(--font-head); font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; color: var(--ink); margin: 0 0 10px; max-width: 30ch; }
