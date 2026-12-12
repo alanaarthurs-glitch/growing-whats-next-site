@@ -322,3 +322,20 @@ html:not(.js) .js-only { display: none; }
 .work-phones img { width: 100%; height: auto; display: block; }
 @media (max-width: 599px) { .work-phones { grid-template-columns: repeat(2, 1fr); padding-bottom: 1rem; } }
 @media (min-width: 860px) { .work-vector { display: grid; grid-template-columns: 1.15fr 0.85fr; } .work-phones { border-bottom: 0; border-right: 1px solid var(--line); padding-bottom: 1.5rem; } .work-vector figcaption { align-self: center; } }
+
+/* Hero collage, from the showcase deck's title slide (12 Dec 2026) */
+.collage-wrap { background: var(--navy); border-radius: calc(var(--radius) + 6px); padding: 1.25rem 1.25rem 1rem; }
+.collage { position: relative; width: 100%; aspect-ratio: 1 / 0.92; }
+.card-shot { position: absolute; width: 62%; height: auto; border: 5px solid #fff; border-radius: 12px; box-shadow: 0 18px 40px rgba(0,0,0,.45); transform: rotate(var(--r)); transition: transform .5s ease, box-shadow .5s ease; }
+.c1 { --r: 4deg;  left: 28%; top: 0;     z-index: 1; }
+.c2 { --r: -5deg; left: 0;   top: 22%;   z-index: 2; }
+.c3 { --r: 3deg;  left: 34%; top: 45%;   z-index: 3; }
+.c4 { --r: -2deg; left: 3%;  top: 60%;   z-index: 4; }
+.c5 { --r: 6deg;  left: 71%; top: 30%;   z-index: 5; width: 27%; border: 0; border-radius: 26px; }
+html.js .card-shot.is-on { z-index: 10; transform: rotate(var(--r)) scale(1.07); box-shadow: 0 26px 60px rgba(0,0,0,.6); }
+.collage-cap { margin: 0.9rem 0 0; color: #fff; font-weight: 600; font-size: 0.9375rem; min-height: 1.5em; }
+.collage-wrap .car-count { color: #D5DCE7; }
+.collage-wrap .car-all { color: #fff; }
+.collage-wrap .car-btn { border-color: #fff; }
+.collage-wrap .car-btn:focus-visible { outline-color: #8FB8FF; }
+@media (prefers-reduced-motion: reduce) { .card-shot { transition: none; } }

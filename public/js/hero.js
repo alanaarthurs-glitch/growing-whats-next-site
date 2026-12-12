@@ -1,30 +1,28 @@
-// Home page carousel: flicks through the work every 5 seconds.
-// Stops on hover, keyboard focus or the Pause button; never plays by itself
-// when the visitor's device asks for reduced motion (WCAG 2.2.2).
+// Home page hero: the showcase deck's collage. Every 4 seconds the next
+// screen lifts to the front and its label changes. Stops on hover, keyboard
+// focus, a hidden tab or the Pause button; never plays by itself when the
+// visitor's device asks for reduced motion (WCAG 2.2.2).
 (function () {
   document.documentElement.classList.add("js");
   function start() {
     var root = document.querySelector("[data-carousel]");
     if (!root) return;
-    var slides = Array.prototype.slice.call(root.querySelectorAll(".slide"));
+    var items = Array.prototype.slice.call(root.querySelectorAll("[data-slide]"));
     var count = root.querySelector("[data-car-count]");
+    var cap = root.querySelector("[data-car-cap]");
     var pauseBtn = root.querySelector("[data-car-pause]");
     var i = 0, timer = null, held = false;
     var userPaused = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    slides.forEach(function (s) { s.hidden = false; });
     function show(n) {
-      slides[i].classList.remove("is-on");
-      slides[i].setAttribute("aria-hidden", "true");
-      i = (n + slides.length) % slides.length;
-      slides[i].classList.add("is-on");
-      slides[i].removeAttribute("aria-hidden");
-      count.textContent = (i + 1) + " of " + slides.length;
+      items[i].classList.remove("is-on");
+      i = (n + items.length) % items.length;
+      items[i].classList.add("is-on");
+      count.textContent = (i + 1) + " of " + items.length;
+      if (cap) cap.textContent = items[i].getAttribute("data-cap");
     }
-    slides.forEach(function (s, k) { if (k !== 0) s.setAttribute("aria-hidden", "true"); });
-    function tick() { show(i + 1); }
     function sync() {
       clearInterval(timer); timer = null;
-      if (!userPaused && !held) timer = setInterval(tick, 5000);
+      if (!userPaused && !held) timer = setInterval(function () { show(i + 1); }, 4000);
       pauseBtn.textContent = userPaused ? "Play" : "Pause";
       pauseBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
       count.setAttribute("aria-live", userPaused ? "polite" : "off");
