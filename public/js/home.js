@@ -143,7 +143,7 @@
     if (reduced || saveData) return; // the poster stays inside the letters: the still version
     function sync() {
       if (!btn) return;
-      btn.setAttribute('aria-pressed', v.paused ? 'true' : 'false');
+      btn.setAttribute('data-paused', v.paused ? 'true' : 'false');
       if (label) label.textContent = v.paused ? 'Play the moving word' : 'Pause the moving word';
     }
     lettersSync = function () {
@@ -180,7 +180,7 @@
       filmPlaying = !v.paused;
       lettersSync();
       if (!btn) return;
-      btn.setAttribute('aria-pressed', v.paused ? 'true' : 'false');
+      btn.setAttribute('data-paused', v.paused ? 'true' : 'false');
       if (label) label.textContent = v.paused ? 'Play the film' : 'Pause the film';
     }
     function play() { var p = v.play(); if (p && p.catch) p.catch(function () { sync(); }); }
