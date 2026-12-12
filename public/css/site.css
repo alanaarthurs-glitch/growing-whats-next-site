@@ -292,3 +292,12 @@ p, li, a, h1, h2, h3 { overflow-wrap: break-word; }
 .work-tag { display: inline-block; margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--gold-ink); font-weight: 600; }
 .way .buttons { margin-top: 1rem; }
 .measure-wide { max-width: 50rem; }
+
+/* Hero shows the work, not the photo (12 Dec 2026) */
+@media (min-width: 860px) { .hero-grid-show { grid-template-columns: 1fr 1.05fr; } }
+.hero-show { position: relative; display: block; padding: 0 0 2.5rem; text-decoration: none; }
+.hero-show-main { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 0 2px 4px rgba(10,31,61,.08), 0 18px 40px rgba(10,31,61,.14); }
+.hero-show-phone { position: absolute; right: -0.5rem; bottom: 0; width: 26%; height: auto; border-radius: 18px; box-shadow: 0 14px 30px rgba(10,31,61,.25); }
+.hero-show-cap { display: block; margin-top: 0.75rem; max-width: 70%; font-size: 0.875rem; color: var(--ink-soft); }
+.hero-show:hover .hero-show-cap, .hero-show:focus-visible .hero-show-cap { text-decoration: underline; }
+@media (max-width: 859px) { .hero-show { margin-top: 1rem; } .hero-show-phone { right: 0; } }
