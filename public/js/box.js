@@ -73,7 +73,7 @@
     function sync() {
       btns.forEach(function (b) { b.setAttribute('aria-pressed', isDark() ? 'true' : 'false'); });
       var m = $('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', isDark() ? '#0A1F3D' : '#FDF9F1');
+      if (m) m.setAttribute('content', isDark() ? '#141D18' : '#E3EAE1');
     }
     sync();
     btns.forEach(function (btn) { btn.addEventListener('click', function () {
@@ -399,13 +399,13 @@
       var ctx = c.getContext('2d');
       var serif = '"Fraunces", Georgia, serif', sans = '"Source Sans 3", system-ui, sans-serif';
       function draw() {
-        ctx.fillStyle = '#FDF9F1'; ctx.fillRect(0, 0, W, H);
-        ctx.strokeStyle = '#C9A55C'; ctx.lineWidth = 2; ctx.strokeRect(48, 48, W - 96, H - 96);
-        ctx.fillStyle = '#7A5E26'; ctx.font = '700 28px ' + sans; ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#FBFCFA'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#6A7A6D'; ctx.lineWidth = 2; ctx.strokeRect(48, 48, W - 96, H - 96);
+        ctx.fillStyle = '#7A1F3D'; ctx.font = '700 28px ' + sans; ctx.textBaseline = 'alphabetic';
         if ('letterSpacing' in ctx) ctx.letterSpacing = '5px';
         ctx.fillText("GROWING WHAT'S NEXT", 110, 140);
         if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-        ctx.fillStyle = '#0A1F3D'; ctx.font = '600 84px ' + serif;
+        ctx.fillStyle = '#1C2420'; ctx.font = '600 84px ' + serif;
         var y = wrapText(ctx, 'My Business in a Box plan', 110, 250, W - 220, 96);
         var steps = [
           ['Reserve', 'Email to reserve your founding place.'],
@@ -415,20 +415,20 @@
         ];
         y += 40;
         steps.forEach(function (s, i) {
-          ctx.strokeStyle = '#7A5E26'; ctx.lineWidth = 3;
+          ctx.strokeStyle = '#7A1F3D'; ctx.lineWidth = 3;
           ctx.beginPath(); ctx.arc(138, y + 6, 28, 0, Math.PI * 2); ctx.stroke();
-          ctx.fillStyle = '#7A5E26'; ctx.font = '700 30px ' + sans; ctx.textAlign = 'center';
+          ctx.fillStyle = '#7A1F3D'; ctx.font = '700 30px ' + sans; ctx.textAlign = 'center';
           ctx.fillText(String(i + 1), 138, y + 17); ctx.textAlign = 'left';
-          ctx.fillStyle = '#0A1F3D'; ctx.font = '600 44px ' + serif;
+          ctx.fillStyle = '#1C2420'; ctx.font = '600 44px ' + serif;
           var yy = wrapText(ctx, s[0], 195, y + 6, W - 330, 52);
-          ctx.fillStyle = '#3D4B63'; ctx.font = '400 32px ' + sans;
+          ctx.fillStyle = '#47534B'; ctx.font = '400 32px ' + sans;
           y = wrapText(ctx, s[1], 195, yy - 6, W - 330, 42) + 44;
         });
-        ctx.strokeStyle = '#E2C27D'; ctx.lineWidth = 2;
+        ctx.strokeStyle = '#7A1F3D'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(110, H - 230); ctx.lineTo(W - 110, H - 230); ctx.stroke();
-        ctx.fillStyle = '#3D4B63'; ctx.font = '400 30px ' + sans;
+        ctx.fillStyle = '#47534B'; ctx.font = '400 30px ' + sans;
         wrapText(ctx, "Your plan describes the steps. It isn't a promise of results.", 110, H - 180, W - 220, 42);
-        ctx.fillStyle = '#7A5E26'; ctx.font = '700 28px ' + sans;
+        ctx.fillStyle = '#7A1F3D'; ctx.font = '700 28px ' + sans;
         ctx.fillText('Business in a Box', 110, H - 100);
         c.toBlob(function (blob) {
           if (!blob) { if (note) note.textContent = "Your browser couldn't make the picture. You can take a screenshot of the plan instead."; return; }

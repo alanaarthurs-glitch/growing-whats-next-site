@@ -75,7 +75,7 @@
       btns.forEach(function (b) {
         b.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
       });
-      var m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', isDark() ? '#161517' : '#F4F1EC');
+      $$('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', isDark() ? '#141D18' : '#E3EAE1'); });
     }
     sync();
     btns.forEach(function (b) { b.addEventListener('click', function () {
@@ -88,12 +88,13 @@
   /* ---------- headline arrives word by word ---------- */
   function initRise() {
     $$('.rise').forEach(function (h) {
-      var full = h.textContent.trim(), words = full.split(/\s+/);
+      var full = h.textContent.trim(), words = full.split(/\s+/), acc = (h.getAttribute('data-accent') || '').toLowerCase();
       h.textContent = '';
       h.appendChild(el('span', 'sr-only', full));
       var vis = el('span'); vis.setAttribute('aria-hidden', 'true'); h.appendChild(vis);
       words.forEach(function (w, i) {
         var s = el('span', 'w', w); s.style.setProperty('--i', i);
+        if (acc && w.replace(/[^a-z]/gi, '').toLowerCase() === acc) s.classList.add('acc');
         vis.appendChild(s); if (i < words.length - 1) vis.appendChild(doc.createTextNode(' '));
       });
       if (reduced) h.classList.add('is-in'); else window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { h.classList.add('is-in'); }); });
@@ -102,7 +103,7 @@
 
   /* ---------- "I run..." ---------- */
   function initChooser() {
-    var chips = $$('.chooser .chip'), collage = $('#collage');
+    var chips = $$('.chooser .chip'), collage = null;
     function choose(who, save) {
       if (!WHO[who]) return;
       current = who;
@@ -119,53 +120,68 @@
     choose(WHO[saved] ? saved : 'business', false);
   }
 
-  /* ---------- spotlight, reactive art and the gallery wall ---------- */
-  function initHero() {
-    var hero = $('#start'), collage = $('#collage'), roots = $('.h-root');
-    if (!hero) return;
-    var paths = roots ? $$('path', roots) : [];
-    paths.forEach(function (p, i) {
-      var L = p.getTotalLength();
-      p.style.strokeDasharray = L; p.style.strokeDashoffset = reduced ? 0 : L;
-      if (!reduced) { p.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) ' + (0.9 + i * 0.25) + 's'; window.setTimeout(function () { p.style.strokeDashoffset = 0; }, 60); }
-    });
-    if (reduced) return;
-    var pending = false, last = null;
-    hero.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse' && e.pointerType !== 'touch') return;
-      last = e; if (pending) return; pending = true;
-      window.requestAnimationFrame(function () {
-        pending = false;
-        var r = hero.getBoundingClientRect();
-        hero.style.setProperty('--mx', (last.clientX - r.left).toFixed(0) + 'px');
-        hero.style.setProperty('--my', (last.clientY - r.top).toFixed(0) + 'px');
-        var nx = clamp((last.clientX - r.left) / r.width * 2 - 1, -1, 1), ny = clamp((last.clientY - r.top) / r.height * 2 - 1, -1, 1);
-        if (collage) { collage.style.setProperty('--px', nx.toFixed(3)); collage.style.setProperty('--py', ny.toFixed(3)); }
+  /* ---------- the first screen ----------
+     The colour bloom and the rose are CSS only, so they work without scripts
+     and stay still for anyone whose device asks for less motion. */
+  function initHero() { }
+
+  /* ---------- the film, lower down (Alana's C3, 12 Dec 2026) ----------
+     1. "grow." with the film playing inside the letters. Muted, plays only while
+        on screen, one press from stopping, and still (the poster) when the
+        visitor asks for less motion or has data saver on.
+     2. The full film opens out as it scrolls into view and plays quietly once
+        most of it is on screen. Only one of the two plays at a time. */
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var filmPlaying = false;
+  var lettersSync = function () {};
+  function initLetters() {
+    var box = $('[data-letters]'), v = box ? $('video', box) : null, btn = $('[data-letters-toggle]');
+    if (!v) return;
+    var label = btn ? $('[data-letters-label]', btn) : null;
+    var userPaused = false, onScreen = false;
+    v.muted = true;
+    if (reduced || saveData) return; // the poster stays inside the letters: the still version
+    function sync() {
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', v.paused ? 'true' : 'false');
+      if (label) label.textContent = v.paused ? 'Play the moving word' : 'Pause the moving word';
+    }
+    lettersSync = function () {
+      var want = onScreen && !userPaused && !filmPlaying && !doc.hidden && !reduced;
+      if (want && v.paused) {
+        if (v.preload === 'none') v.preload = 'auto';
+        var p = v.play(); if (p && p.catch) p.catch(function () { sync(); });
+      } else if (!want && !v.paused) v.pause();
+    };
+    if (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        userPaused = !v.paused;
+        lettersSync();
+        window.setTimeout(sync, 60);
       });
-    });
-    hero.addEventListener('pointerleave', function () {
-      if (collage) { collage.style.setProperty('--px', '0'); collage.style.setProperty('--py', '0'); }
-      if (roots) roots.style.transform = '';
-    });
-    $$('.shot', collage).forEach(function (s) { s.style.setProperty('--d', s.getAttribute('data-depth') || '0.6'); });
+    }
+    v.addEventListener('play', sync); v.addEventListener('pause', sync);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { en.forEach(function (e) { onScreen = e.isIntersecting; lettersSync(); }); }, { threshold: 0.3 }).observe(box);
+    }
+    doc.addEventListener('visibilitychange', function () { lettersSync(); });
+    if (mqReduce.addEventListener) mqReduce.addEventListener('change', function (e) { if (e.matches) { userPaused = true; v.pause(); } });
+    sync();
   }
 
-  /* ---------- the film first: plays quietly, always one press from stopping ----------
-     Muted, so it can start on its own. It waits (poster only, with a Play button)
-     when the visitor asks for less motion or has data saver on. Pauses when
-     scrolled out of sight, so it doesn't use battery behind the words. */
   function initFilm() {
-    var v = $('[data-hero-film]'), stage = $('.stage'), btn = $('[data-film-toggle]');
+    var v = $('[data-hero-film]'), stage = $('[data-stage]'), btn = $('[data-film-toggle]');
     if (!v || !stage) return;
     var label = btn ? $('[data-film-label]', btn) : null;
     var userPaused = false;
-    var saveData = !!(navigator.connection && navigator.connection.saveData);
     v.muted = true; v.removeAttribute('controls');
     function sync() {
+      filmPlaying = !v.paused;
+      lettersSync();
       if (!btn) return;
-      var paused = v.paused;
-      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      if (label) label.textContent = paused ? 'Play the film' : 'Pause the film';
+      btn.setAttribute('aria-pressed', v.paused ? 'true' : 'false');
+      if (label) label.textContent = v.paused ? 'Play the film' : 'Pause the film';
     }
     function play() { var p = v.play(); if (p && p.catch) p.catch(function () { sync(); }); }
     if (btn) {
@@ -175,21 +191,44 @@
       });
     }
     v.addEventListener('play', sync); v.addEventListener('pause', sync);
-    window.requestAnimationFrame(function () { stage.classList.add('is-on'); });
-    var auto = !reduced && !saveData;
-    if (auto) play(); else { userPaused = true; sync(); }
+    if (reduced || saveData) userPaused = true;
+    sync();
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) {
         en.forEach(function (e) {
-          if (!e.isIntersecting) { if (!v.paused) v.pause(); }
+          if (e.intersectionRatio < 0.6) { if (!v.paused) v.pause(); }
           else if (!userPaused && v.paused) play();
         });
-      }, { threshold: 0.25 }).observe(v);
+      }, { threshold: [0, 0.6, 1] }).observe(v);
     }
-    doc.addEventListener('visibilitychange', function () {
-      if (doc.hidden) { if (!v.paused) v.pause(); } else if (!userPaused) play();
-    });
+    doc.addEventListener('visibilitychange', function () { if (doc.hidden && !v.paused) v.pause(); });
     if (mqReduce.addEventListener) mqReduce.addEventListener('change', function (e) { if (e.matches) { userPaused = true; v.pause(); } });
+    // it opens out as it scrolls into view
+    if (reduced) return;
+    var frame = $('.stage-frame', stage);
+    scrollFns.push(function () {
+      var r = frame.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < -vh || r.top > vh * 1.5) return;
+      stage.style.setProperty('--open', ease(clamp((vh - r.top) / (vh * 0.75), 0, 1)).toFixed(3));
+    });
+  }
+
+  /* ---------- stacking cards: each piece of work slides up over the last ---------- */
+  function initStackCards() {
+    var mq = window.matchMedia('(min-width: 961px) and (min-height: 700px)');
+    var cards = $$('.build .case');
+    if (!cards.length) return;
+    scrollFns.push(function () {
+      var live = cards.filter(function (c) { return c.offsetParent !== null; });
+      live.forEach(function (c, i) {
+        var next = live[i + 1];
+        if (!mq.matches || reduced || !next) { c.style.setProperty('--sink', '0'); return; }
+        var r = c.getBoundingClientRect(), n = next.getBoundingClientRect();
+        var tall = r.height > window.innerHeight - 60; c.classList.toggle('tall', tall); if (tall) { c.style.setProperty('--sink', '0'); return; }
+        if (r.top > window.innerHeight) { c.style.setProperty('--sink', '0'); return; }
+        c.style.setProperty('--sink', clamp(1 - (n.top - r.top) / Math.max(r.height, 1), 0, 1).toFixed(3));
+      });
+    });
   }
 
   /* ---------- one word that turns ---------- */
@@ -511,25 +550,25 @@
       return yy;
     }
     function draw() {
-      ctx.fillStyle = '#F4F1EC'; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = '#CFC8BD'; ctx.lineWidth = 2; ctx.strokeRect(48, 48, W - 96, H - 96);
-      ctx.fillStyle = '#4A4A50'; ctx.font = '600 26px ' + sans; if ('letterSpacing' in ctx) ctx.letterSpacing = '5px';
+      ctx.fillStyle = '#FBFCFA'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = '#C6D2C2'; ctx.lineWidth = 2; ctx.strokeRect(48, 48, W - 96, H - 96);
+      ctx.fillStyle = '#47534B'; ctx.font = '600 26px ' + sans; if ('letterSpacing' in ctx) ctx.letterSpacing = '5px';
       ctx.fillText("GROWING WHAT'S NEXT", 110, 140); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-      ctx.fillStyle = '#1C1C1E'; ctx.font = '400 92px ' + serif;
+      ctx.fillStyle = '#1C2420'; ctx.font = '400 92px ' + serif;
       var y = wrap('My ROOTS plan', 110, 250, W - 220, 100);
-      ctx.fillStyle = '#4A4A50'; ctx.font = '400 32px ' + sans;
+      ctx.fillStyle = '#47534B'; ctx.font = '400 32px ' + sans;
       y = wrap('First helper: ' + focus + '.', 110, y + 6, W - 220, 42) + 30;
       STAGES.forEach(function (s, i) {
         var on = i === start;
-        ctx.fillStyle = on ? '#7A1F3D' : '#1C1C1E';
+        ctx.fillStyle = on ? '#7A1F3D' : '#1C2420';
         ctx.beginPath(); ctx.arc(140, y + 4, 30, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#FFFFFF'; ctx.font = '400 34px ' + serif; ctx.textAlign = 'center'; ctx.fillText(s[0].charAt(0), 140, y + 16); ctx.textAlign = 'left';
-        ctx.fillStyle = on ? '#7A1F3D' : '#1C1C1E'; ctx.font = '400 46px ' + serif;
+        ctx.fillStyle = on ? '#7A1F3D' : '#1C2420'; ctx.font = '400 46px ' + serif;
         ctx.fillText(s[0] + (on ? '  ·  start here' : ''), 196, y + 18);
-        ctx.fillStyle = '#4A4A50'; ctx.font = '400 26px ' + sans;
+        ctx.fillStyle = '#47534B'; ctx.font = '400 26px ' + sans;
         y = wrap(s[1], 196, y + 58, W - 320, 34) + 30;
       });
-      ctx.fillStyle = '#4A4A50'; ctx.font = '400 26px ' + sans;
+      ctx.fillStyle = '#47534B'; ctx.font = '400 26px ' + sans;
       wrap("This plan describes the steps. It isn't a promise of results.", 110, Math.max(y + 24, H - 150), W - 220, 36);
       c.toBlob(function (blob) {
         if (!blob) { note.textContent = "Your browser couldn't make the picture. A screenshot works just as well."; return; }
@@ -566,7 +605,12 @@
 
   /* ---------- photos: wipe in, gentle depth ---------- */
   function initPhotos() {
-    $$('[data-reveal-img]').forEach(reveal);
+    /* watch the picture's box, not the picture: a picture clipped to nothing never counts as on screen */
+    $$('[data-reveal-img]').forEach(function (n) {
+      if (!io || reduced) { n.classList.add('is-in'); return; }
+      var o = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { n.classList.add('is-in'); o.disconnect(); } }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+      o.observe(n.parentElement || n);
+    });
     var ph = $('[data-photo]'), img = ph ? $('img', ph) : null;
     if (!img || reduced) return;
     scrollFns.push(function () {
@@ -728,17 +772,22 @@
 
   /* ---------- sections fade up as they arrive ---------- */
   function initFades() {
-    $$('main section .label, main section h2, main section .lead, .case, .calc-results, .control-list li, .notyet-ways p').forEach(function (n) {
+    $$('main section .label, main section h2, main section .lead, .calc-results, .control-list li, .notyet-ways p').forEach(function (n) {
       if (n.closest('.hero')) return;
       n.classList.add('fade'); reveal(n);
     });
+    if (!window.matchMedia('(min-width: 961px) and (min-height: 700px)').matches) {
+      $$('.build .case').forEach(function (n) { n.classList.add('fade'); reveal(n); });
+    }
   }
 
   /* ---------- start ---------- */
   safe(initTheme);
   safe(initRise);
   safe(initHero);
+  safe(initLetters);
   safe(initFilm);
+  safe(initStackCards);
   safe(initIcons);
   safe(initRoots);
   safe(initStory);

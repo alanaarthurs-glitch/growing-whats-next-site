@@ -16,88 +16,75 @@ const { server } = require("../index.js");
 const PAGES = ["/", "/business-in-a-box", "/our-businesses", "/our-websites", "/foundation", "/about", "/contact", "/privacy", "/accessibility", "/free-gift", "/thank-you", "/terms"];
 const BANNED = ["amplify", "beacon", "bolster", "catalyst", "comprehensive", "crucial", "cutting-edge", "delve", "dive into", "dynamic", "ecosystem", "elevate", "embark", "empower", "enhance", "explore", "facilitate", "furthermore", "game-changer", "groundbreaking", "harness", "hence", "holistic", "illuminate", "indeed", "intricate", "landscape", "leverage", "meticulous", "moreover", "notably", "nuanced", "optimize", "optimise", "paradigm", "paramount", "pivotal", "realm", "revolutionary", "robust", "seamless", "streamline", "synergy", "tapestry", "testament", "thereby", " thus", "transformative", "underscore", "unlock", "unpack", "utilize", "utilise", "vibrant", "vital", "unleash", "transform your", "journey", "supercharge", "revolutionise", "revolutionize", "funnel"];
 
-// Text colour on background colour, as used in site.css.
-const PAIRS = [
-  ["navy on cream", "#0A1F3D", "#FDF9F1"],
-  ["navy on white", "#0A1F3D", "#FFFFFF"],
-  ["ink-soft on cream", "#3D4B63", "#FDF9F1"],
-  ["ink-soft on white", "#3D4B63", "#FFFFFF"],
-  ["gold-ink on cream", "#7A5E26", "#FDF9F1"],
-  ["gold-ink on white", "#7A5E26", "#FFFFFF"],
-  ["gold-ink on gold-soft", "#7A5E26", "#F6EBD3"],
-  ["navy on gold-soft", "#0A1F3D", "#F6EBD3"],
-  ["navy on sage-soft", "#0A1F3D", "#E6EFEC"],
-  ["ink-soft on gold-soft", "#3D4B63", "#F6EBD3"],
-  ["ink-soft on sage-soft", "#3D4B63", "#E6EFEC"],
-  ["sage on white", "#3F6E64", "#FFFFFF"],
-  ["berry on white", "#9E3346", "#FFFFFF"],
-  ["trades on white", "#1F3A5F", "#FFFFFF"],
-  ["white on navy", "#FFFFFF", "#0A1F3D"],
-  ["light text on navy", "#E9EDF4", "#0A1F3D"],
-  ["small text on navy", "#D5DCE7", "#0A1F3D"],
-  ["gold on navy", "#E2C27D", "#0A1F3D"],
-  ["navy on gold button", "#0A1F3D", "#E2C27D"],
-  ["navy on gold hover", "#0A1F3D", "#EDD39B"],
-  ["white on navy hover", "#FFFFFF", "#142F57"],
-  ["focus ring on cream (3:1 needed)", "#0B5FFF", "#FDF9F1"],
-
-  // Business in a Box pages (box.css), light theme
-  ["cream on navy (pressed buttons)", "#FDF9F1", "#0A1F3D"],
-  ["band text on navy", "#F3EEE3", "#0A1F3D"],
-  ["error on cream", "#9E3346", "#FDF9F1"],
-  ["error on gold-soft", "#9E3346", "#F6EBD3"],
-  ["navy on warm paper", "#0A1F3D", "#F3EEE3"],
-  ["gold-ink on warm paper", "#7A5E26", "#F3EEE3"],
-  ["ink-soft on warm paper", "#3D4B63", "#F3EEE3"],
-  ["focus ring on gold-soft (3:1 needed)", "#0B5FFF", "#F6EBD3"],
-  ["focus ring on white (3:1 needed)", "#0B5FFF", "#FFFFFF"],
-  ["focus ring on navy band (3:1 needed)", "#8FB8FF", "#0A1F3D"],
-  ["slider track on cream (3:1 needed)", "#7C879B", "#FDF9F1"],
-  ["slider track on gold-soft (3:1 needed)", "#7C879B", "#F6EBD3"],
-  ["slider track on white (3:1 needed)", "#7C879B", "#FFFFFF"],
-];
-
-// Business in a Box pages, dark theme: text, soft text and gold on each dark surface.
-[["page", "#0A1F3D"], ["warm page", "#0D2343"], ["raised card", "#10284B"], ["band", "#061427"]].forEach(function (bg) {
-  [["text", "#F3EEE3"], ["soft text", "#C9D2E0"], ["gold", "#E2C27D"]].forEach(function (fg) {
-    PAIRS.push(["dark: " + fg[0] + " on " + bg[0], fg[1], bg[1]]);
+// Text colour on background colour. Light sage with the berry rose, and deep forest at night
+// (Brand/05 Brand guide, draft 2, sections 3, 4 and 10; Alana's A1 and B1, 12 Dec 2026).
+// The same colours are used by site.css (every page), box.css (Business in a Box pages)
+// and home.css (the home page). Pairs marked "(3:1 needed)" are borders, rings and marks.
+const PAIRS = [];
+function addPairs(prefix, fgs, bgs) {
+  bgs.forEach(function (bg) {
+    fgs.forEach(function (fg) { PAIRS.push([prefix + fg[0] + " on " + bg[0], fg[1], bg[1]]); });
   });
-  PAIRS.push(["dark: focus ring on " + bg[0] + " (3:1 needed)", "#8FB8FF", bg[1]]);
-  PAIRS.push(["dark: slider track on " + bg[0] + " (3:1 needed)", "#6A82AA", bg[1]]);
-});
-PAIRS.push(["dark: error on page", "#F4A3B0", "#0A1F3D"]);
-PAIRS.push(["dark: error on raised card", "#F4A3B0", "#10284B"]);
-PAIRS.push(["dark: pressed buttons (page colour on text colour)", "#0A1F3D", "#F3EEE3"]);
-PAIRS.push(["dark: navy on gold (ticks, active points)", "#0A1F3D", "#E2C27D"]);
+}
 
-// Home page, brand kit "Atelier with the rose" (home.css), light and dark. Pairs from Brand/05, section 10.
+// Light: words on the page, the sage panels and the print white cards
+addPairs("light: ",
+  [["forest ink", "#1C2420"], ["moss soft text", "#47534B"], ["berry text", "#7A1F3D"], ["error and GWIB berry", "#9E3346"]],
+  [["sage page", "#E3EAE1"], ["sage panel", "#D3DECF"], ["print white", "#FBFCFA"]]);
+addPairs("light: ",
+  [["Foundation sage label", "#3F6E64"], ["Trades navy label", "#1F3A5F"], ["draft ink", "#26332C"], ["draft grey title", "#56605A"]],
+  [["sage page", "#E3EAE1"], ["print white", "#FBFCFA"]]);
+addPairs("light: ",
+  [["borders on pressable things (3:1 needed)", "#6A7A6D"], ["focus ring (3:1 needed)", "#B35900"], ["rose seal (3:1 needed)", "#7A1F3D"]],
+  [["sage page", "#E3EAE1"], ["sage panel", "#D3DECF"], ["print white", "#FBFCFA"]]);
 [
-  ["home: ink on bone", "#1C1C1E", "#F4F1EC"], ["home: ink on warm bone", "#1C1C1E", "#EAE5DD"],
-  ["home: soft ink on bone", "#55524E", "#F4F1EC"], ["home: soft ink on warm bone", "#55524E", "#EAE5DD"],
-  ["home: soft ink on frame", "#55524E", "#FFFFFF"], ["home: berry on bone", "#7A1F3D", "#F4F1EC"],
-  ["home: berry on warm bone", "#7A1F3D", "#EAE5DD"], ["home: white on berry button", "#FFFFFF", "#7A1F3D"],
-  ["home: white on berry hover", "#FFFFFF", "#5E1730"], ["home: bone on charcoal band", "#F4F1EC", "#1C1C1E"],
-  ["home: soft on charcoal band", "#B9B3AA", "#1C1C1E"],
-  ["home: borders on pressable things (3:1 needed)", "#8C857B", "#F4F1EC"], ["home: focus ring on bone (3:1 needed)", "#B35900", "#F4F1EC"],
-  ["home: focus ring on charcoal band (3:1 needed)", "#FFB366", "#1C1C1E"],
-  ["home dark: text on page", "#F4F1EC", "#161517"], ["home dark: text on warm", "#F4F1EC", "#211F22"],
-  ["home dark: soft on page", "#BDB6AD", "#161517"], ["home dark: soft on warm", "#BDB6AD", "#211F22"],
-  ["home dark: soft on frame", "#BDB6AD", "#2A272B"], ["home dark: rose on page", "#E7A6BA", "#161517"],
-  ["home dark: rose on warm", "#E7A6BA", "#211F22"], ["home dark: rose on frame", "#E7A6BA", "#2A272B"],
-  ["home dark: ink on rose button", "#1C1C1E", "#E7A6BA"], ["home dark: ink on rose hover", "#1C1C1E", "#F2C4D2"],
-  ["home dark: band text", "#F4F1EC", "#0E0D0F"], ["home dark: band soft", "#B9B3AA", "#0E0D0F"],
-  ["home dark: borders on pressable things (3:1 needed)", "#8A8380", "#161517"], ["home dark: focus ring (3:1 needed)", "#FFB366", "#161517"],
+  ["light: white on berry button", "#FFFFFF", "#7A1F3D"],
+  ["light: white on berry hover", "#FFFFFF", "#5E1730"],
+  ["light: page colour on ink (current page, pressed buttons)", "#E3EAE1", "#1C2420"],
+  ["light: band text on forest band", "#E3EAE1", "#23322A"],
+  ["light: band soft text on forest band", "#B3C2B5", "#23322A"],
+  ["light: rose on forest band", "#E7A6BA", "#23322A"],
+  ["light: ink on rose button (in bands)", "#1C2420", "#E7A6BA"],
+  ["light: ink on rose hover (in bands)", "#1C2420", "#F2C4D2"],
+  ["light: band text behind the film", "#E3EAE1", "#141D18"],
+  ["light: band soft text behind the film", "#B3C2B5", "#141D18"],
+  ["light: focus ring on forest band (3:1 needed)", "#FFB366", "#23322A"],
+  ["light: focus ring behind the film (3:1 needed)", "#FFB366", "#141D18"],
 ].forEach(function (p) { PAIRS.push(p); });
 
-// The shared header logo (brand pick J1, 12 Dec 2026): wordmark and rose seal on every header background.
+// Dark: deep forest page, warm page, raised cards and the darkest band
+addPairs("dark: ",
+  [["text", "#E6EDE3"], ["soft text", "#AEBDB2"], ["rose", "#E7A6BA"], ["error and GWIB rose", "#F4A3B0"]],
+  [["page", "#141D18"], ["warm page", "#1B2620"], ["raised card", "#233029"], ["band", "#0D1410"]]);
+addPairs("dark: ",
+  [["Foundation sage label", "#8CC4B6"], ["Trades blue label", "#A9C2E6"]],
+  [["page", "#141D18"], ["raised card", "#233029"]]);
+addPairs("dark: ",
+  [["borders on pressable things (3:1 needed)", "#7E9184"], ["focus ring (3:1 needed)", "#FFB366"], ["rose seal (3:1 needed)", "#E7A6BA"]],
+  [["page", "#141D18"], ["warm page", "#1B2620"], ["raised card", "#233029"]]);
 [
-  ["logo: wordmark ink on white header", "#1C1C1E", "#FFFFFF"],
-  ["logo: rose seal berry on white header (3:1 needed)", "#7A1F3D", "#FFFFFF"],
-  ["logo: rose seal berry on bone header (3:1 needed)", "#7A1F3D", "#F4F1EC"],
-  ["logo: rose seal bone on home dark header (3:1 needed)", "#F4F1EC", "#161517"],
-  ["logo: rose seal bone on box dark header (3:1 needed)", "#F4F1EC", "#10284B"],
+  ["dark: focus ring on band (3:1 needed)", "#FFB366", "#0D1410"],
+  ["dark: ink on rose button", "#1C2420", "#E7A6BA"],
+  ["dark: ink on rose hover", "#1C2420", "#F2C4D2"],
+  ["dark: page colour on text colour (current page, pressed buttons)", "#141D18", "#E6EDE3"],
+  ["dark: band text behind the film", "#E6EDE3", "#0A100D"],
+  ["dark: band soft text behind the film", "#AEBDB2", "#0A100D"],
+].forEach(function (p) { PAIRS.push(p); });
+
+// Paper objects on the Business in a Box pages (plan card, gift card, drafts) stay pale at night
+addPairs("dark paper: ",
+  [["forest ink", "#1C2420"], ["berry", "#7A1F3D"], ["moss", "#47534B"], ["draft ink", "#26332C"], ["draft grey title", "#56605A"]],
+  [["pale sage paper", "#E9EFE6"]]);
+
+// The shared header logo and the browser tab icon
+[
+  ["logo: wordmark ink on print white header", "#1C2420", "#FBFCFA"],
+  ["logo: wordmark ink on home sage header", "#1C2420", "#E3EAE1"],
+  ["logo: wordmark on dark header", "#E6EDE3", "#233029"],
+  ["logo: wordmark on home dark header", "#E6EDE3", "#141D18"],
+  ["logo: rose seal on dark header (3:1 needed)", "#E7A6BA", "#233029"],
   ["logo: favicon berry on light browser tab (3:1 needed)", "#7A1F3D", "#FFFFFF"],
-  ["logo: favicon bone on dark browser tab (3:1 needed)", "#F4F1EC", "#202124"],
+  ["logo: favicon rose on dark browser tab (3:1 needed)", "#E7A6BA", "#202124"],
 ].forEach(function (p) { PAIRS.push(p); });
 
 function lum(hex) {
