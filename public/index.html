@@ -6,12 +6,12 @@
 <title>AI built around your business | Growing What's Next</title>
 <meta name="description" content="Alana Arthurs builds AI helpers, site apps and learning games around how you already work. They draft. You check, and you decide. Book a free 30-minute call.">
 <meta name="theme-color" content="#F4F1EC">
-<link rel="icon" href="/favicon.svg?v=e16" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=e17" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=e16">
-<link rel="stylesheet" href="/css/home.css?v=e16">
+<link rel="stylesheet" href="/css/site.css?v=e17">
+<link rel="stylesheet" href="/css/home.css?v=e17">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,8 +29,8 @@
   ]
 }
 </script>
-<script src="/js/early.js?v=e16"></script>
-<script src="/js/home.js?v=e16" defer></script>
+<script src="/js/early.js?v=e17"></script>
+<script src="/js/home.js?v=e17" defer></script>
 </head>
 <body class="home" data-page="home">
 <div class="progress" aria-hidden="true"><span></span></div>
@@ -281,7 +281,42 @@
         <p class="label">How I work</p>
         <h2 id="roots-h">The ROOTS Method<span class="tm">™</span>: strong foundations first, so your helpers can carry more of the business without you.</h2>
       </div>
-      <!-- the five stages as a plain list (a swipe deck on phones) -->
+      <div class="roots-grid">
+        <div class="tree" id="tree">
+          <svg viewBox="0 0 520 620" aria-hidden="true" focusable="false">
+            <line class="soil" x1="10" y1="70" x2="510" y2="70"/>
+            <path class="sprout" d="M260 70 C258 50 262 34 260 14"/>
+            <path class="leaf" d="M260 30 C244 18 226 20 218 28 C232 38 248 38 260 30Z"/>
+            <path class="leaf" d="M261 22 C276 8 296 8 304 16 C290 28 274 30 261 22Z"/>
+            <path class="root" d="M260 70 C258 110 250 140 220 160 S140 190 100 150"/>
+            <path class="root" d="M260 70 C262 130 300 180 360 200 S440 230 440 280"/>
+            <path class="root" d="M260 70 C255 170 230 250 170 300 S90 370 100 400"/>
+            <path class="root" d="M260 70 C266 200 300 330 350 400 S420 460 400 500"/>
+            <path class="root" d="M260 70 C258 260 262 420 260 560"/>
+            <path class="root fine" d="M220 160 C200 175 190 200 196 228"/>
+            <path class="root fine" d="M360 200 C380 214 392 240 386 262"/>
+            <path class="root fine" d="M170 300 C150 320 150 350 160 372"/>
+            <path class="root fine" d="M350 400 C330 420 326 452 334 476"/>
+            <path class="root fine" d="M260 420 C240 450 236 480 244 510"/>
+            <path class="root fine" d="M260 470 C282 500 288 530 280 556"/>
+          </svg>
+          <ul class="tips" aria-label="The five stages">
+            <li class="tip t0"><button type="button" data-stage="0" aria-pressed="true"><span class="l" aria-hidden="true">R</span>Review</button></li>
+            <li class="tip t1"><button type="button" data-stage="1" aria-pressed="false"><span class="l" aria-hidden="true">O</span>Offload</button></li>
+            <li class="tip t2"><button type="button" data-stage="2" aria-pressed="false"><span class="l" aria-hidden="true">O</span>Own voice</button></li>
+            <li class="tip t3"><button type="button" data-stage="3" aria-pressed="false"><span class="l" aria-hidden="true">T</span>Team up</button></li>
+            <li class="tip t4"><button type="button" data-stage="4" aria-pressed="false"><span class="l" aria-hidden="true">S</span>Step back</button></li>
+          </ul>
+        </div>
+        <div class="stage-panel" aria-live="polite">
+          <p class="stage" id="p-stage">Stage 1 of 5</p>
+          <div class="panel-ico" id="p-ico" aria-hidden="true"></div>
+          <h3 id="p-title">Review</h3>
+          <p id="p-text">We look at your week, job by job, and find every repeat task and the hours it costs you.</p>
+          <p class="hint">Scroll and the roots grow. Tap any stage, or use the arrow keys.</p>
+        </div>
+      </div>
+      <!-- the same five stages as a list, for phones (swipe) and for anyone without JavaScript -->
       <ol class="stage-deck" data-deck tabindex="0" aria-label="The five stages of the ROOTS Method">
         <li><span class="l" aria-hidden="true">R</span><h3>Review</h3><p>We look at your week, job by job, and find every repeat task and the hours it costs you.</p></li>
         <li><span class="l" aria-hidden="true">O</span><h3>Offload</h3><p>Everything that lives in your head goes into your own Business Brain, so AI knows your business.</p></li>

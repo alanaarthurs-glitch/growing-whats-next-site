@@ -244,33 +244,9 @@
     ['Step back', 'Support until the helpers are simply how the business runs, and you step back from holding every piece.', 'step']
   ];
   var showStage = function () {};
-  /* the ROOTS steps as a plain list: the self-check marks where we'd start */
-  function initStageList() {
-    var deck = $('[data-deck]'), count = $('[data-deck-count]');
-    if (!deck) return;
-    var cards = $$('li', deck);
-    showStage = function (i) {
-      cards.forEach(function (c, j) {
-        c.classList.toggle('is-start', j === i);
-        var tag = $('.match-tag', c); if (tag) tag.remove();
-        if (j === i) $('h3', c).appendChild(el('span', 'match-tag', 'Where we\'d start'));
-      });
-    };
-    if (count) {
-      var st = 0;
-      deck.addEventListener('scroll', function () {
-        window.clearTimeout(st);
-        st = window.setTimeout(function () {
-          var mid = deck.scrollLeft + deck.clientWidth / 2, best = 0, bd = 1e9;
-          cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
-          count.textContent = (best + 1) + ' of 5' + (best < 4 ? ' · swipe for more' : '');
-        }, 60);
-      }, { passive: true });
-    }
-  }
   function initRoots() {
     var tree = $('#tree');
-    if (!tree) { initStageList(); return; }
+    if (!tree) return;
     var paths = $$('.root', tree), tips = $$('.tip', tree), btns = tips.map(function (t) { return $('button', t); });
     var ico = $('#p-ico');
     paths.forEach(function (p) { var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = reduced ? 0 : L; p.setAttribute('data-len', L); });
