@@ -533,7 +533,7 @@
       out.appendChild(card);
       if (remember) { remember.textContent = 'You said most of your week goes on ' + focus + '. We\'d start with ' + name + '.'; remember.hidden = false; }
       if (bar) { bar.setAttribute('data-call-text', 'Free call: start with ' + name); if (!bar.hasAttribute('data-school')) bar.textContent = 'Free call: start with ' + name; }
-      calls.forEach(function (c) { if (c.closest('.calc-cta')) return; c.setAttribute('data-call-text', 'Book a free call: start with ' + name); if (!c.hasAttribute('data-school')) c.textContent = 'Book a free call: start with ' + name; });
+      calls.forEach(function (c) { if (c.closest('.calc-cta') || c.closest('[data-for="secondary"], [data-for="school"]')) return; c.setAttribute('data-call-text', 'Book a free call: start with ' + name); if (!c.hasAttribute('data-school')) c.textContent = 'Book a free call: start with ' + name; });
       openStackItem(i);
       showStage(i, false, true);
       initMagnetic(a);
