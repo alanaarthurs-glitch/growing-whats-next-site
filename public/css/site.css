@@ -408,3 +408,17 @@ html.js .card-shot.is-on { z-index: 10; transform: rotate(var(--r)) scale(1.07);
 .collage-wrap .car-btn { border-color: var(--g-on-band); }
 .collage-wrap .car-btn:focus-visible { outline-color: var(--g-focus-band); }
 @media (prefers-reduced-motion: reduce) { .card-shot { transition: none; } }
+
+/* Phone menu button and footer light/dark switch (independent review, 12 Dec 2026) */
+.nav-toggle { display: none; }
+.footer-theme { min-height: 44px; padding: 0 14px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.footer-theme:focus-visible, .nav-toggle:focus-visible { outline: 3px solid var(--g-focus, #FFB366); outline-offset: 3px; }
+@media (max-width: 720px) {
+  html.js body .site-header > .wrap { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  html.js .nav-toggle:not([hidden]) { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; }
+  html.js .nav-toggle .nav-ico { position: relative; width: 16px; height: 2px; background: currentColor; box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor; }
+  html.js .nav-toggle[aria-expanded="true"] .nav-ico { box-shadow: none; transform: rotate(45deg); }
+  html.js .nav-toggle[aria-expanded="true"] .nav-ico::after { content: ""; position: absolute; inset: 0; background: currentColor; transform: rotate(90deg); }
+  html.js .site-header .site-nav { display: none; flex: 1 1 100%; width: 100%; }
+  html.js .site-header .site-nav.is-open { display: block; padding-bottom: 0.4rem; }
+}

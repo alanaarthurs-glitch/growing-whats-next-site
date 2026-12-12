@@ -141,6 +141,12 @@
   var lettersSync = function () {};
   function initLetters() {
     var box = $('[data-letters]'), v = box ? $('video', box) : null, btn = $('[data-letters-toggle]');
+    /* the Wobbleton map inside the letters loads only when it's nearly on screen */
+    if (box && !v) {
+      if (!('IntersectionObserver' in window)) { box.classList.add('is-near'); return; }
+      var near = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { box.classList.add('is-near'); near.disconnect(); } }, { rootMargin: '800px 0px' });
+      near.observe(box); return;
+    }
     if (!v) return;
     var label = btn ? $('[data-letters-label]', btn) : null;
     var userPaused = false, onScreen = false;

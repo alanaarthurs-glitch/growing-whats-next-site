@@ -207,7 +207,13 @@ html:not(.js) .pile, html:not(.js) .calc-results, html:not(.js) .ba-stage, html:
 .letters { position: relative; width: min(1240px, calc(100% - 40px)); margin: -1.2vw auto 0; aspect-ratio: 1000 / 350; }
 .letters-video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; background: var(--band); -webkit-clip-path: url(#grow-clip); clip-path: url(#grow-clip); }
 /* Alana, 12 Dec 2026: just the Wobbleton map behind the writing. Zoomed so every letter shows the island, not the game buttons. */
-.letters-map { background: #2A8FD8 url(/images/work/wobbleton-map.jpg) 50% 60% / 150% auto no-repeat; }
+.letters-map { background: #2A8FD8 50% 60% / 150% auto no-repeat; }
+html:not(.js) .letters-map, .letters.is-near .letters-map { background-image: url(/images/work/wobbleton-map.jpg); }
+.home .hero-for { margin: 10px 0 0; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.5; color: var(--ink); max-width: 34em; }
+@media (max-width: 720px) {
+  /* the photo melts into the page instead of ending on a hard edge, and the rose lines stay inside it */
+  .home .hero-photo { -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
+}
 .letters-clip { position: absolute; width: 0; height: 0; overflow: hidden; }
 .letters-clip text { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 360px; letter-spacing: -6px; }
 .letters-still { display: none; }
