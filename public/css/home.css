@@ -88,7 +88,8 @@ html.js .nojs-note { display: none; }
 html.js[data-who="school"] #check, html.js[data-who="school"] #numbers, html.js[data-who="school"] #not-ready, html.js[data-who="school"] [data-filters], html.js[data-who="school"] .not-school, html.js[data-who="school"] #offer, html.js[data-who="school"] #roots, html.js[data-who="school"] #next, html.js[data-who="school"] .remember { display: none; }
 html.js[data-who="business"] [data-for]:not([data-for="business"]),
 html.js[data-who="firm"] [data-for]:not([data-for="firm"]),
-html.js[data-who="school"] [data-for]:not([data-for="school"]) { display: none; }
+html.js[data-who="school"] [data-for]:not([data-for="school"]),
+html.js[data-who="secondary"] [data-for]:not([data-for="secondary"]) { display: none; }
 
 .home .site-nav a:hover { background: var(--bg-alt); }
 .home .site-nav a[aria-current="page"] { background: var(--ink); color: var(--bg); }

@@ -7,12 +7,12 @@
 <meta name="description" content="AI implementation for small UK businesses, from Cornwall. Alana Arthurs builds AI helpers and apps around how you already work. Book a free 30-minute call.">
 <meta name="theme-color" content="#E3EAE1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141D18" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/favicon.svg?v=s10" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=s11" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=s10">
-<link rel="stylesheet" href="/css/home.css?v=s10">
+<link rel="stylesheet" href="/css/site.css?v=s11">
+<link rel="stylesheet" href="/css/home.css?v=s11">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -31,7 +31,7 @@
       "email": "{{EMAIL}}",
       "address": { "@type": "PostalAddress", "addressRegion": "Cornwall", "addressCountry": "GB" },
       "areaServed": [ { "@type": "Country", "name": "United Kingdom" }, { "@type": "AdministrativeArea", "name": "Cornwall" } ],
-      "knowsAbout": ["AI implementation", "AI assistants for small businesses", "Claude by Anthropic", "Site apps for building firms", "Learning games for schools"],
+      "knowsAbout": ["AI implementation", "AI assistants for small businesses", "Claude by Anthropic", "Site apps for building firms", "Learning games for schools", "AI helpers for school staff"],
       "founder": { "@id": "{{SITE_URL}}/about#alana" },
       "sameAs": ["https://find-and-update.company-information.service.gov.uk/company/17627184"],
       "makesOffer": [
@@ -59,8 +59,8 @@
   ]
 }
 </script>
-<script src="/js/early.js?v=s10"></script>
-<script src="/js/home.js?v=s10" defer></script>
+<script src="/js/early.js?v=s11"></script>
+<script src="/js/home.js?v=s11" defer></script>
 </head>
 <body class="home" data-page="home">
 <div class="progress" aria-hidden="true"><span></span></div>
@@ -93,6 +93,7 @@
           <button class="chip" type="button" data-who="business" aria-pressed="true">a small business</button>
           <button class="chip" type="button" data-who="firm" aria-pressed="false">a building firm</button>
           <button class="chip" type="button" data-who="school" aria-pressed="false">a primary school</button>
+          <button class="chip" type="button" data-who="secondary" aria-pressed="false">a secondary school</button>
         </div>
       </div>
       <div class="answer" aria-live="polite">
@@ -108,6 +109,10 @@
           <p>Wobbleton Island is a learning game for primary children: feelings and confidence, money and life skills, reading and words. Schools see a demo first, before anything else.</p>
           <div class="ctas"><a class="btn" data-main-cta href="{{MAILTO}}?subject=Wobbleton%20for%20our%20school">Ask for a school demo</a><a class="quiet" href="#work-wobbleton">See Wobbleton Island</a></div>
           <p class="small">Opens your email to {{EMAIL}}.</p>
+        </div>
+        <div data-for="secondary">
+          <p>I set up AI helpers for your staff, not your pupils. They draft letters home, reports, newsletters and policy updates in your school's voice. A member of staff checks every word before anything goes out, so teachers get their evenings back.</p>
+          <div class="ctas"><a class="btn" data-main-cta data-cta-call href="{{CALL_URL}}">Book a free 30-minute call</a><a class="quiet" href="#work">See the work</a></div>
         </div>
       </div>
       <p class="remember" data-remember hidden></p>
@@ -149,6 +154,16 @@
                 <li>"I've got children coming in already worried."</li>
                 <li>"Half these children have never held a coin."</li>
                 <li>"I've got a cupboard full of schemes that never got used."</li>
+              </ul>
+            </div>
+            <div data-for="secondary">
+              <h2 id="problem-h-secondary">Your teachers are buried in everything around the teaching.</h2>
+              <p class="night"><span class="sr-only">It's ten at night and your staff are still writing reports, answering parent emails or updating a policy.</span><span aria-hidden="true">It's ten at night and your staff are still <span class="turn" data-turn="writing reports|answering parent emails|updating a policy">writing reports</span>.</span></p>
+              <p class="said-note">How it often sounds, written to describe the problem (not quotes from real clients):</p>
+              <ul class="said">
+                <li>"Report season eats every evening for a month."</li>
+                <li>"We answer the same parent questions every single week."</li>
+                <li>"Everyone says use AI, but nobody's shown us what's safe for a school."</li>
               </ul>
             </div>
             <p class="story-close">None of it has to start from a blank page.</p>
@@ -551,6 +566,7 @@
         <details class="qa not-school" data-cat="time"><summary>How much of my time will it take?</summary><div><p>We agree the pace on the call. While we build, expect a regular session with me, plus a little time sending me examples, such as an old quote or a few emails you've written.</p></div></details>
         <details class="qa not-school" data-cat="fit"><summary>Do I need to be technical?</summary><div><p>No. I wasn't. You tell me how your business works in your own words, and I do the building. You'll learn just enough to use it with confidence.</p></div></details>
         <details class="qa not-school" data-cat="fit"><summary>Does it work for my kind of business?</summary><div><p>It's built for small, skilled businesses of up to about 30 people, from interior designers to roofers to bookkeepers, and for building firms of 10 to 100 staff. If you're not sure, ask me on the call.</p></div></details>
+        <details class="qa" data-cat="fit"><summary>Can you help a secondary school?</summary><div><p>Yes. For secondary schools I build AI helpers for your staff: letters home, reports, newsletters and policy drafts. Pupils don't use it, and nothing goes out until a member of staff has checked it. <a href="{{CALL_URL}}">Book a free 30-minute call</a> to see what would help your school.</p></div></details>
         <details class="qa" data-cat="fit"><summary>Is Wobbleton Island ready for my school?</summary><div><p>Wobbleton Island is in build. Schools see a demo first, before anything else. <a href="{{MAILTO}}?subject=Wobbleton%20for%20our%20school">Email to ask for a school demo</a>.</p></div></details>
         <details class="qa not-school" data-cat="safe"><summary>Can the AI get things wrong?</summary><div><p>Yes. AI drafts can be wrong, so you check every figure and every word before anything goes out. That's why the helpers draft and you decide.</p></div></details>
         <details class="qa not-school" data-cat="safe"><summary>What about my clients' details?</summary><div><p>Your business files sit in your own Claude account, and anything I build is handed over to you. Client health details, card numbers and other private records stay out of it.</p></div></details>

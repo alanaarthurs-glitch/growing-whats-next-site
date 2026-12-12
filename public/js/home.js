@@ -59,6 +59,11 @@
       pile: [['Plan Friday afternoon PSHE', 'Friday'], ['Find something the children will enjoy', 'this week'], ['Evidence for the governors', 'this term'], ['Money lesson for Year 4', 'next week'], ['Reading that isn\'t a chore', 'every day'], ['Something families can do at home', 'this term']],
       now: 'Friday afternoon PSHE with fidgety children watching the clock.',
       after: 'The aim: a ready Wobbleton Island session on feelings or money, so Friday afternoon is planned before Friday.'
+    },
+    secondary: {
+      pile: [['Write 30 end-of-term reports', 'this week'], ['Reply to parent emails', 'tonight'], ['Newsletter for Friday', 'Friday'], ['Letter home about the trip', 'today'], ['Update the behaviour policy', 'this term'], ['Minutes from the department meeting', 'today']],
+      now: 'Teaching all day, then reports, parent emails and policy updates at the kitchen table.',
+      after: 'The helpers draft the letters, reports and newsletters, a member of staff checks them, and the evening goes back to the teacher.'
     }
   };
   var current = 'business';
