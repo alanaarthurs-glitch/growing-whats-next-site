@@ -808,10 +808,7 @@ html { scroll-padding-top: 1rem; }
 @media (max-width: 919px) {
   body.funnel .site-header .wrap { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 0.25rem; padding-top: 0.6rem; padding-bottom: 0.4rem; }
   body.funnel .site-nav { width: 100%; min-width: 0; }
-  body.funnel .site-nav ul { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 0.1rem; }
-  body.funnel .site-nav ul::-webkit-scrollbar { display: none; }
-  body.funnel .site-nav li { flex: none; }
-  body.funnel .site-nav a { white-space: nowrap; }
+  body.funnel .site-nav ul { flex-wrap: wrap; }
 }
 
 /* ---------- Fix round 3 (11 Dec) ---------- */
