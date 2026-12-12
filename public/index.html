@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI built around your business | Growing What's Next</title>
-<meta name="description" content="Alana Arthurs builds AI helpers, site apps and learning games around how you already work. They draft. You check, and you decide. Book a free 30-minute call.">
+<title>AI implementation for small businesses | Growing What's Next</title>
+<meta name="description" content="AI implementation for small UK businesses, from Cornwall. Alana Arthurs builds AI helpers and apps around how you already work. Book a free 30-minute call.">
 <meta name="theme-color" content="#F4F1EC">
 <link rel="icon" href="/favicon.svg?v=e17" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,17 +15,46 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Growing What's Next",
-  "legalName": "Growing Whats Next LTD",
-  "url": "https://growing-whats-next-site-production.up.railway.app/",
-  "description": "AI implementation for small businesses, building firms and schools: AI helpers, site apps and learning games built around how people already work.",
-  "email": "{{EMAIL}}",
-  "areaServed": "United Kingdom",
-  "founder": { "@type": "Person", "name": "Alana Arthurs", "jobTitle": "Founder and CEO", "url": "https://www.alanaarthurs.com" },
-  "makesOffer": [
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Personalised AI implementation" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business in a Box" } }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{SITE_URL}}/#business",
+      "name": "Growing What's Next",
+      "legalName": "Growing Whats Next LTD",
+      "alternateName": ["Growing Women in Business", "Growing Trades AI"],
+      "identifier": { "@type": "PropertyValue", "propertyID": "Companies House company number", "value": "17627184" },
+      "url": "{{SITE_URL}}/",
+      "logo": "{{SITE_URL}}/icon-512.png",
+      "image": "{{SITE_URL}}/images/alana-on-cream.jpg",
+      "description": "AI implementation for small businesses, building firms and schools in the UK, from Cornwall: AI helpers, site apps and learning games built around how people already work. The helpers draft; the owner checks and decides.",
+      "email": "{{EMAIL}}",
+      "address": { "@type": "PostalAddress", "addressRegion": "Cornwall", "addressCountry": "GB" },
+      "areaServed": [ { "@type": "Country", "name": "United Kingdom" }, { "@type": "AdministrativeArea", "name": "Cornwall" } ],
+      "knowsAbout": ["AI implementation", "AI assistants for small businesses", "Claude by Anthropic", "Site apps for building firms", "Learning games for schools"],
+      "founder": { "@id": "{{SITE_URL}}/about#alana" },
+      "sameAs": ["https://find-and-update.company-information.service.gov.uk/company/17627184"],
+      "makesOffer": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Personalised AI implementation", "description": "AI helpers, apps and websites built with you around how your business already works, priced to your business after a free 30-minute call.", "areaServed": "GB", "provider": { "@id": "{{SITE_URL}}/#business" } } },
+        { "@type": "Offer", "price": "{{BOX_PRICE_NUMBER}}", "priceCurrency": "GBP", "url": "{{SITE_URL}}/business-in-a-box", "itemOffered": { "@id": "{{SITE_URL}}/business-in-a-box#service", "@type": "Service", "name": "Business in a Box" } }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "{{SITE_URL}}/about#alana",
+      "name": "Alana Arthurs",
+      "jobTitle": "Founder and CEO",
+      "worksFor": { "@id": "{{SITE_URL}}/#business" },
+      "url": "{{SITE_URL}}/about",
+      "sameAs": ["https://www.alanaarthurs.com"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{SITE_URL}}/#website",
+      "url": "{{SITE_URL}}/",
+      "name": "Growing What's Next",
+      "inLanguage": "en-GB",
+      "publisher": { "@id": "{{SITE_URL}}/#business" }
+    }
   ]
 }
 </script>
@@ -43,7 +72,7 @@
     <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false"><span class="theme-ico" aria-hidden="true"></span><span>Dark mode</span></button>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="label">Growing What's Next · AI built with you</p>
+        <p class="label">AI implementation, built with you · Cornwall and across the UK</p>
         <h1 id="hero-h" class="rise">Get back to the work only you can do.</h1>
 
         <div class="chooser">

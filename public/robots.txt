@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://growing-whats-next-site-production.up.railway.app/sitemap.xml
+Sitemap: {{SITE_URL}}/sitemap.xml

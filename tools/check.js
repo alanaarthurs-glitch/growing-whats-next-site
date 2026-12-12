@@ -165,6 +165,18 @@ async function main() {
     // "foster" is banned only as a verb; "foster family" and "foster care" are fine.
     if (/foster(s|ed|ing)?(?! (family|families|care|parents?|mum|dad|home))/.test(lower)) fails.push(where + "banned word: foster (as a verb)");
     ["click here", "read more", "learn more"].forEach(function (w) { if (lower.includes(w)) fails.push(where + "vague link words: " + w); });
+    // Search and AI answers: structured data must parse, question boxes must become FAQ data,
+    // every indexed page needs a description, and no {{TOKEN}} may be left behind.
+    (r.body.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) || []).forEach(function (s) {
+      try { JSON.parse(s.replace(/^<script[^>]*>|<\/script>$/g, "")); } catch (e) { fails.push(where + "structured data does not parse"); }
+    });
+    const qaBoxes = (r.body.match(/<details class="qa/g) || []).length;
+    const faqItems = (r.body.match(/"@type":"Question"/g) || []).length;
+    if (qaBoxes !== faqItems) fails.push(where + qaBoxes + " question boxes but " + faqItems + " in the FAQ data");
+    const indexed = !/name="robots" content="noindex"/.test(r.body);
+    if (indexed && !/<meta name="description" content="[^"]{50,160}">/.test(r.body)) fails.push(where + "description missing or not 50 to 160 characters");
+    const title = ((r.body.match(/<title>([^<]*)<\/title>/) || [])[1] || "").replace(/&#39;|&rsquo;/g, "'").replace(/&amp;/g, "&");
+    if (indexed && title.length > 65) fails.push(where + "title is " + title.length + " characters (keep it to 65)");    if (/\{\{[A-Z_]+\}\}/.test(r.body)) fails.push(where + "a {{TOKEN}} was left in the page");
     ok.push(p + " 200");
     if (out) {
       const name = p === "/" ? "index.html" : p.slice(1) + ".html";
@@ -188,6 +200,8 @@ async function main() {
     ["/js/box.js", 200],
     ["/images/alana-face.jpg", 200],
     ["/robots.txt", 200],
+    ["/llms.txt", 200],
+    ["/sitemap.xml", 200],
     ["/favicon.svg", 200],
     ["/apple-touch-icon.png", 200],
     ["/icon-192.png", 200],
@@ -202,6 +216,37 @@ async function main() {
     if (r.status !== c[1]) fails.push(c[0] + ": status " + r.status + ", wanted " + c[1]);
     else ok.push(c[0] + " " + r.status);
   }
+
+  // One site address: source files use {{SITE_URL}}, and the served files carry site.json's siteUrl.
+  const siteUrl = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "site.json"), "utf8")).siteUrl;
+  const pubDir = path.join(__dirname, "..", "public");
+  const root = path.join(__dirname, "..");
+  (function scan(dir) {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach(function (d) {
+      const p = path.join(dir, d.name);
+      if (d.isDirectory()) return scan(p);
+      if (!/\.(html|xml|txt|js|css)$/.test(d.name)) return;
+      const text = fs.readFileSync(p, "utf8");
+      const where = path.relative(root, p);
+      if (/growing-whats-next-site-production\.up\.railway\.app/.test(text)) fails.push(where + ": site address typed in (use {{SITE_URL}})");
+      if (/\.html$/.test(d.name) && /£\d/.test(text)) fails.push(where + ": a price typed in (use the price tokens from site.json)");
+    });
+  })(pubDir);
+  const scanDir = path.join(root, "partials");
+  if (fs.existsSync(scanDir)) fs.readdirSync(scanDir).forEach(function (f) {
+    if (/railway\.app|£\d/.test(fs.readFileSync(path.join(scanDir, f), "utf8"))) fails.push("partials/" + f + ": site address or price typed in");
+  });
+  for (const t of ["/sitemap.xml", "/robots.txt", "/llms.txt"]) {
+    const r = await get(port, t);
+    if (/\{\{/.test(r.body)) fails.push(t + ": a {{TOKEN}} was left in");
+    else if (r.body.indexOf(siteUrl) === -1) fails.push(t + ": doesn't use the site address from site.json");
+    else ok.push(t + " uses the site address");
+  }
+  const llms = (await get(port, "/llms.txt")).body;
+  const siteJson = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "site.json"), "utf8"));
+  if (llms.indexOf(siteJson.box.priceOnce) === -1 || llms.indexOf(siteJson.email) === -1) fails.push("/llms.txt: price or email doesn't match site.json");
+  if (!/^£\d/.test(siteJson.box.priceNext || "")) fails.push("site.json: box.priceNext is missing (the next price from Offer Check)");
+  else ok.push("/llms.txt price and email match site.json");
 
   PAIRS.forEach(function (p) {
     const need = /3:1/.test(p[0]) ? 3 : 4.5;
