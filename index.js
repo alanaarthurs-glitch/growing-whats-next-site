@@ -102,7 +102,7 @@ function buyHtml(site, label, reassure) {
       '<div class="buy"><div class="buttons">' +
       '<a class="btn btn-primary" data-main-cta data-cursor href="' + escapeHtml(box.payOnceLink) + '">Pay ' + escapeHtml(box.priceOnce) + " and reserve my place</a>" +
       "</div>" + re + callHtml(site) +
-      '<p class="small">Opens Stripe, our payment provider, in this tab. Our payment page always starts with buy.stripe.com. We never ask for card details by email. Not sure? <a href="' + escapeHtml("mailto:" + site.email) + '">Email us</a> before you pay.</p>' + copyHtml(site) + termsHtml() + "</div>"
+      '<p class="small">Opens Stripe, our payment provider, in this tab. Our payment page always starts with buy.stripe.com. We never ask for card details by email. Not sure? <a href="' + escapeHtml("mailto:" + site.email) + '">Email us</a> before you pay.</p>' + termsHtml() + "</div>"
     );
   }
   return (
@@ -244,6 +244,13 @@ function renderPage(html, current) {
     CALL_LINK: callHtml(site),
     CALL_URL: escapeHtml(site.box.callLink || "/contact"),
     BOX_BUY_BAR: buyBarHtml(site),
+    // The first steps of "What happens after you say yes" and of the saved plan follow the real button.
+    BOX_STEPS_START: site.box.payButtonsOn && site.box.payOnceLink
+      ? '<li class="tl-step"><h3 class="tl-h">You pay once, on Stripe</h3><div class="tl-body"><p>Read the terms first, then press Pay. Stripe\'s secure page takes the payment.</p></div></li>'
+      : '<li class="tl-step"><h3 class="tl-h">You email to reserve</h3><div class="tl-body"><p>Press the button, add your name and business, and send.</p></div></li><li class="tl-step"><h3 class="tl-h">We send the terms and a payment link</h3><div class="tl-body"><p>Within one working day. Read them first. You pay nothing until you\'re happy.</p></div></li>',
+    BOX_PLAN_FIRST: site.box.payButtonsOn && site.box.payOnceLink
+      ? '<li><strong>Pay once</strong><span>On Stripe\'s secure page, after you\'ve read the terms.</span></li>'
+      : '<li><strong>Reserve</strong><span>Email to reserve your founding place.</span></li>',
     YEAR: String(new Date().getFullYear()),
     SITE_URL: escapeHtml(site.siteUrl || ""),
   };

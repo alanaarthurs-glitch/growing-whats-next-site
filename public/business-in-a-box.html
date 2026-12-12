@@ -20,9 +20,9 @@
 <link rel="icon" href="/favicon.svg?v=20261211j" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
 <link rel="stylesheet" href="/css/site.css?v=20261212t">
-<link rel="stylesheet" href="/css/box.css?v=20261212s">
+<link rel="stylesheet" href="/css/box.css?v=20261212t">
 <script src="/js/box.js?v=20261212s" defer></script>
 <script src="/js/early.js?v=s14"></script>
 </head>
@@ -222,8 +222,7 @@
         <h2 id="next-h" class="h2">What happens after you say yes.</h2>
       </div>
       <ol class="timeline" data-timeline>
-        <li class="tl-step"><h3 class="tl-h">You email to reserve</h3><div class="tl-body"><p>Press the button, add your name and business, and send.</p></div></li>
-        <li class="tl-step"><h3 class="tl-h">We send the terms and a payment link</h3><div class="tl-body"><p>Within one working day. Read them first. You pay nothing until you're happy.</p></div></li>
+        {{BOX_STEPS_START}}
         <li class="tl-step"><h3 class="tl-h">You book your set-up call</h3><div class="tl-body"><p>Once you've paid, we pick a 90-minute slot that suits you.</p></div></li>
         <li class="tl-step"><h3 class="tl-h">We set it up together</h3><div class="tl-body"><p>On your computer, with your prices, your words and your jobs.</p></div></li>
         <li class="tl-step"><h3 class="tl-h">30 days of questions</h3><div class="tl-body"><p>Email anything. Answers within one working day.</p></div></li>
@@ -274,7 +273,7 @@
             <p class="kicker">Your plan</p>
             <h3 class="plan-title">My Business in a Box plan</h3>
             <ol class="plan-steps">
-              <li><strong>Reserve</strong><span>Email to reserve your founding place.</span></li>
+              {{BOX_PLAN_FIRST}}
               <li><strong>Set up together</strong><span>A 90-minute call, on your computer.</span></li>
               <li><strong>First drafts: <span data-plan-first>quotes</span></strong><span>We get your first one drafted together.</span></li>
               <li><strong>30 days of questions</strong><span>Email anything. Answers within one working day.</span></li>

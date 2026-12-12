@@ -422,3 +422,6 @@ html.js .card-shot.is-on { z-index: 10; transform: rotate(var(--r)) scale(1.07);
   html.js .site-header .site-nav { display: none; flex: 1 1 100%; width: 100%; }
   html.js .site-header .site-nav.is-open { display: block; padding-bottom: 0.4rem; }
 }
+
+/* the sticky call or pay bar at the bottom of phone screens never hides what has keyboard focus */
+@media (max-width: 960px) { html { scroll-padding-bottom: 104px; scroll-padding-top: 16px; } }
