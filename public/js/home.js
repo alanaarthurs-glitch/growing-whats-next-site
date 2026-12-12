@@ -202,7 +202,7 @@
       });
     }
     v.addEventListener('play', sync); v.addEventListener('pause', sync);
-    if (reduced || saveData) userPaused = true;
+    if (reduced || saveData || window.matchMedia('(max-width: 720px)').matches) userPaused = true; // phones: wait for a tap, to save data
     sync();
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) {

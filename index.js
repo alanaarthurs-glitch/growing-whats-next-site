@@ -220,7 +220,7 @@ function brandHead(html) {
     if (html.indexOf('href="https://fonts.googleapis.com"') === -1) {
       tags += '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n';
     }
-    tags += '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap">\n';
+    tags += '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">\n';
   }
   if (html.indexOf('rel="apple-touch-icon"') === -1) tags += '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=' + ICON_VERSION + '">\n';
   if (html.indexOf('rel="manifest"') === -1) tags += '<link rel="manifest" href="/site.webmanifest?v=' + ICON_VERSION + '">\n';
