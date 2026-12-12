@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI implementation for small businesses | Growing What's Next</title>
-<meta name="description" content="Alana Arthurs builds small businesses their own AI team: helpers, apps and websites set up around how you already work, with you in charge of every send. Book a free 30-minute call.">
-<link rel="icon" href="/favicon.svg?v=20261212d" type="image/svg+xml">
-<link rel="stylesheet" href="/css/site.css?v=20261212d">
+<title>AI built around your business | Growing What's Next</title>
+<meta name="description" content="Alana Arthurs builds AI helpers, site apps and learning games around how you already work. They draft. You check, and you decide. Book a free 30-minute call.">
+<meta name="theme-color" content="#F4F1EC">
+<link rel="icon" href="/favicon.svg?v=e15" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=e15">
+<link rel="stylesheet" href="/css/home.css?v=e15">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -14,241 +19,532 @@
   "name": "Growing What's Next",
   "legalName": "Growing Whats Next LTD",
   "url": "https://growing-whats-next-site-production.up.railway.app/",
-  "description": "AI implementation for small businesses: AI helpers, apps and websites built with the owner, around how they already work.",
-  "email": "hi@growingwomeninbusiness.co.uk",
+  "description": "AI implementation for small businesses, building firms and schools: AI helpers, site apps and learning games built around how people already work.",
+  "email": "{{EMAIL}}",
   "areaServed": "United Kingdom",
   "founder": { "@type": "Person", "name": "Alana Arthurs", "jobTitle": "Founder and CEO", "url": "https://www.alanaarthurs.com" },
   "makesOffer": [
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Personalised AI implementation" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business in a Box" }, "price": "{{BOX_PRICE_NUMBER}}", "priceCurrency": "GBP" }
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business in a Box" } }
   ]
 }
 </script>
-<script src="/js/hero.js?v=20261212d" defer></script>
+<script src="/js/early.js?v=e15"></script>
+<script src="/js/home.js?v=e15" defer></script>
 </head>
-<body>
+<body class="home" data-page="home">
+<div class="progress" aria-hidden="true"><span></span></div>
 <!--#header-->
 <main id="main">
 
-  <section class="hero">
-    <div class="wrap hero-grid hero-grid-show">
-      <div>
-        <p class="eyebrow">AI implementation for small businesses</p>
-        <h1>Your own AI team, built with you, the way I built mine.</h1>
-        <p class="lead">I set up AI helpers, apps and websites around how your business already works, so the repeat jobs get done without you. They draft. You check, and you press send.</p>
-        <div class="buttons">
-          <a class="btn btn-primary" href="{{CALL_URL}}">Book a free 30-minute call</a>
-          <a class="btn btn-secondary" href="#work">See what I've built</a>
-        </div>
-        <ul class="facts" aria-label="At a glance">
-          <li>Building with Claude since July 2026</li>
-          <li>No coding background</li>
-          <li>Studying AI with Sabrina Stocker</li>
-          <li>Everything shown below is real and working</li>
-        </ul>
-      </div>
-      <div class="carousel collage-wrap" data-carousel role="region" aria-roledescription="carousel" aria-label="What I&#39;ve built">
-        <div class="collage">
-          <img class="card-shot c1 is-on" data-slide data-cap="HQ, my office for AI helpers" src="/images/work/hq-studio.jpg" width="1280" height="800" alt="My HQ: a painted open-plan studio where each AI helper has a desk, and a front desk where I brief the team.">
-          <img class="card-shot c2" data-slide data-cap="Wordweaver, a learning game I built" src="/images/work/wordweaver.jpg" width="1280" height="720" alt="Wordweaver: a learning game with a painted map of lands to visit.">
-          <img class="card-shot c3" data-slide data-cap="An app for an interior design studio" src="/images/work/app-dashboard.jpg" width="1600" height="900" alt="An interior design studio app with a morning brief and decisions waiting.">
-          <img class="card-shot c4" data-slide data-cap="Wobbleton Island, a learning island for children" src="/images/work/wobbleton-map.jpg" width="1280" height="800" alt="Wobbleton Island: a painted island map with places to learn, played by a made-up child.">
-          <img class="card-shot c5" data-slide data-cap="Vector Site Hub, a site app for a rope access firm" src="/images/work/vector-jobs.png" width="470" height="900" alt="Vector Site Hub on a phone: today&#39;s rope access jobs.">
-        </div>
-        <p class="collage-cap" data-car-cap>HQ, my office for AI helpers</p>
-        <div class="car-controls js-only">
-          <button type="button" class="car-btn" data-car-prev aria-label="Previous screen"><span aria-hidden="true">&#8249;</span></button>
-          <button type="button" class="car-btn car-pause" data-car-pause aria-pressed="false">Pause</button>
-          <button type="button" class="car-btn" data-car-next aria-label="Next screen"><span aria-hidden="true">&#8250;</span></button>
-          <span class="car-count" data-car-count aria-live="off">1 of 5</span>
-          <a class="car-all" href="#work">See them all</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- 1. First screen -->
+  <section class="hero" id="start" data-chapter="Start" data-mood="bone" aria-labelledby="hero-h">
+    <div class="hero-texture" aria-hidden="true"></div>
+    <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false"><span class="theme-ico" aria-hidden="true"></span><span>Dark mode</span></button>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="label">Growing What's Next · AI built with you</p>
+        <h1 id="hero-h" class="rise">Get back to the work only you can do.</h1>
+        <svg class="h-root" viewBox="0 0 420 48" aria-hidden="true" focusable="false"><path d="M2 10 C70 10 120 8 170 12 S280 18 330 12 S400 6 418 8"/><path d="M170 12 C176 22 178 32 172 44"/><path d="M262 15 C270 24 282 30 296 32"/><path d="M96 10 C92 18 84 24 74 27"/></svg>
 
-  <section class="section-tight" id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <p class="eyebrow">Proof, not promises</p>
-      <h2 id="work-h">What I've built</h2>
-      <p class="lead measure">I built my own business an AI team first, then started building them for clients. These are real screens. Where a client or their customers appear, names are changed and projects are made up.</p>
-      <div class="work-grid mt-2">
-        <figure class="work work-vector">
-          <div class="work-phones">
-            <img loading="lazy" src="/images/work/vector-jobs.png" width="470" height="900" alt="Jobs screen: today&#39;s rope access jobs with site leads, start times and a wind check.">
-              <img loading="lazy" src="/images/work/vector-report.png" width="470" height="900" alt="Site report screen: a big Add photo and note button, and notes tagged Defect found, Defect repaired and Weather.">
-              <img loading="lazy" src="/images/work/vector-kit.png" width="470" height="900" alt="Kit screen: ropes and harnesses with inspection dates, one due today and a descender quarantined after a failed check.">
-              <img loading="lazy" src="/images/work/vector-safety.png" width="470" height="900" alt="Safety screen: a RAMS draft waiting for a supervisor to sign, a rescue plan marked ready and a toolbox talk read by 4 of 4.">
+        <div class="chooser">
+          <p class="q" id="who">I run…</p>
+          <div class="chips" role="group" aria-labelledby="who">
+            <button class="chip" type="button" data-who="business" aria-pressed="true">a small business</button>
+            <button class="chip" type="button" data-who="firm" aria-pressed="false">a building firm</button>
+            <button class="chip" type="button" data-who="school" aria-pressed="false">a primary school</button>
           </div>
-          <figcaption>
-            <h3>Vector Site Hub, a site app for a rope access firm</h3>
-            <p>Picture a technician halfway down a wall, gloves on, who spots a cracked joint. Two taps: photo, tag, done. Everything the team needs on site, readable in sunlight:</p>
-            <ul class="ticks">
-              <li><strong>Jobs:</strong> today&#39;s work, site leads and weather checks</li>
-              <li><strong>Report:</strong> photos and notes tagged as they happen, from the rope</li>
-              <li><strong>Kit:</strong> inspection dates, and failed kit taken out of use</li>
-              <li><strong>Safety:</strong> RAMS drafted from the job, then checked and signed by a supervisor</li>
-            </ul>
-            <p>Each role sees only what it needs, and it runs alongside the old system until it&#39;s proven.</p>
-            <p class="work-tag">In build, made-up jobs shown</p>
-          </figcaption>
-        </figure>
-        <figure class="work">
-          <div class="work-img"><img src="/images/work/hq-studio.jpg" width="1280" height="800" loading="lazy" alt="My HQ: a painted open-plan studio where each AI helper has a desk, with counts of helpers doing well, waiting for me and needing a check-up, and a front desk where I brief the team in plain English."></div>
-          <figcaption>
-            <h3>HQ, my office for AI helpers</h3>
-            <p>Every helper, what it did today and what it needs from me, on one screen. I brief the team in plain English, and nothing goes out without my yes.</p>
-            <p class="work-tag">My own business, shown with a made-up team</p>
-          </figcaption>
-        </figure>
-        <figure class="work">
-          <div class="work-img"><img src="/images/work/app-dashboard.jpg" width="1600" height="900" loading="lazy" alt="An interior design studio's app: a morning brief, decisions waiting with one-tap buttons such as Accept, Ask for a sample and Add to quote, and a drafted client email to check."></div>
-          <figcaption>
-            <h3>A custom app for an interior design studio</h3>
-            <p>Client sign-off, presentations, orders, quotes and a month of social posts from project photos, on one screen. Built after one discovery call.</p>
-            <p class="work-tag">Client work, name changed, made-up projects</p>
-          </figcaption>
-        </figure>
-        <figure class="work">
-          <div class="work-img"><img src="/images/work/app-portal.jpg" width="1600" height="900" loading="lazy" alt="The studio client portal: a blurred project photo, a kitchen layout drawing to sign off, and a Book a meeting panel showing only the designer&#39;s free times."></div>
-          <figcaption>
-            <h3>Its client portal</h3>
-            <p>The studio&#39;s clients sign off drawings and book a meeting from their own phone, without a chain of emails. Only the designer&#39;s free times show.</p>
-            <p class="work-tag">Client work, name changed, made-up projects</p>
-          </figcaption>
-        </figure>
-        <figure class="work">
-          <div class="work-img"><img src="/images/work/web-home.jpg" width="1600" height="900" loading="lazy" alt="The same studio's new website home page, with a large heading about whole-home interior design and a Begin a conversation button. Photos are blurred."></div>
-          <figcaption>
-            <h3>And a new website to match</h3>
-            <p>Written for the buyer, built to be found by search and AI tools, made accessible, and tested with ten made-up buyers before the client saw it.</p>
-            <p class="work-tag">Client work, name changed, photos blurred</p>
-          </figcaption>
-        </figure>
+        </div>
+        <div class="answer" aria-live="polite">
+          <div data-for="business">
+            <p>I set up AI helpers around how your business already works. They draft your quotes, replies and posts in your voice. You check them and press send, so the evenings can be yours again.</p>
+            <div class="ctas"><a class="btn" data-main-cta data-cta-call href="{{CALL_URL}}">Book a free 30-minute call</a><a class="quiet" href="#film">Watch the 53-second film</a></div>
+          </div>
+          <div data-for="firm">
+            <p>Jobs, site reports, kit checks and RAMS in one site app your team can use on site. I'm building one now for the rope access firm I helped grow, running alongside their old system until it's proven.</p>
+            <div class="ctas"><a class="btn" data-main-cta data-cta-call href="{{CALL_URL}}">Book a free 30-minute call</a><a class="quiet" href="#work">See the site app</a></div>
+          </div>
+          <div data-for="school">
+            <p>Wobbleton Island is a learning game for primary children: feelings and confidence, money and life skills, reading and words. Schools see a demo first, before anything else.</p>
+            <div class="ctas"><a class="btn" data-main-cta href="{{MAILTO}}?subject=Wobbleton%20for%20our%20school">Ask for a school demo</a><a class="quiet" href="#work-wobbleton">See Wobbleton Island</a></div>
+            <p class="small">Opens your email to {{EMAIL}}.</p>
+          </div>
+        </div>
+        <p class="remember" data-remember hidden></p>
+        <p class="honest">I'm Alana Arthurs. Since 2019 I've helped grow a Cornish rope access firm into a multi-million pound business. The screens here are my real work, with client names changed.</p>
+      </div>
+
+      <div class="collage" id="collage" data-focus="business">
+        <figure class="shot s1" data-depth="0.6"><img src="/images/work/app-portal.jpg" width="1600" height="900" alt="A design studio's client portal: a blurred project photo, a kitchen layout drawing to sign off, and a Book a meeting panel." fetchpriority="high"><figcaption>A studio's client portal, name changed</figcaption></figure>
+        <figure class="shot s2" data-depth="0.3"><img src="/images/work/wordweaver.jpg" width="1280" height="720" alt="Wordweaver: a language game with a painted map of lands."><figcaption>Wordweaver, a language game</figcaption></figure>
+        <figure class="shot s3" data-depth="0.9"><img src="/images/work/app-dashboard.jpg" width="1600" height="900" alt="A design studio's app with a morning brief and decisions waiting."><figcaption>A studio's app, name changed</figcaption></figure>
+        <figure class="shot s4" data-depth="0.45"><img src="/images/work/wobbleton-map.jpg" width="1280" height="800" alt="Wobbleton Island: a painted island map with places to learn."><figcaption>Wobbleton Island</figcaption></figure>
+        <figure class="shot s5" data-depth="1.2"><img src="/images/work/vector-phone.png" width="470" height="900" alt="Vector Site Hub on a phone: today's rope access jobs."><figcaption>Vector Site Hub</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section class="section section-paper" aria-labelledby="how-h">
+  <!-- 2. The film -->
+  <section class="film" id="film" data-chapter="The film" data-mood="bone" aria-labelledby="film-h">
+    <div class="wrap film-grid">
+      <div>
+        <p class="label">53 seconds</p>
+        <h2 id="film-h">See what I've built, before we talk.</h2>
+        <p class="lead">Games, client apps and a team of AI helpers. Every one drafts, checks and asks. The owner makes the last click.</p>
+        <details class="tx">
+          <summary>Read what's in the film</summary>
+          <ol>
+            <li>Wobbleton Island: a whole learning game for children</li>
+            <li>Coding Robot teaches step-by-step thinking, and how AI learns</li>
+            <li>Business in a Box: an AI team on your own laptop, in four stages</li>
+            <li>HQ: every AI helper on one page, shown with made-up data</li>
+            <li>Money Harbour: saving, investing and property, using UK rules</li>
+            <li>Wordweaver: kind, persuasive language, learned as spells</li>
+            <li>Say It, Done: talk it through, get a tidy task list</li>
+            <li>My Client CRM: a locked client book on your own computer</li>
+            <li>A week of social content, planned and drafted. Nothing posts on its own</li>
+            <li>Every one drafts, checks and asks. The owner makes the last click</li>
+          </ol>
+        </details>
+      </div>
+      <div class="film-frame" data-cursor-label="Play">
+        <video controls preload="none" playsinline poster="/film/showreel-poster.jpg" width="1280" height="720" aria-label="A 53-second film of what Alana has built. No sound needed: the words are in the picture, with captions too.">
+          <source src="/film/showreel.mp4" type="video/mp4">
+          <track kind="captions" src="/film/showreel.vtt" srclang="en" label="English">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The problem, told by scrolling -->
+  <section class="story" id="problem" data-chapter="Sound familiar?" data-mood="warm" aria-labelledby="problem-h">
+    <div class="story-track">
+      <div class="story-stick">
+        <div class="wrap story-grid">
+          <div class="story-copy">
+            <p class="label">Sound familiar?</p>
+            <div data-for="business">
+              <h2 id="problem-h">You're brilliant at the work. It's everything around it.</h2>
+              <p class="night"><span class="sr-only">It's ten at night and you're still writing quotes, chasing invoices or catching up on emails.</span><span aria-hidden="true">It's ten at night and you're still <span class="turn" data-turn="writing quotes|chasing an invoice|catching up on emails|planning a post">writing quotes</span>.</span></p>
+              <p class="said-note">How it often sounds, written to describe the problem (not quotes from real clients):</p>
+              <ul class="said">
+                <li>"Everything's in my head. If I'm off for a week, the whole place stops."</li>
+                <li>"I know I should be posting and asking for reviews. When?"</li>
+                <li>"Everyone keeps saying use AI. I don't even know where to start."</li>
+              </ul>
+            </div>
+            <div data-for="firm">
+              <h2 id="problem-h-firm">The firm has grown. The systems haven't.</h2>
+              <p class="night"><span class="sr-only">It's ten at night and your site managers are still typing up RAMS, writing job reports or chasing a variation.</span><span aria-hidden="true">It's ten at night and your site managers are still <span class="turn" data-turn="typing up RAMS|writing job reports|chasing a variation|checking whose ticket runs out">typing up RAMS</span>.</span></p>
+              <p class="said-note">How it often sounds, written to describe the problem (not quotes from real clients):</p>
+              <ul class="said">
+                <li>"Quotes are in someone's email, jobs are on a spreadsheet and tickets are on the wall."</li>
+                <li>"We're losing money somewhere between the quote and the invoice."</li>
+                <li>"It's held together by a couple of people who know where everything is."</li>
+              </ul>
+            </div>
+            <div data-for="school">
+              <h2 id="problem-h-school">Children need more than a Friday afternoon slot.</h2>
+              <p class="night"><span class="sr-only">PSHE gets squeezed in, the worksheets are dry and the children switch off.</span><span aria-hidden="true">PSHE gets squeezed in, the worksheets are dry and the children <span class="turn" data-turn="switch off|watch the clock|forget it by Monday">switch off</span>.</span></p>
+              <p class="said-note">How it often sounds, written to describe the problem (not quotes from real clients):</p>
+              <ul class="said">
+                <li>"I've got children coming in already worried."</li>
+                <li>"Half these children have never held a coin."</li>
+                <li>"I've got a cupboard full of schemes that never got used."</li>
+              </ul>
+            </div>
+            <p class="story-close">None of it has to start from a blank page.</p>
+          </div>
+          <div class="pile" data-pile aria-hidden="true">
+            <div class="pile-head"><span>Tonight's list</span><span class="pile-done">Drafted, ready for you to check</span></div>
+            <ul class="pile-cards"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Where are you now? -->
+  <section class="check" id="check" data-chapter="Where are you now?" data-mood="bone" aria-labelledby="check-h">
+    <div class="wrap check-grid">
+      <div>
+        <p class="label">Three taps · for businesses and firms</p>
+        <h2 id="check-h">Where are you now?</h2>
+        <p class="nojs-note">These three questions need JavaScript. On the free call I'll ask you them myself.</p>
+        <p class="lead">Answer three questions and I'll show you which stage of the ROOTS Method we'd start with. Your answers stay in this browser tab and go nowhere else.</p>
+      </div>
+      <form class="selfcheck" id="selfcheck" novalidate>
+        <fieldset>
+          <legend><span class="qn">1</span> What eats most of your week?</legend>
+          <div class="opts">
+            <label><input type="radio" name="q1" value="quotes"><span>Quotes and replies</span></label>
+            <label><input type="radio" name="q1" value="invoices"><span>Chasing invoices</span></label>
+            <label><input type="radio" name="q1" value="paperwork"><span>Site paperwork and tickets</span></label>
+            <label><input type="radio" name="q1" value="posts"><span>Posts and reviews</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="qn">2</span> How much of the business lives in your head?</legend>
+          <div class="opts">
+            <label><input type="radio" name="q2" value="all"><span>Nearly all of it</span></label>
+            <label><input type="radio" name="q2" value="lot"><span>A lot</span></label>
+            <label><input type="radio" name="q2" value="written"><span>Most of it's written down</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="qn">3</span> Have you used AI yet?</legend>
+          <div class="opts">
+            <label><input type="radio" name="q3" value="never"><span>Not yet</span></label>
+            <label><input type="radio" name="q3" value="bland"><span>I tried it and the answers were bland</span></label>
+            <label><input type="radio" name="q3" value="daily"><span>Most days</span></label>
+          </div>
+        </fieldset>
+        <div class="check-out" id="check-out" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. What I build -->
+  <section class="build" id="work" data-chapter="What I build" data-mood="bone" aria-labelledby="work-h">
     <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h2 id="how-h">Four steps, one at a time</h2>
-      <ol class="steps mt-15">
-        <li><strong>A free 30-minute call</strong>You tell me where your week goes. I tell you honestly whether AI can help, and if it can't, I'll say so.</li>
-        <li><strong>Map your week</strong>We list the jobs you do. Most "only me" jobs turn out to be habit or missing instructions, so a helper can take them.</li>
-        <li><strong>Build together</strong>Your helpers, app or website, built around how you already work, one piece at a time, tested before you use it.</li>
-        <li><strong>You stay in charge</strong>Helpers draft and you decide. Nothing is sent, paid or deleted without your click.</li>
+      <div class="work-head">
+        <p class="label">What I build</p>
+        <h2 id="work-h"><span class="not-school">Built around how each business already works.</span><span class="school-only">Built for a real school week.</span></h2>
+        <p class="lead"><span class="school-only">Wobbleton Island is a learning game I'm building for primary schools. </span>I built a team of AI helpers for my own business first, then started building for clients. These are real screens: client names are changed and the data is made up.</p>
+      </div>
+
+      <article class="case case-vector not-school" aria-labelledby="case1-h">
+        <div class="case-text">
+          <p class="case-n">01 · For building firms</p>
+          <h3 id="case1-h">Vector Site Hub, a site app for the rope access firm I helped grow</h3>
+          <p>Picture a technician halfway down a wall, gloves on, who spots a cracked joint. Two taps: photo, tag, done. Everything the team needs on site, readable in sunlight.</p>
+          <dl class="case-list">
+            <div><dt>Jobs</dt><dd>Today's work, site leads and weather checks.</dd></div>
+            <div><dt>Report</dt><dd>Photos and notes tagged as they happen, from the rope.</dd></div>
+            <div><dt>Kit</dt><dd>Inspection dates, and failed kit taken out of use.</dd></div>
+            <div><dt>Safety</dt><dd>RAMS drafted from the job, then checked and signed by a supervisor.</dd></div>
+          </dl>
+          <p>Each role sees only what it needs. It runs alongside the old system until it's proven.</p>
+          <p class="tag">In build · made-up jobs shown</p>
+        </div>
+        <div class="case-phones" data-reveal-img tabindex="0" role="region" aria-label="Four Vector Site Hub phone screens">
+          <img loading="lazy" src="/images/work/vector-jobs.png" width="470" height="900" alt="Jobs screen: today's rope access jobs with site leads, start times and a wind check.">
+          <img loading="lazy" src="/images/work/vector-report.png" width="470" height="900" alt="Site report screen: a big Add photo and note button, and notes tagged Defect found, Defect repaired and Weather.">
+          <img loading="lazy" src="/images/work/vector-kit.png" width="470" height="900" alt="Kit screen: ropes and harnesses with inspection dates, one due today and a descender taken out of use after a failed check.">
+          <img loading="lazy" src="/images/work/vector-safety.png" width="470" height="900" alt="Safety screen: a RAMS draft waiting for a supervisor to sign, a rescue plan marked ready and a toolbox talk read by 4 of 4.">
+        </div>
+        <p class="case-phones-hint" aria-hidden="true">Swipe to see all four screens</p>
+      </article>
+
+      <article class="case case-studio not-school" aria-labelledby="case2-h">
+        <div class="case-imgs">
+          <figure class="frame big" data-reveal-img><img loading="lazy" src="/images/work/app-dashboard.jpg" width="1600" height="900" alt="An interior design studio's app: a morning brief, decisions waiting with one-tap buttons such as Accept, Ask for a sample and Add to quote, and a drafted client email to check."><figcaption>The studio's app</figcaption></figure>
+          <figure class="frame" data-reveal-img><img loading="lazy" src="/images/work/app-portal.jpg" width="1600" height="900" alt="The studio's client portal: a blurred project photo, a kitchen layout drawing to sign off, and a Book a meeting panel showing only the designer's free times."><figcaption>Its client portal</figcaption></figure>
+          <figure class="frame" data-reveal-img><img loading="lazy" src="/images/work/web-home.jpg" width="1600" height="900" alt="The same studio's new website home page, with a large heading about whole-home interior design. Photos are blurred."><figcaption>And its new website</figcaption></figure>
+        </div>
+        <div class="case-text">
+          <p class="case-n">02 · For small businesses</p>
+          <h3 id="case2-h">An app, a client portal and a website for an interior design studio</h3>
+          <p>Client sign-off, presentations, orders, quotes and a month of social posts from project photos, on one screen.</p>
+          <p>The studio's clients sign off drawings and book a meeting from their own phone, without a chain of emails. The website was written for the buyer and tested with simulated buyers before the client saw it.</p>
+          <p class="tag">Client work · name changed · made-up projects</p>
+        </div>
+      </article>
+
+      <article class="case case-hq not-school" aria-labelledby="case3-h">
+        <div class="case-text">
+          <p class="case-n">03 · My own business</p>
+          <h3 id="case3-h">HQ, the office where my AI helpers work</h3>
+          <p>Every helper, what it did today and what it needs from me, on one screen. I brief the team in plain English, and nothing goes out without my yes. It's how I run Growing What's Next, and it's the proof that this works before I build it for you.</p>
+          <p class="tag">My own business · shown with a made-up team</p>
+        </div>
+        <figure class="frame" data-reveal-img><img loading="lazy" src="/images/work/hq-studio.jpg" width="1280" height="800" alt="My HQ: a painted open-plan studio where each AI helper has a desk, with counts of helpers doing well, waiting for me and needing a check-up, and a front desk where I brief the team in plain English."><figcaption>HQ</figcaption></figure>
+      </article>
+
+      <article class="case case-school" id="work-wobbleton" aria-labelledby="case4-h">
+        <figure class="frame" data-reveal-img><img loading="lazy" src="/images/work/wobbleton-map.jpg" width="1280" height="800" alt="Wobbleton Island: a painted island map with places to learn, played by a made-up child."><figcaption>Wobbleton Island</figcaption></figure>
+        <div class="case-text">
+          <p class="case-n">04 · For primary schools</p>
+          <h3 id="case4-h">Wobbleton Island, a learning game for primary children</h3>
+          <p>Feelings and confidence, money and life skills, reading and words, on one painted island children want to come back to. Schools see a demo first, before anything else.</p>
+          <p><a class="arrow-link" href="{{MAILTO}}?subject=Wobbleton%20for%20our%20school">Email to ask for a school demo</a> <span class="small">({{EMAIL}})</span></p>
+          <p class="tag">In build · played by a made-up child</p>
+        </div>
+      </article>
+      <div class="work-cta"><p><span class="not-school">Want something like this built around your business?</span><span class="school-only">Want to see Wobbleton Island in your school?</span></p><a class="btn" data-main-cta data-cta-call href="{{CALL_URL}}">Book a free 30-minute call</a></div>
+    </div>
+  </section>
+
+  <!-- 6. How I work: ROOTS -->
+  <section class="roots" id="roots" data-chapter="The ROOTS Method" data-mood="warm" aria-labelledby="roots-h">
+    <div class="wrap">
+      <div class="roots-head">
+        <p class="label">How I work</p>
+        <h2 id="roots-h">The ROOTS Method<span class="tm">™</span>: strong foundations first, so your helpers can carry more of the business without you.</h2>
+      </div>
+      <div class="roots-grid">
+        <div class="tree" id="tree">
+          <svg viewBox="0 0 520 620" aria-hidden="true" focusable="false">
+            <line class="soil" x1="10" y1="70" x2="510" y2="70"/>
+            <path class="sprout" d="M260 70 C258 50 262 34 260 14"/>
+            <path class="leaf" d="M260 30 C244 18 226 20 218 28 C232 38 248 38 260 30Z"/>
+            <path class="leaf" d="M261 22 C276 8 296 8 304 16 C290 28 274 30 261 22Z"/>
+            <path class="root" d="M260 70 C258 110 250 140 220 160 S140 190 100 150"/>
+            <path class="root" d="M260 70 C262 130 300 180 360 200 S440 230 440 280"/>
+            <path class="root" d="M260 70 C255 170 230 250 170 300 S90 370 100 400"/>
+            <path class="root" d="M260 70 C266 200 300 330 350 400 S420 460 400 500"/>
+            <path class="root" d="M260 70 C258 260 262 420 260 560"/>
+            <path class="root fine" d="M220 160 C200 175 190 200 196 228"/>
+            <path class="root fine" d="M360 200 C380 214 392 240 386 262"/>
+            <path class="root fine" d="M170 300 C150 320 150 350 160 372"/>
+            <path class="root fine" d="M350 400 C330 420 326 452 334 476"/>
+            <path class="root fine" d="M260 420 C240 450 236 480 244 510"/>
+            <path class="root fine" d="M260 470 C282 500 288 530 280 556"/>
+          </svg>
+          <ul class="tips" aria-label="The five stages">
+            <li class="tip t0"><button type="button" data-stage="0" aria-pressed="true"><span class="l" aria-hidden="true">R</span>Review</button></li>
+            <li class="tip t1"><button type="button" data-stage="1" aria-pressed="false"><span class="l" aria-hidden="true">O</span>Offload</button></li>
+            <li class="tip t2"><button type="button" data-stage="2" aria-pressed="false"><span class="l" aria-hidden="true">O</span>Own voice</button></li>
+            <li class="tip t3"><button type="button" data-stage="3" aria-pressed="false"><span class="l" aria-hidden="true">T</span>Team up</button></li>
+            <li class="tip t4"><button type="button" data-stage="4" aria-pressed="false"><span class="l" aria-hidden="true">S</span>Step back</button></li>
+          </ul>
+        </div>
+        <div class="stage-panel" aria-live="polite">
+          <p class="stage" id="p-stage">Stage 1 of 5</p>
+          <div class="panel-ico" id="p-ico" aria-hidden="true"></div>
+          <h3 id="p-title">Review</h3>
+          <p id="p-text">We look at your week, job by job, and find every repeat task and the hours it costs you.</p>
+          <p class="hint">Scroll and the roots grow. Tap any stage, or use the arrow keys.</p>
+        </div>
+      </div>
+      <!-- the same five stages as a list, for phones (swipe) and for anyone without JavaScript -->
+      <ol class="stage-deck" data-deck tabindex="0" aria-label="The five stages of the ROOTS Method">
+        <li><span class="l" aria-hidden="true">R</span><h3>Review</h3><p>We look at your week, job by job, and find every repeat task and the hours it costs you.</p></li>
+        <li><span class="l" aria-hidden="true">O</span><h3>Offload</h3><p>Everything that lives in your head goes into your own Business Brain, so AI knows your business.</p></li>
+        <li><span class="l" aria-hidden="true">O</span><h3>Own voice</h3><p>Your voice and your offer are written down, so every draft sounds like you, not like a robot.</p></li>
+        <li><span class="l" aria-hidden="true">T</span><h3>Team up</h3><p>Your own team of AI helpers is built with you, drafting quotes, follow-ups, review requests and posts. For a firm, it can be a site app.</p></li>
+        <li><span class="l" aria-hidden="true">S</span><h3>Step back</h3><p>Support until the helpers are simply how the business runs, and you step back from holding every piece.</p></li>
+      </ol>
+      <p class="deck-count" data-deck-count aria-hidden="true">1 of 5 · swipe for more</p>
+      <p class="fineprint">ROOTS is how I build for businesses and firms. Wobbleton Island for schools is a separate game.</p>
+    </div>
+  </section>
+
+  <!-- 7. Before and after -->
+  <section class="ba-sec" id="day" data-chapter="An ordinary day" data-mood="bone" aria-labelledby="ba-h">
+    <div class="wrap">
+      <p class="label">An ordinary day</p>
+      <h2 id="ba-h">Drag across to see the same day, with helpers drafting the admin.</h2>
+      <p class="nojs-note">This comparison needs JavaScript. In short: today the admin fills your evenings; with helpers drafting it, you check and press send.</p>
+      <div class="ba" data-ba>
+        <div class="ba-stage" data-cursor-label="Drag">
+          <div class="ba-side ba-now">
+            <p class="ba-tag">Now</p>
+            <p data-ba-now>Up early, work all day, inbox and quotes at night, falling into bed thinking about what's been forgotten.</p>
+          </div>
+          <div class="ba-side ba-after">
+            <p class="ba-tag">With your helpers</p>
+            <p data-ba-after>The day starts with a clear list, the helpers have drafted the admin, a quick check and it goes out, and the evening belongs to you.</p>
+          </div>
+          <div class="ba-handle" aria-hidden="true"><span></span></div>
+        </div>
+        <label class="ba-label" for="ba-range">Slide between now and with your helpers</label>
+        <input id="ba-range" class="range" type="range" min="0" max="100" value="50" aria-valuetext="Halfway between now and with your helpers">
+        <p class="small">This describes what the work sets out to do. It isn't a promise of results.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. The calculator -->
+  <section class="calc-sec" id="numbers" data-chapter="Your numbers" data-mood="warm" aria-labelledby="calc-h">
+    <div class="wrap calc-grid">
+      <div>
+        <p class="label">Your numbers</p>
+        <h2 id="calc-h">How much of your week is the back office taking?</h2>
+        <p class="lead">Three answers off the top of your head. The results are estimates from your own numbers, nothing more.</p>
+        <p class="nojs-note">The calculator needs JavaScript. On the free call we work out your real numbers together.</p>
+        <div class="sliders">
+          <div class="sl">
+            <label for="c-eve">Evenings a week on admin</label>
+            <output for="c-eve" data-out="eve">–</output>
+            <input class="range" id="c-eve" type="range" min="0" max="7" step="1" value="3" data-cursor-label="Drag">
+          </div>
+          <div class="sl">
+            <label for="c-hrs">Hours each of those evenings</label>
+            <output for="c-hrs" data-out="hrs">–</output>
+            <input class="range" id="c-hrs" type="range" min="0.5" max="4" step="0.5" value="2" data-cursor-label="Drag">
+          </div>
+          <div class="sl">
+            <label for="c-rate">What an hour of your time is worth</label>
+            <output for="c-rate" data-out="rate">–</output>
+            <input class="range" id="c-rate" type="range" min="20" max="200" step="5" value="50" data-cursor-label="Drag">
+          </div>
+        </div>
+      </div>
+      <div class="calc-results" data-calc>
+        <svg class="dial" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <circle class="dial-track" cx="60" cy="60" r="50"/>
+          <circle class="dial-fill" data-dial cx="60" cy="60" r="50" pathLength="1"/>
+        </svg>
+        <dl class="results">
+          <div><dt>Hours a week</dt><dd data-res="week">–</dd></div>
+          <div><dt>Hours a year</dt><dd data-res="year">–</dd></div>
+          <div><dt>Your time, at your rate</dt><dd data-res="value">–</dd></div>
+        </dl>
+        <p class="calc-sentence" id="calc-sentence" aria-live="polite">Move the sliders and I'll read your numbers back to you.</p>
+        <p class="ctas calc-cta" data-calc-cta><a class="btn" data-main-cta data-cta-call href="{{CALL_URL}}">Book a free 30-minute call</a></p>
+        <p class="small">Estimates only. A year here is 46 working weeks, allowing for holidays. Nothing you enter leaves this page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. What you get -->
+  <section class="offer" id="offer" data-chapter="What you get" data-mood="bone" aria-labelledby="offer-h">
+    <div class="wrap offer-grid">
+      <div class="offer-head">
+        <p class="label">What you get</p>
+        <h2 id="offer-h">Everything built around you, one stage at a time.</h2>
+        <p class="lead">Tap any part to see what it means for you.</p>
+        <div class="price-note">
+          <p><strong>Priced to your business after the free call,</strong> once we both know what's worth building. The call costs nothing.</p>
+          <p class="ctas"><a class="btn" data-main-cta data-cta-call href="{{CALL_URL}}">Book a free 30-minute call</a></p>
+        </div>
+      </div>
+      <ol class="stack" data-stack>
+        <li data-stage-item="0">
+          <h3><button type="button" aria-expanded="false" aria-controls="st0" data-cursor-label="Open"><span class="sn" aria-hidden="true">R</span><span class="st">Your AI Hours Audit</span><span class="plus" aria-hidden="true"></span></button></h3>
+          <div class="stack-body" id="st0"><p>A written report of every repeat job, the hours it takes and what AI can do about it.</p><p class="means">For you: you see where your week really goes before anything gets built.</p></div>
+        </li>
+        <li data-stage-item="1">
+          <h3><button type="button" aria-expanded="false" aria-controls="st1" data-cursor-label="Open"><span class="sn" aria-hidden="true">O</span><span class="st">Your Business Brain</span><span class="plus" aria-hidden="true"></span></button></h3>
+          <div class="stack-body" id="st1"><p>How your business works, written down and set up in Claude, so every helper knows it.</p><p class="means">For you: you stop being the only place the answers live.</p></div>
+        </li>
+        <li data-stage-item="2">
+          <h3><button type="button" aria-expanded="false" aria-controls="st2" data-cursor-label="Open"><span class="sn" aria-hidden="true">O</span><span class="st">Your voice and your offer, on file</span><span class="plus" aria-hidden="true"></span></button></h3>
+          <div class="stack-body" id="st2"><p>Your way of writing and what you sell, written down for your helpers to follow.</p><p class="means">For you: drafts sound like you, and describe what you sell correctly.</p></div>
+        </li>
+        <li data-stage-item="3">
+          <h3><button type="button" aria-expanded="false" aria-controls="st3" data-cursor-label="Open"><span class="sn" aria-hidden="true">T</span><span class="st">Your helpers, or your app</span><span class="plus" aria-hidden="true"></span></button></h3>
+          <div class="stack-body" id="st3"><p>AI helpers built with you for the jobs that cost you most: quotes, follow-ups, review requests and posts. For a firm, a site app for jobs, reports, kit and RAMS.</p><p class="means">For you: the jobs you dread are drafted and waiting for your check.</p></div>
+        </li>
+        <li data-stage-item="4">
+          <h3><button type="button" aria-expanded="false" aria-controls="st4" data-cursor-label="Open"><span class="sn" aria-hidden="true">S</span><span class="st">Support while it beds in</span><span class="plus" aria-hidden="true"></span></button></h3>
+          <div class="stack-body" id="st4"><p>Regular sessions with me until the helpers are simply how the business runs.</p><p class="means">For you: you're never left on your own with it.</p></div>
+        </li>
       </ol>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="ways-h">
-    <div class="wrap">
-      <p class="eyebrow">Two ways to work with me</p>
-      <h2 id="ways-h">Start small, or have it built for you</h2>
-      <div class="grid grid-2 mt-2">
-        <article class="card card-top way">
-          <p class="label">Built for your business</p>
-          <h3>Personalised AI implementation</h3>
-          <p>For businesses that want more than a starter kit: a team of helpers, a client portal, a site app or a website, built around your work and your words.</p>
-          <ul class="ticks">
-            <li>Starts with a free 30-minute call</li>
-            <li>Priced to your business after the call, so you only pay for what you need</li>
-            <li>Every build tested before you use it</li>
-          </ul>
-          <div class="buttons"><a class="btn btn-primary" href="{{CALL_URL}}">Book a free 30-minute call</a></div>
-        </article>
-        <article class="card card-top way">
-          <p class="label">The starter step</p>
-          <h3>Business in a Box</h3>
-          <p>Your own AI assistant, set up to know your business, your prices and the way you talk. It drafts your quotes, replies, posts and follow-ups.</p>
-          <ul class="ticks">
-            <li>{{BOX_PRICE_ONCE}} founding price, one payment</li>
-            <li>Set up with me on your own computer</li>
-            <li>Plus your own Claude plan, paid monthly to Anthropic</li>
-          </ul>
-          <div class="buttons"><a class="btn btn-secondary" href="/business-in-a-box">See what's in the box</a></div>
-        </article>
+  <!-- 10. You stay in control -->
+  <section class="control not-school" id="control" data-chapter="You stay in control" data-mood="ink" aria-labelledby="control-h">
+    <div class="wrap control-grid">
+      <div>
+        <p class="label">You stay in control</p>
+        <h2 id="control-h">Your helpers draft. You decide.</h2>
+      </div>
+      <ul class="control-list">
+        <li><span class="ico" data-icon="check"></span><span><strong>Nothing goes out without your click.</strong> Nothing is sent, paid, published or deleted unless you press the button.</span></li>
+        <li><span class="ico" data-icon="key"></span><span><strong>Your own Claude account.</strong> Your business and your files stay in your hands.</span></li>
+        <li><span class="ico" data-icon="beside"></span><span><strong>Alongside what you have.</strong> Built around how you already work, and run beside your old system until it's proven.</span></li>
+        <li><span class="ico" data-icon="tick"></span><span><strong>Tested before you use it.</strong> Every build is checked before it reaches you.</span></li>
+        <li><span class="ico" data-icon="lock"></span><span><strong>Private records stay out.</strong> Client health details, card numbers and other private records are kept out of everything I build.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11. After you say yes -->
+  <section class="next" id="next" data-chapter="What happens next" data-mood="bone" aria-labelledby="next-h">
+    <div class="wrap next-grid">
+      <div class="next-head">
+        <p class="label">From first call to finished build</p>
+        <h2 id="next-h">What happens next, step by step.</h2>
+        <p class="lead">Tap a step to open it.</p>
+      </div>
+      <ol class="timeline" data-timeline>
+        <li class="tl-step"><h3 class="tl-h">A free 30-minute call</h3><div class="tl-body"><p>You tell me where your week goes. I tell you honestly whether AI can help, and if it can't, I'll say so.</p></div></li>
+        <li class="tl-step"><h3 class="tl-h">Your price, after the call</h3><div class="tl-body"><p>Priced to your business, so you only pay for what's worth building.</p></div></li>
+        <li class="tl-step"><h3 class="tl-h">Review: map your week</h3><div class="tl-body"><p>We list the jobs you do. Most "only me" jobs turn out to be habit or missing instructions, so a helper can take them.</p></div></li>
+        <li class="tl-step"><h3 class="tl-h">Build together</h3><div class="tl-body"><p>Your helpers, app or website, built around how you already work, one piece at a time, tested before you use it.</p></div></li>
+        <li class="tl-step"><h3 class="tl-h">You stay in charge</h3><div class="tl-body"><p>Helpers draft and you decide. Nothing is sent, paid or deleted without your click.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 12. Alana -->
+  <section class="founder" id="alana" data-chapter="Hello, I'm Alana" data-mood="warm" aria-labelledby="alana-h">
+    <div class="wrap founder-grid">
+      <figure class="founder-photo" data-photo>
+        <img loading="lazy" src="/images/alana-on-cream.jpg" width="1000" height="1325" alt="Alana Arthurs, founder of Growing What's Next, smiling, on a cream background.">
+      </figure>
+      <div class="founder-text">
+        <p class="label">Founder and CEO</p>
+        <h2 id="alana-h">Hello, I'm Alana.</h2>
+        <p class="pull">&ldquo;I build for you the way I built for myself: tiny steps, tested, and you in charge.&rdquo;</p>
+        <p>Since 2019 I've helped grow that Cornish rope access firm. In July 2026 I started building with AI, with no coding background, and I haven't stopped.</p>
+        <p>Everything on this page started as one line on a list of jobs I wanted off my plate.</p>
+        <p><a class="arrow-link" href="/about">More about Alana and the company</a></p>
       </div>
     </div>
   </section>
 
-  <section class="section section-paper" aria-labelledby="alana-h">
-    <div class="wrap about-grid">
-      <div class="photo-round">
-        <img src="/images/alana-face.jpg" width="400" height="400" alt="Alana Arthurs smiling, head and shoulders, on a plain white background.">
+  <!-- 13. Questions -->
+  <section class="faq-sec" id="questions" data-chapter="Questions" data-mood="bone" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="label">Questions</p>
+        <h2 id="faq-h">What people ask before the call.</h2>
+        <div class="filters" role="group" aria-label="Show questions about" data-filters>
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="price" aria-pressed="false">Price</button>
+          <button type="button" class="chip" data-filter="time" aria-pressed="false">Time</button>
+          <button type="button" class="chip" data-filter="fit" aria-pressed="false">Is this for me?</button>
+          <button type="button" class="chip" data-filter="safe" aria-pressed="false">Safety</button>
+        </div>
       </div>
-      <div class="measure">
-        <p class="eyebrow">Founder and CEO</p>
-        <h2 id="alana-h">Hello, I'm Alana</h2>
-        <p>Since 2019 I've helped grow a Cornish rope access company tenfold, into a multi-million pound business. In July 2026 I started building with AI, with no coding background, and I haven't stopped. I'm studying AI with Sabrina Stocker, so what I build keeps up with what the tools can do.</p>
-        <p>Everything on this page started as one line on a list of jobs I wanted off my plate. I build for you the way I built for myself: tiny steps, tested, and you in charge.</p>
-        <p><a href="/about">More about Alana and the company</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="faq-h">
-    <div class="wrap measure-wide">
-      <p class="eyebrow">Questions</p>
-      <h2 id="faq-h">What people ask before the call</h2>
-      <div class="faq mt-15">
-        <details><summary>Do I need to be technical?</summary><div><p>No. I wasn't. You tell me how your business works in your own words, and I do the building. You'll learn just enough to use it with confidence.</p></div></details>
-        <details><summary>What does it cost?</summary><div><p>Business in a Box is {{BOX_PRICE_ONCE}}, one payment, plus your own Claude plan paid monthly to Anthropic. Personalised implementation is priced to your business after the free call, once we both know what's worth building. There's no charge for the call.</p></div></details>
-        <details><summary>Which AI do you use?</summary><div><p>Claude, made by a company called Anthropic. You have your own account, so your business and your files stay in your hands.</p></div></details>
-        <details><summary>Can the AI get things wrong?</summary><div><p>Yes. AI drafts can be wrong, so you check every figure and every word before anything goes out. That's why the helpers draft and you decide.</p></div></details>
-        <details><summary>What about my clients' details?</summary><div><p>Your files sit on your own computer and in your own Claude account. We don't keep copies. Client health details, card numbers and other private records stay out of it.</p></div></details>
-        <details><summary>Where are you based?</summary><div><p>Cornwall. I work with businesses across the UK over video calls.</p></div></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-tight" aria-labelledby="family-h">
-    <div class="wrap">
-      <p class="eyebrow">Part of Growing What's Next</p>
-      <h2 id="family-h">The rest of the family</h2>
-      <div class="grid grid-2 mt-2">
-        <article class="card card-top card-gwib">
-          <p class="label">For women in business</p>
-          <h3>Growing Women in Business</h3>
-          <p>For women building something of their own. "From capable but invisible to a Future Maker, building what's yours."</p>
-          <a class="more" href="https://www.growingwomeninbusiness.com">Visit growingwomeninbusiness.com</a>
-        </article>
-        <article class="card card-top card-trades">
-          <p class="label">For trades and building firms</p>
-          <h3>Growing Trades AI</h3>
-          <p>For roofers, electricians, plumbers, glaziers, scaffolders and building firms with about 1 to 30 staff. Less time on quotes, invoices and paperwork.</p>
-          <a class="more" href="https://www.growingtradesai.com">Visit growingtradesai.com</a>
-        </article>
-        <article class="card card-top card-foundation">
-          <p class="label">Being set up</p>
-          <h3>Growing What's Next Foundation</h3>
-          <p>Our giving arm, for people leaving care and women starting again after a hard start. Paid for by the profit the businesses make.</p>
-          <a class="more" href="/foundation">About the Foundation</a>
-        </article>
-        <article class="card card-top card-alana">
-          <p class="label">Speaking and mentoring</p>
-          <h3>Alana Arthurs</h3>
-          <p>Talks, podcasts and interviews about tiny steps, building what's yours and using AI without the overwhelm.</p>
-          <a class="more" href="https://www.alanaarthurs.com">Visit alanaarthurs.com</a>
-        </article>
+      <div class="faq-list" data-faq>
+        <details class="qa not-school" data-cat="price"><summary>What does it cost?</summary><div><p>Implementation is priced to your business after the free call, once we both know what's worth building. The call is free. If you'd rather start smaller, <a href="/business-in-a-box">Business in a Box</a> has its price on its own page.</p></div></details>
+        <details class="qa not-school" data-cat="price"><summary>Do I need to buy any software?</summary><div><p>You'll need your own Claude account, made by a company called Anthropic and paid to them monthly. I'll tell you which plan suits you before you sign up, so you only pay for what you need.</p></div></details>
+        <details class="qa not-school" data-cat="time"><summary>How much of my time will it take?</summary><div><p>We agree the pace on the call. While we build, expect a regular session with me, plus a little time sending me examples, such as an old quote or a few emails you've written.</p></div></details>
+        <details class="qa not-school" data-cat="fit"><summary>Do I need to be technical?</summary><div><p>No. I wasn't. You tell me how your business works in your own words, and I do the building. You'll learn just enough to use it with confidence.</p></div></details>
+        <details class="qa not-school" data-cat="fit"><summary>Does it work for my kind of business?</summary><div><p>It's built for small, skilled businesses of up to about 30 people, from interior designers to roofers to bookkeepers, and for building firms of 10 to 100 staff. If you're not sure, ask me on the call.</p></div></details>
+        <details class="qa" data-cat="fit"><summary>Is Wobbleton Island ready for my school?</summary><div><p>Wobbleton Island is in build. Schools see a demo first, before anything else. <a href="{{MAILTO}}?subject=Wobbleton%20for%20our%20school">Email to ask for a school demo</a>.</p></div></details>
+        <details class="qa not-school" data-cat="safe"><summary>Can the AI get things wrong?</summary><div><p>Yes. AI drafts can be wrong, so you check every figure and every word before anything goes out. That's why the helpers draft and you decide.</p></div></details>
+        <details class="qa not-school" data-cat="safe"><summary>What about my clients' details?</summary><div><p>Your business files sit in your own Claude account, and anything I build is handed over to you. Client health details, card numbers and other private records stay out of it.</p></div></details>
+        <details class="qa not-school" data-cat="safe"><summary>Which AI do you use?</summary><div><p>Claude, made by Anthropic. You have your own account, so your business and your files stay in your hands.</p></div></details>
+        <details class="qa" data-cat="fit"><summary>Where are you based?</summary><div><p>Cornwall. I work with businesses across the UK over video calls.</p></div></details>
+        <p class="faq-empty" data-faq-empty hidden>No questions under that heading yet.</p>
       </div>
     </div>
   </section>
 
-  <section class="section section-navy center" aria-labelledby="next-h">
-    <div class="wrap">
-      <h2 id="next-h">Start with one tiny step</h2>
-      <p class="lead">A free 30-minute call. You'll leave with an honest view of what AI could take off your plate, whether or not we work together.</p>
-      <div class="buttons center-buttons">
-        <a class="btn btn-primary" href="{{CALL_URL}}">Book a free 30-minute call</a>
-        <a class="btn btn-secondary" href="/contact">Email a question instead</a>
+  <!-- 14. Not ready yet -->
+  <section class="notyet" id="not-ready" data-mood="warm" aria-labelledby="notyet-h">
+    <div class="wrap notyet-grid">
+      <h2 id="notyet-h">Not ready for a call?</h2>
+      <div class="notyet-ways">
+        <p><a class="arrow-link" href="/free-gift">Get the free Evenings Back checklist</a><span>Ten jobs an AI helper could draft for you, sent to your inbox.</span></p>
+        <p><a class="arrow-link" href="/business-in-a-box">Start smaller with Business in a Box</a><span>Your own AI assistant, set up with you in one 90-minute call.</span></p>
       </div>
-      <p class="small mt-15">Not ready to talk? <a href="/free-gift">Get the free Evenings Back checklist</a>.</p>
+    </div>
+  </section>
+
+  <!-- 15. The ask -->
+  <section class="close" id="call" data-chapter="Book a call" data-mood="ink" aria-labelledby="close-h">
+    <div class="wrap close-inner">
+      <h2 id="close-h">Start with one tiny step.</h2>
+      <p class="lead"><span class="not-school">A free 30-minute call. You'll leave with an honest view of what AI could take off your plate, whether or not we work together.</span><span class="school-only">Ask for a demo of Wobbleton Island. You'll see it with your own eyes before anything else, and there's no obligation.</span></p>
+      <p class="ctas"><a class="btn btn-light" data-main-cta data-cta-call href="{{CALL_URL}}">Book a free 30-minute call</a><a class="quiet" href="/contact">Email a question instead</a></p>
+      <p class="small" data-close-note>Opens Calendly, our booking page, where you pick a time that suits you.</p>
+      <p><button type="button" class="theme-btn theme-btn-end" data-theme-toggle aria-pressed="false"><span class="theme-ico" aria-hidden="true"></span><span>Dark mode</span></button></p>
     </div>
   </section>
 
 </main>
+
+<div class="bar" data-bar aria-hidden="true">
+  <a class="btn" data-bar-cta href="{{CALL_URL}}" tabindex="-1">Book a free 30-minute call</a>
+</div>
+<div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><span class="cursor-word"></span></span></div>
 <!--#footer-->
 </body>
 </html>

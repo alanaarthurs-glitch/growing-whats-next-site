@@ -70,6 +70,25 @@ PAIRS.push(["dark: error on raised card", "#F4A3B0", "#10284B"]);
 PAIRS.push(["dark: pressed buttons (page colour on text colour)", "#0A1F3D", "#F3EEE3"]);
 PAIRS.push(["dark: navy on gold (ticks, active points)", "#0A1F3D", "#E2C27D"]);
 
+// Home page, brand kit "Atelier with the rose" (home.css), light and dark. Pairs from Brand/05, section 10.
+[
+  ["home: ink on bone", "#1C1C1E", "#F4F1EC"], ["home: ink on warm bone", "#1C1C1E", "#EAE5DD"],
+  ["home: soft ink on bone", "#55524E", "#F4F1EC"], ["home: soft ink on warm bone", "#55524E", "#EAE5DD"],
+  ["home: soft ink on frame", "#55524E", "#FFFFFF"], ["home: berry on bone", "#7A1F3D", "#F4F1EC"],
+  ["home: berry on warm bone", "#7A1F3D", "#EAE5DD"], ["home: white on berry button", "#FFFFFF", "#7A1F3D"],
+  ["home: white on berry hover", "#FFFFFF", "#5E1730"], ["home: bone on charcoal band", "#F4F1EC", "#1C1C1E"],
+  ["home: soft on charcoal band", "#B9B3AA", "#1C1C1E"],
+  ["home: borders on pressable things (3:1 needed)", "#8C857B", "#F4F1EC"], ["home: focus ring on bone (3:1 needed)", "#B35900", "#F4F1EC"],
+  ["home: focus ring on charcoal band (3:1 needed)", "#FFB366", "#1C1C1E"],
+  ["home dark: text on page", "#F4F1EC", "#161517"], ["home dark: text on warm", "#F4F1EC", "#211F22"],
+  ["home dark: soft on page", "#BDB6AD", "#161517"], ["home dark: soft on warm", "#BDB6AD", "#211F22"],
+  ["home dark: soft on frame", "#BDB6AD", "#2A272B"], ["home dark: rose on page", "#E7A6BA", "#161517"],
+  ["home dark: rose on warm", "#E7A6BA", "#211F22"], ["home dark: rose on frame", "#E7A6BA", "#2A272B"],
+  ["home dark: ink on rose button", "#1C1C1E", "#E7A6BA"], ["home dark: ink on rose hover", "#1C1C1E", "#F2C4D2"],
+  ["home dark: band text", "#F4F1EC", "#0E0D0F"], ["home dark: band soft", "#B9B3AA", "#0E0D0F"],
+  ["home dark: borders on pressable things (3:1 needed)", "#8A8380", "#161517"], ["home dark: focus ring (3:1 needed)", "#FFB366", "#161517"],
+].forEach(function (p) { PAIRS.push(p); });
+
 function lum(hex) {
   const c = hex.replace("#", "").match(/../g).map(function (h) {
     const v = parseInt(h, 16) / 255;

@@ -31,6 +31,8 @@ const mimeTypes = {
   ".woff2": "font/woff2",
   ".txt": "text/plain; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
+  ".mp4": "video/mp4",
+  ".vtt": "text/vtt; charset=utf-8",
 };
 
 // The menu. Each entry: [address, label].
@@ -236,12 +238,28 @@ const server = http.createServer(function (req, res) {
     });
   }
 
-  // Files: CSS, images, robots.txt.
+  // Files: CSS, images, the film, robots.txt.
   fs.stat(target, function (err, st) {
     if (err || !st.isFile()) return notFound(res);
     const type = mimeTypes[path.extname(target).toLowerCase()];
     if (!type) return notFound(res);
-    res.writeHead(200, Object.assign({ "Content-Type": type, "Cache-Control": "public, max-age=3600" }, securityHeaders));
+    const base = Object.assign({ "Content-Type": type, "Cache-Control": "public, max-age=3600", "Accept-Ranges": "bytes" }, securityHeaders);
+    // Byte ranges, so phones (Safari above all) can play and skip through the film.
+    const range = /^bytes=(d*)-(d*)$/.exec(req.headers.range || "");
+    if (range && (range[1] || range[2])) {
+      let start = range[1] ? parseInt(range[1], 10) : st.size - parseInt(range[2], 10);
+      let end = range[1] && range[2] ? parseInt(range[2], 10) : st.size - 1;
+      if (start < 0) start = 0;
+      if (end >= st.size) end = st.size - 1;
+      if (start > end) {
+        res.writeHead(416, Object.assign({}, base, { "Content-Range": "bytes */" + st.size }));
+        return res.end();
+      }
+      res.writeHead(206, Object.assign({}, base, { "Content-Range": "bytes " + start + "-" + end + "/" + st.size, "Content-Length": end - start + 1 }));
+      if (req.method === "HEAD") return res.end();
+      return fs.createReadStream(target, { start: start, end: end }).pipe(res);
+    }
+    res.writeHead(200, Object.assign({}, base, { "Content-Length": st.size }));
     if (req.method === "HEAD") return res.end();
     fs.createReadStream(target).pipe(res);
   });

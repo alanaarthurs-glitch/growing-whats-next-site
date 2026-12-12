@@ -25,6 +25,9 @@
   --wrap: 72rem;
 }
 
+/* Moving between pages feels like one app, with no blank flash (browsers that support it). */
+@view-transition { navigation: auto; }
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }

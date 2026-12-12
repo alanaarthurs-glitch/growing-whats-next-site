@@ -1,7 +1,7 @@
 {
-  "_read_me": "The one place in this site for the contact email and the Business in a Box price. The price is a copy of Offer Check (https://claude.ai/artifact/NeSCfEDVF8D7ZX2FpeFUGR, database document offers/box), copied 9 Dec 2026. One payment only (Alana, 11 Dec 2026, late evening: \"remove the 3 payments\"). No limit on founding places. payOnceLink is the 11 Dec 2026 £497 link with Managed Payments OFF (checked: £497.00, tax £0.00). Never use the older link ending EQ03: it adds 20% VAT. payButtonsOn: true shows the Pay button (set 11 Dec 2026 once the terms had the company details; live only on Alana's push). siteUrl is the site's address in one place: change it when the own domain is set up.",
+  "_read_me": "The one place in this site for the contact email and the Business in a Box price. The price is a copy of Offer Check (https://claude.ai/artifact/NeSCfEDVF8D7ZX2FpeFUGR, database document offers/box), copied 9 Dec 2026. One payment only (Alana, 11 Dec 2026, late evening: \"remove the 3 payments\"). No limit on founding places. payOnceLink is the 11 Dec 2026 £497 link with Managed Payments OFF (checked: £497.00, tax £0.00). Never use the older link ending EQ03: it adds 20% VAT. payButtonsOn: true shows the Pay button (set 11 Dec 2026 once the terms had the company details; live only on Alana's push). siteUrl is the site's address in one place: change it when the own domain is set up. email changed to info@growingwhatsnext.com on 12 Dec 2026 (Alana's pick G1; CHECK the inbox receives mail before this goes live).",
   "claudePrice": "Claude Pro is listed at $20 a month, plus tax, on claude.com/pricing (checked 11 December 2026). See the price in pounds there before you buy.",
-  "email": "hi@growingwomeninbusiness.co.uk",
+  "email": "info@growingwhatsnext.com",
   "box": {
     "priceOnce": "£497",
     "payOnceLink": "https://buy.stripe.com/bJeaEW8af3XY5XW6tQ7EQ05",
