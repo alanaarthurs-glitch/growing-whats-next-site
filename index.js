@@ -32,6 +32,7 @@ const mimeTypes = {
   ".txt": "text/plain; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
   ".mp4": "video/mp4",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
   ".vtt": "text/vtt; charset=utf-8",
 };
 
@@ -138,6 +139,24 @@ function shareTags(html, site, current) {
   return tags;
 }
 
+// Logo font, favicon and app icon on every page (brand pick J1, 12 Dec 2026).
+// The wordmark in the shared header is set in Instrument Serif, so every page
+// loads it; pages that already load it are left alone. The favicon address gets
+// one version for the whole site, so browsers drop the old icon.
+const ICON_VERSION = "rose1";
+function brandHead(html) {
+  let tags = "";
+  if (html.indexOf("Instrument+Serif") === -1) {
+    if (html.indexOf('href="https://fonts.googleapis.com"') === -1) {
+      tags += '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n';
+    }
+    tags += '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap">\n';
+  }
+  if (html.indexOf('rel="apple-touch-icon"') === -1) tags += '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=' + ICON_VERSION + '">\n';
+  if (html.indexOf('rel="manifest"') === -1) tags += '<link rel="manifest" href="/site.webmanifest?v=' + ICON_VERSION + '">\n';
+  return tags;
+}
+
 function renderPage(html, current) {
   const site = loadSite();
   const header = fs.readFileSync(path.join(partialsDir, "header.html"), "utf8");
@@ -157,7 +176,8 @@ function renderPage(html, current) {
     YEAR: String(new Date().getFullYear()),
   };
   let out = html.replace("<!--#header-->", header).replace("<!--#footer-->", footer);
-  out = out.replace("</head>", shareTags(out, site, current) + "</head>");
+  out = out.replace(/\/favicon\.svg\?v=[^"]*/g, "/favicon.svg?v=" + ICON_VERSION);
+  out = out.replace("</head>", brandHead(out) + shareTags(out, site, current) + "</head>");
   out = out.replace(/\{\{([A-Z_]+)\}\}/g, function (m, key) {
     return Object.prototype.hasOwnProperty.call(tokens, key) ? tokens[key] : m;
   });

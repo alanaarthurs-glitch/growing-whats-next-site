@@ -89,6 +89,17 @@ PAIRS.push(["dark: navy on gold (ticks, active points)", "#0A1F3D", "#E2C27D"]);
   ["home dark: borders on pressable things (3:1 needed)", "#8A8380", "#161517"], ["home dark: focus ring (3:1 needed)", "#FFB366", "#161517"],
 ].forEach(function (p) { PAIRS.push(p); });
 
+// The shared header logo (brand pick J1, 12 Dec 2026): wordmark and rose seal on every header background.
+[
+  ["logo: wordmark ink on white header", "#1C1C1E", "#FFFFFF"],
+  ["logo: rose seal berry on white header (3:1 needed)", "#7A1F3D", "#FFFFFF"],
+  ["logo: rose seal berry on bone header (3:1 needed)", "#7A1F3D", "#F4F1EC"],
+  ["logo: rose seal bone on home dark header (3:1 needed)", "#F4F1EC", "#161517"],
+  ["logo: rose seal bone on box dark header (3:1 needed)", "#F4F1EC", "#10284B"],
+  ["logo: favicon berry on light browser tab (3:1 needed)", "#7A1F3D", "#FFFFFF"],
+  ["logo: favicon bone on dark browser tab (3:1 needed)", "#F4F1EC", "#202124"],
+].forEach(function (p) { PAIRS.push(p); });
+
 function lum(hex) {
   const c = hex.replace("#", "").match(/../g).map(function (h) {
     const v = parseInt(h, 16) / 255;
@@ -143,6 +154,9 @@ async function main() {
     imgs.forEach(function (i) { if (!/alt="[^"]+"/.test(i)) fails.push(where + "image without alt text: " + i); });
     const inMenu = ["/privacy", "/accessibility", "/terms", "/free-gift", "/thank-you"].indexOf(p) === -1;
     if ((r.body.match(/aria-current="page"/g) || []).length !== (inMenu ? 1 : 0)) fails.push(where + "menu marks the current page wrongly");
+    if (!/class="wordmark">Growing <span class="wm-it">What's Next<\/span>/.test(r.body)) fails.push(where + "header wordmark missing");
+    if (!/Instrument\+Serif/.test(r.body)) fails.push(where + "logo font (Instrument Serif) not loaded");
+    if (!/favicon\.svg\?v=rose1/.test(r.body) || !/rel="apple-touch-icon"/.test(r.body) || !/rel="manifest"/.test(r.body)) fails.push(where + "rose favicon, app icon or manifest link missing");
     if (/style="/.test(r.body)) fails.push(where + "inline style (blocked by the security policy)");
     const text = textOf(r.body);
     if (/[—]/.test(text)) fails.push(where + "em dash in the text");
@@ -174,6 +188,11 @@ async function main() {
     ["/js/box.js", 200],
     ["/images/alana-face.jpg", 200],
     ["/robots.txt", 200],
+    ["/favicon.svg", 200],
+    ["/apple-touch-icon.png", 200],
+    ["/icon-192.png", 200],
+    ["/icon-512.png", 200],
+    ["/site.webmanifest", 200],
     ["/../site.json", 404],
     ["/site.json", 404],
     ["/index.js", 404],

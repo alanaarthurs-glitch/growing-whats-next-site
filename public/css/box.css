@@ -49,6 +49,7 @@
   --err: #F4A3B0;
   --focus: #8FB8FF;
   --track: #6A82AA;
+  --seal-box: #F4F1EC;
   --paper-c: #F3EEE3;
   --grain-op: 0.08;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .93 0 0 0 0 .89 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -71,6 +72,7 @@
     --err: #F4A3B0;
     --focus: #8FB8FF;
     --track: #6A82AA;
+  --seal-box: #F4F1EC;
     --paper-c: #F3EEE3;
     --grain-op: 0.08;
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .93 0 0 0 0 .89 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -136,7 +138,8 @@ html.js .no-js-only { display: none !important; }
 
 /* ---------- Header and footer on these pages ---------- */
 .funnel .site-header { background: var(--surface); border-bottom: 1px solid var(--rule); }
-.funnel .brand, .funnel .site-nav a { color: var(--text); font-family: var(--f-serif); }
+.funnel .site-nav a { color: var(--text); }
+.funnel .brand { --wordmark: var(--text); --seal: var(--seal-box, #7A1F3D); }
 .funnel .site-nav a { font-family: var(--f-sans); }
 .funnel .site-nav a:hover { background: var(--bg-warm); }
 .funnel .site-nav a[aria-current="page"] { background: var(--band); color: var(--band-text); }

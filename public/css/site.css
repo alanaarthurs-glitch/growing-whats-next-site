@@ -1,6 +1,7 @@
 /* Growing What's Next: one stylesheet for every page.
    Colours are checked to WCAG AA (4.5:1 for text) by tools/check.js.
-   No web fonts: system fonts load instantly and send nothing to anyone else. */
+   One web font: Instrument Serif, for the wordmark in the header (brand pick J1, 12 Dec 2026).
+   Everything else uses system fonts. */
 
 :root {
   --navy: #0A1F3D;      /* main text and dark bands */
@@ -79,12 +80,20 @@ a:hover { text-decoration-thickness: 2px; }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 0.75rem 1.5rem; padding-top: 0.9rem; padding-bottom: 0.9rem;
 }
+/* The logo (brand pick J1, HQ q339): the wordmark leads, the rose is a small seal to its left.
+   Rules from Brand/05, section 2: Instrument Serif only, "What's Next" in italic, the small
+   (3-ring) rose below 48px, clear space of at least the rose's centre ring (about a third of
+   its height) on every side, and the wordmark never under 14px high. */
 .brand {
-  display: inline-flex; align-items: center; gap: 0.6rem;
-  font-family: var(--serif); font-weight: 700; font-size: 1.25rem;
-  text-decoration: none; color: var(--navy);
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 6px 0; min-height: 48px;
+  font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1;
+  letter-spacing: -0.005em; text-decoration: none; color: var(--wordmark, #1C1C1E);
+  white-space: nowrap;
 }
-.brand svg { width: 34px; height: 36px; flex: none; }
+.brand .seal { width: 34px; height: 34px; flex: none; color: var(--seal, #7A1F3D); }
+.brand .wm-it { font-style: italic; }
+.brand:hover .wordmark { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .brand-logo { display: block; width: 140px; height: auto; margin: 0 0 0.75rem; }
 .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.4rem; }
 .site-nav a {
@@ -265,6 +274,8 @@ a:hover { text-decoration-thickness: 2px; }
 /* Phones: a tighter menu */
 @media (max-width: 600px) {
   .site-header .wrap { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+  .brand { font-size: 24px; gap: 10px; }
+  .brand .seal { width: 30px; height: 30px; }
   .site-nav a { padding: 0.45rem 0.55rem; font-size: 0.95rem; }
   .site-nav ul { gap: 0.15rem 0.1rem; margin-left: -0.55rem; }
 }
