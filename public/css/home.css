@@ -55,11 +55,10 @@ html[data-theme="dark"] body.home {
   --on-band-soft: #B9B3AA;
   --band-line: #3A3639;
   --focus: #FFB366;
-  --seal-home: #F4F1EC;
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) body.home {
-    --bg: #161517; --bg-alt: #211F22; --frame: #2A272B; --frame-line: #3A3639; --ink: #F4F1EC; --ink-soft: #BDB6AD; --line: #3A3639; --line-ui: #8A8380; --action: #E7A6BA; --action-hover: #F2C4D2; --on-action: #1C1C1E; --accent: #E7A6BA; --band: #0E0D0F; --on-band: #F4F1EC; --on-band-soft: #B9B3AA; --band-line: #3A3639; --focus: #FFB366; --seal-home: #F4F1EC;
+    --bg: #161517; --bg-alt: #211F22; --frame: #2A272B; --frame-line: #3A3639; --ink: #F4F1EC; --ink-soft: #BDB6AD; --line: #3A3639; --line-ui: #8A8380; --action: #E7A6BA; --action-hover: #F2C4D2; --on-action: #1C1C1E; --accent: #E7A6BA; --band: #0E0D0F; --on-band: #F4F1EC; --on-band-soft: #B9B3AA; --band-line: #3A3639; --focus: #FFB366;
   }
 }
 
@@ -81,7 +80,8 @@ html[data-theme="dark"] body.home {
 
 /* ---------- header and footer, dressed for this page ---------- */
 .home .site-header { background: var(--bg); border-bottom: 1px solid var(--line); position: relative; z-index: 5; }
-.home .brand { --wordmark: var(--ink); --seal: var(--seal-home, #7A1F3D); }
+.home .brand { color: var(--ink); font-family: var(--font-head); font-size: 24px; font-weight: 400; text-decoration: none; }
+.home .brand svg { color: var(--accent); }
 .home .site-nav a { color: var(--ink); font-family: var(--font-body); font-weight: 500; font-size: 16px; border-radius: 2px; min-height: 48px; display: inline-flex; align-items: center; }
 /* without scripts: hide the tools, show a short note; with scripts: only the chosen visitor's words */
 .school-only { display: none; }
