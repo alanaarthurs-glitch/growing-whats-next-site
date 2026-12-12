@@ -150,6 +150,48 @@
     $$('.shot', collage).forEach(function (s) { s.style.setProperty('--d', s.getAttribute('data-depth') || '0.6'); });
   }
 
+  /* ---------- the film first: plays quietly, always one press from stopping ----------
+     Muted, so it can start on its own. It waits (poster only, with a Play button)
+     when the visitor asks for less motion or has data saver on. Pauses when
+     scrolled out of sight, so it doesn't use battery behind the words. */
+  function initFilm() {
+    var v = $('[data-hero-film]'), stage = $('.stage'), btn = $('[data-film-toggle]');
+    if (!v || !stage) return;
+    var label = btn ? $('[data-film-label]', btn) : null;
+    var userPaused = false;
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    v.muted = true; v.removeAttribute('controls');
+    function sync() {
+      if (!btn) return;
+      var paused = v.paused;
+      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      if (label) label.textContent = paused ? 'Play the film' : 'Pause the film';
+    }
+    function play() { var p = v.play(); if (p && p.catch) p.catch(function () { sync(); }); }
+    if (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); }
+      });
+    }
+    v.addEventListener('play', sync); v.addEventListener('pause', sync);
+    window.requestAnimationFrame(function () { stage.classList.add('is-on'); });
+    var auto = !reduced && !saveData;
+    if (auto) play(); else { userPaused = true; sync(); }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        en.forEach(function (e) {
+          if (!e.isIntersecting) { if (!v.paused) v.pause(); }
+          else if (!userPaused && v.paused) play();
+        });
+      }, { threshold: 0.25 }).observe(v);
+    }
+    doc.addEventListener('visibilitychange', function () {
+      if (doc.hidden) { if (!v.paused) v.pause(); } else if (!userPaused) play();
+    });
+    if (mqReduce.addEventListener) mqReduce.addEventListener('change', function (e) { if (e.matches) { userPaused = true; v.pause(); } });
+  }
+
   /* ---------- one word that turns ---------- */
   function initTurn() {
     var timer = 0;
@@ -696,6 +738,7 @@
   safe(initTheme);
   safe(initRise);
   safe(initHero);
+  safe(initFilm);
   safe(initIcons);
   safe(initRoots);
   safe(initStory);

@@ -6,12 +6,12 @@
 <title>AI implementation for small businesses | Growing What's Next</title>
 <meta name="description" content="AI implementation for small UK businesses, from Cornwall. Alana Arthurs builds AI helpers and apps around how you already work. Book a free 30-minute call.">
 <meta name="theme-color" content="#F4F1EC">
-<link rel="icon" href="/favicon.svg?v=e17" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=e18" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=e17">
-<link rel="stylesheet" href="/css/home.css?v=e17">
+<link rel="stylesheet" href="/css/site.css?v=e18">
+<link rel="stylesheet" href="/css/home.css?v=e18">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,23 +58,36 @@
   ]
 }
 </script>
-<script src="/js/early.js?v=e17"></script>
-<script src="/js/home.js?v=e17" defer></script>
+<script src="/js/early.js?v=e18"></script>
+<script src="/js/home.js?v=e18" defer></script>
 </head>
 <body class="home" data-page="home">
 <div class="progress" aria-hidden="true"><span></span></div>
 <!--#header-->
 <main id="main">
 
-  <!-- 1. First screen -->
+  <!-- 1. First screen: the film first, the words underneath (Alana, 12 Dec 2026) -->
   <section class="hero" id="start" data-chapter="Start" data-mood="bone" aria-labelledby="hero-h">
+    <div class="stage" id="film">
+      <div class="stage-frame">
+        <video class="stage-video" controls muted loop playsinline preload="metadata" poster="/film/showreel-poster.jpg" width="1280" height="720" data-hero-film aria-label="A 45-second film of what Alana has built: Wobbleton Island, client apps, Business in a Box and her team of AI helpers. No sound: the words are in the picture, with captions too.">
+          <source src="/film/showreel.mp4" type="video/mp4">
+          <track kind="captions" src="/film/showreel.vtt" srclang="en" label="English">
+        </video>
+      </div>
+      <div class="stage-bar">
+        <p class="stage-note">45 seconds of my real work. Client names changed.</p>
+        <button type="button" class="stage-btn" data-film-toggle aria-pressed="false" hidden><span class="stage-ico" aria-hidden="true"></span><span data-film-label>Pause the film</span></button>
+      </div>
+    </div>
     <div class="hero-texture" aria-hidden="true"></div>
-    <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false"><span class="theme-ico" aria-hidden="true"></span><span>Dark mode</span></button>
     <div class="wrap hero-grid">
+      <div class="hero-head">
+        <p class="label">AI implementation, built with you · Nationwide, from Cornwall to London</p>
+        <h1 id="hero-h" class="rise">AI that builds you up and grows with you.</h1>
+        <p class="hero-lead">Get back to the work only you can do.</p>
+      </div>
       <div class="hero-copy">
-        <p class="label">AI implementation, built with you · Cornwall and across the UK</p>
-        <h1 id="hero-h" class="rise">Get back to the work only you can do.</h1>
-
         <div class="chooser">
           <p class="q" id="who">I run…</p>
           <div class="chips" role="group" aria-labelledby="who">
@@ -86,7 +99,7 @@
         <div class="answer" aria-live="polite">
           <div data-for="business">
             <p>I set up AI helpers around how your business already works. They draft your quotes, replies and posts in your voice. You check them and press send, so the evenings can be yours again.</p>
-            <div class="ctas"><a class="btn" data-main-cta data-cta-call href="{{CALL_URL}}">Book a free 30-minute call</a><a class="quiet" href="#film">Watch the 45-second film</a></div>
+            <div class="ctas"><a class="btn" data-main-cta data-cta-call href="{{CALL_URL}}">Book a free 30-minute call</a><a class="quiet" href="#work">See the work</a></div>
           </div>
           <div data-for="firm">
             <p>Jobs, site reports, kit checks and RAMS in one site app your team can use on site. I'm building one now for the rope access firm I helped grow, running alongside their old system until it's proven.</p>
@@ -100,26 +113,7 @@
         </div>
         <p class="remember" data-remember hidden></p>
         <p class="honest">I'm Alana Arthurs. Since 2019 I've helped grow a Cornish rope access firm into a multi-million pound business. The screens here are my real work, with client names changed.</p>
-      </div>
-
-      <div class="collage" id="collage" data-focus="business">
-        <figure class="shot s1" data-depth="0.6"><img src="/images/work/app-portal.jpg" width="1600" height="900" alt="A design studio's client portal: a blurred project photo, a kitchen layout drawing to sign off, and a Book a meeting panel." fetchpriority="high"><figcaption>A studio's client portal, name changed</figcaption></figure>
-        <figure class="shot s2" data-depth="0.3"><img src="/images/work/wordweaver.jpg" width="1280" height="720" alt="Wordweaver: a language game with a painted map of lands."><figcaption>Wordweaver, a language game</figcaption></figure>
-        <figure class="shot s3" data-depth="0.9"><img src="/images/work/app-dashboard.jpg" width="1600" height="900" alt="A design studio's app with a morning brief and decisions waiting."><figcaption>A studio's app, name changed</figcaption></figure>
-        <figure class="shot s4" data-depth="0.45"><img src="/images/work/wobbleton-map.jpg" width="1280" height="800" alt="Wobbleton Island: a painted island map with places to learn."><figcaption>Wobbleton Island</figcaption></figure>
-        <figure class="shot s5" data-depth="1.2"><img src="/images/work/vector-phone.png" width="470" height="900" alt="Vector Site Hub on a phone: today's rope access jobs."><figcaption>Vector Site Hub</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. The film -->
-  <section class="film" id="film" data-chapter="The film" data-mood="bone" aria-labelledby="film-h">
-    <div class="wrap film-grid">
-      <div>
-        <p class="label">45 seconds</p>
-        <h2 id="film-h">See what I've built, before we talk.</h2>
-        <p class="lead">Games, client apps and a team of AI helpers. Every one drafts, checks and asks. The owner makes the last click.</p>
-        <details class="tx">
+        <details class="tx stage-tx">
           <summary>Read what's in the film</summary>
           <ol>
             <li>Wobbleton Island: a whole learning game for children</li>
@@ -134,12 +128,7 @@
             <li>Every one drafts, checks and asks. The owner makes the last click</li>
           </ol>
         </details>
-      </div>
-      <div class="film-frame" data-cursor-label="Play">
-        <video controls preload="none" playsinline poster="/film/showreel-poster.jpg" width="1280" height="720" aria-label="A 45-second film of what Alana has built. No sound needed: the words are in the picture, with captions too.">
-          <source src="/film/showreel.mp4" type="video/mp4">
-          <track kind="captions" src="/film/showreel.vtt" srclang="en" label="English">
-        </video>
+        <button type="button" class="theme-btn theme-btn-inline" data-theme-toggle aria-pressed="false"><span class="theme-ico" aria-hidden="true"></span><span>Dark mode</span></button>
       </div>
     </div>
   </section>
