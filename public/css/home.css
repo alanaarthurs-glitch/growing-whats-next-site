@@ -205,7 +205,9 @@ html:not(.js) .pile, html:not(.js) .calc-results, html:not(.js) .ba-stage, html:
 .reel { padding: 104px 0 0; }
 .reel-head h2 { font-size: clamp(40px, 5.4vw, 72px); }
 .letters { position: relative; width: min(1240px, calc(100% - 40px)); margin: -1.2vw auto 0; aspect-ratio: 1000 / 350; }
-.letters-video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--band); -webkit-clip-path: url(#grow-clip); clip-path: url(#grow-clip); }
+.letters-video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; background: var(--band); -webkit-clip-path: url(#grow-clip); clip-path: url(#grow-clip); }
+/* Alana, 12 Dec 2026: just the Wobbleton map behind the writing. Zoomed so every letter shows the island, not the game buttons. */
+.letters-map { background: #2A8FD8 url(/images/work/wobbleton-map.jpg) 50% 60% / 150% auto no-repeat; }
 .letters-clip { position: absolute; width: 0; height: 0; overflow: hidden; }
 .letters-clip text { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 360px; letter-spacing: -6px; }
 .letters-still { display: none; }
@@ -270,14 +272,44 @@ html:not(.js) .pile, html:not(.js) .calc-results, html:not(.js) .ba-stage, html:
 /* ---------- 4. where are you now ---------- */
 .check { padding: 96px 0; border-bottom: 1px solid var(--line); }
 .check-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; align-items: start; }
-.selfcheck fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 22px 0 24px; }
-.selfcheck legend { float: left; width: 100%; font-family: var(--font-head); font-size: clamp(24px, 2.2vw, 30px); margin-bottom: 14px; padding: 0; }
-.selfcheck .qn { display: inline-block; min-width: 1.4em; color: var(--accent); }
-.opts { clear: both; display: flex; flex-wrap: wrap; gap: 8px; }
-.opts label { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 1px solid var(--line-ui); border-radius: 2px; cursor: pointer; font-weight: 600; font-size: 16px; transition: background-color .2s, border-color .2s, color .2s; }
+/* Alana, 12 Dec 2026: "change the way this looks ... not unique enough".
+   Each answer draws one ring of the GWN rose; the third fills its heart.
+   Pure CSS (:has), so it needs no extra script and stays still for reduced motion. */
+@media (min-width: 961px) { .check-grid > div:first-child { position: sticky; top: 96px; } }
+.bloom { display: flex; align-items: center; gap: 26px; margin-top: 36px; }
+.bloom-art { position: relative; flex: none; width: 176px; height: 176px; padding: 22px; border-radius: 50%; background: var(--frame); box-shadow: 0 0 0 1px var(--frame-line), 0 18px 40px -24px rgba(var(--shadow), .35); color: var(--accent); }
+.bloom-art svg { position: absolute; inset: 22px; width: calc(100% - 44px); height: calc(100% - 44px); overflow: visible; }
+.bloom-ghost { opacity: .16; }
+.bloom-live .ring polygon, .bloom-live .ring line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1); }
+.bloom-live .ring line { transition-delay: .45s; }
+.bloom-live .core, .bloom-ghost .core { transform-box: fill-box; transform-origin: center; }
+.bloom-live .core { opacity: 0; transform: scale(.4); transition: opacity .5s .3s, transform .7s .3s cubic-bezier(.3,1.5,.5,1); }
+.check:has([name="q1"]:checked) .bloom-live .r0 > *, .check:has([name="q2"]:checked) .bloom-live .r1 > *, .check:has([name="q3"]:checked) .bloom-live .r2 > * { stroke-dashoffset: 0; }
+.check:has([name="q1"]:checked):has([name="q2"]:checked):has([name="q3"]:checked) .bloom-live .core { opacity: 1; transform: scale(1); }
+.bloom-cap { display: grid; gap: 10px; margin: 0; font-size: 15px; color: var(--ink-soft); }
+.bloom-cap .b { display: flex; align-items: center; gap: 10px; }
+.bloom-cap .b::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--accent); transition: background-color .3s; }
+.check:has([name="q1"]:checked) .b1, .check:has([name="q2"]:checked) .b2, .check:has([name="q3"]:checked) .b3 { color: var(--ink); }
+.check:has([name="q1"]:checked) .b1::before, .check:has([name="q2"]:checked) .b2::before, .check:has([name="q3"]:checked) .b3::before { background: var(--accent); }
+.bloom-cap .b-done { display: none; font-family: var(--font-head); font-style: italic; font-size: 21px; line-height: 1.25; color: var(--ink); }
+.check:has([name="q1"]:checked):has([name="q2"]:checked):has([name="q3"]:checked) .bloom-cap .b { display: none; }
+.check:has([name="q1"]:checked):has([name="q2"]:checked):has([name="q3"]:checked) .bloom-cap .b-done { display: block; }
+.selfcheck { display: grid; gap: 16px; }
+.selfcheck fieldset { position: relative; margin: 0; padding: 24px 28px 28px; border: 1px solid var(--frame-line); border-radius: 22px; background: var(--frame); transition: border-color .3s, box-shadow .3s; }
+.selfcheck fieldset:has(input:checked) { border-color: var(--accent); box-shadow: 0 18px 40px -28px rgba(var(--shadow), .3); }
+.selfcheck legend { float: left; width: 100%; display: flex; align-items: baseline; gap: 16px; font-family: var(--font-head); font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; margin-bottom: 18px; padding: 0; }
+.selfcheck .qn { flex: none; font: italic 400 54px/.8 var(--font-head); color: transparent; -webkit-text-stroke: 1.2px var(--accent); transition: color .3s; }
+.selfcheck fieldset:has(input:checked) .qn { color: var(--accent); }
+.opts { clear: both; display: flex; flex-wrap: wrap; gap: 10px; }
+.opts label { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 15px; border: 1px solid var(--line-ui); border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 16px; transition: background-color .2s, border-color .2s, color .2s; }
+.opts label::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid currentColor; transition: background-color .2s; }
 .opts label:hover { border-color: var(--ink); }
 .opts input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.opts label:has(input:checked) { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.opts label:has(input:checked) { background: var(--action); color: var(--on-action); border-color: var(--action); }
+.opts label:has(input:checked)::before { background: currentColor; }
+@media (prefers-reduced-motion: reduce) { .bloom-live *, .bloom-cap .b::before, .selfcheck fieldset, .selfcheck .qn { transition: none !important; } }
+@media (max-width: 960px) { .bloom { margin-top: 24px; gap: 18px; } .bloom-art { width: 128px; height: 128px; padding: 16px; } .bloom-art svg { inset: 16px; width: calc(100% - 32px); height: calc(100% - 32px); } }
+@media (max-width: 600px) { .selfcheck fieldset { padding: 20px 18px 22px; border-radius: 18px; } .selfcheck .qn { font-size: 44px; } }
 .opts label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
 .check-out:empty { display: none; }
 .result { border-top: 2px solid var(--ink); padding-top: 24px; margin-top: 6px; }
